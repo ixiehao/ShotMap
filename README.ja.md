@@ -11,17 +11,15 @@
 
 **macOS 版は7言語に対応：** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。ひとつのダウンロードにすべて含まれています。
 
-![Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース](website/assets/workspace-ja.webp?v=20261101-release017)
-
-## 動画の場面を、一枚にまとめる。
-
 **ShotMap** は、動画のさまざまな場面を一枚の画像にまとめる、無料・オープンソースのMacアプリです。家族の記録、旅行の動画、編集用の素材を、一本ずつ開いて早送りしなくても見比べられます。
 
 まず自動でコマを選び、必要に応じてタイムラインで差し替えたり、1コマずつ調整したりできます。複数の動画をまとめて処理し、元動画と同じフォルダにPNG・JPG・WebPで保存。処理はMac上で完結し、アカウント登録や動画のアップロードは不要です。
 
 > **ここから始める：** [macOS 版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) · Apple Silicon / Intel 別の DMG · macOS 13以降 · Apple Silicon / Intel Mac対応
 
-> **[Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)** · Windows 11 x64 向けです。ZIP を展開し、`ShotMap.exe` を開きます。.NET 10 Desktop Runtime が同梱されています。x64 版 FFmpeg と ffprobe は同梱の README に従って別途設定してください。WebP の書き出しには `libwebp` エンコーダーが必要です。プレビュー版は未署名です。
+> **[Windows プレビュー版 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64 向けです。ZIP をすべて展開し、`ShotMap.exe` を起動します。.NET 10 Desktop Runtime、FFmpeg、ffprobe は同梱されており、別途インストールは不要です。プレビュー版は未署名です。
+
+![Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース](website/assets/workspace-ja.webp?v=20261101-release017)
 
 > **デモ映像のクレジット：** *Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ライセンス。この文書のスクリーンショットと操作デモに使用しています。
 

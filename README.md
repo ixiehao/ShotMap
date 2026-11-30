@@ -11,17 +11,15 @@
 
 **macOS app interface in 7 languages:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Included in both installers.
 
-![ShotMap's real English workspace creating a storyboard from Tears of Steel](website/assets/workspace-en.webp?v=20261101-release017)
-
-## Turn each video into one storyboard.
-
-**ShotMap** is a free, open-source Mac app that brings scenes from a video together in one storyboard image. Browse family recordings, travel clips, or editing footage without opening every file and scrubbing through it.
+**ShotMap** turns a video into a single grid of screenshots, also called a video contact sheet. It’s free and open source. Browse family recordings, travel clips, or editing footage without opening every file and scrubbing through it.
 
 Start with automatic frame selection, then replace or fine-tune any frame on the timeline. Add several videos to process in a batch and export PNG, JPG, or WebP images beside the originals. Processing stays on your Mac, with no account or video upload.
 
 > **Start here:** [Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) · Apple Silicon / Intel DMGs · macOS 13 or later · Apple Silicon and Intel
 
-> **[Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)** · Windows 11 x64. Extract the ZIP and open `ShotMap.exe`. The .NET 10 Desktop Runtime is included. Set up x64 FFmpeg and ffprobe separately as described in the included README. WebP export requires the `libwebp` encoder. The preview is unsigned.
+> **[Windows preview 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · For Windows 11 x64. Extract the entire ZIP and open `ShotMap.exe`. The package includes the .NET 10 Desktop Runtime, FFmpeg and ffprobe. No separate installation is needed. The preview is unsigned.
+
+![ShotMap's real English workspace creating a storyboard from Tears of Steel](website/assets/workspace-en.webp?v=20261101-release017)
 
 > **Demo footage:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The screenshots and animation below use this footage.
 

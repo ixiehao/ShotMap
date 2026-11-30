@@ -1,6 +1,6 @@
 # ShotMap — Mosaicos de vídeo para Mac
 
-> Reúne las escenas de un vídeo en una imagen en tu Mac. Selección automática, ajuste manual, procesamiento por lotes y exportación local PNG/JPG. Gratis y de código abierto.
+> Reúne las escenas de un vídeo en una imagen en tu Mac. Selección automática, ajuste manual, procesamiento por lotes y exportación local PNG, JPG o WebP. Gratis y de código abierto.
 
 <https://ixiehao.github.io/ShotMap/es/>
 
@@ -10,11 +10,11 @@ MOSAICOS DE VÍDEO PARA MAC
 
 Selección automática, ajuste manual y procesamiento por lotes. Revisa con más facilidad grabaciones familiares, viajes y material de edición.
 
-[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13 o posterior · Apple Silicon e Intel · Gratis y de código abierto
 
-Windows 11 x64 · ZIP portátil · Incluye .NET 10 · Requiere FFmpeg y ffprobe · Sin firma
+Windows 11 x64 · ZIP portátil sin firmar. Extráelo y abre ShotMap.exe. Incluye .NET 10, FFmpeg y ffprobe, sin instalarlos por separado.
 
 Siete idiomas en la app para macOS.
 
@@ -48,7 +48,7 @@ UNA COLECCIÓN DE VÍDEOS MÁS FÁCIL DE REVISAR
 
 2. #### Revisa las imágenes Empieza con la selección automática y después sustituye o ajusta cualquier fotograma.
 
-3. #### Exporta el mosaico Exporta un PNG o JPG junto al vídeo original.
+3. #### Exporta el mosaico Exporta un PNG, JPG o WebP junto al vídeo original.
 
 ![Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -122,6 +122,6 @@ Por defecto, en la carpeta del vídeo original. Usa Guardar como para elegir otr
 
 Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete idiomas.
 
-[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [Ver en GitHub](https://github.com/ixiehao/ShotMap)
+[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Ver en GitHub](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versiones](https://github.com/ixiehao/ShotMap/releases) [Comentarios](https://github.com/ixiehao/ShotMap/issues/new/choose)

@@ -1,6 +1,6 @@
 # ShotMap — Раскадровки из видео на Mac
 
-> Соберите кадры из видео в одно изображение на Mac. Автовыбор, покадровая настройка, пакетная обработка и локальный экспорт PNG/JPG. Бесплатно, с открытым кодом.
+> Соберите кадры из видео в одно изображение на Mac. Автовыбор, покадровая настройка, пакетная обработка и локальный экспорт PNG/JPG/WebP. Бесплатно, с открытым кодом.
 
 <https://ixiehao.github.io/ShotMap/ru/>
 
@@ -10,11 +10,11 @@
 
 Автовыбор кадров, точная ручная настройка и пакетная обработка. Семейные записи, видео из поездок и материалы для монтажа удобнее просматривать.
 
-[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13+ · Apple Silicon и Intel · Бесплатно, с открытым кодом
 
-Windows 11 x64 · Портативный ZIP · .NET 10 в комплекте · Нужны FFmpeg и ffprobe · Без подписи
+Windows 11 x64 · Портативный ZIP без подписи. Распакуйте архив и запустите ShotMap.exe. .NET 10, FFmpeg и ffprobe уже в комплекте, отдельная установка не нужна.
 
 Семь языков в приложении для macOS.
 
@@ -48,7 +48,7 @@ Windows 11 x64 · Портативный ZIP · .NET 10 в комплекте ·
 
 2. #### Проверьте кадры Начните с автовыбора, затем замените кадры или уточните момент покадрово.
 
-3. #### Сохраните изображение Сохраните PNG или JPG рядом с исходным видео.
+3. #### Сохраните изображение Сохраните PNG, JPG или WebP рядом с исходным видео.
 
 ![Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -122,6 +122,6 @@ ShotMap работает на macOS 13 или новее. На странице 
 
 Создайте первую раскадровку на Mac. Бесплатно, с открытым кодом и интерфейсом на семи языках.
 
-[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [Открыть на GitHub](https://github.com/ixiehao/ShotMap)
+[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Открыть на GitHub](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Релизы](https://github.com/ixiehao/ShotMap/releases) [Обратная связь](https://github.com/ixiehao/ShotMap/issues/new/choose)

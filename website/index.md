@@ -1,20 +1,20 @@
-# ShotMap — Video Storyboards for Mac
+# ShotMap — Video Contact Sheet Maker for Mac
 
-> Turn videos into storyboard images on your Mac. Automatic frame selection, precise manual control, batch processing, and local PNG/JPG export. Free and open source.
+> Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.
 
 <https://ixiehao.github.io/ShotMap/>
 
-VIDEO STORYBOARDS FOR MAC
+VIDEO CONTACT SHEETS FOR MAC
 
-## Turn videos into storyboards.
+## Turn video frames into one image.
 
-Automatic frame selection, precise manual control, and batch processing. An easier way to browse family recordings, travel clips, and editing footage.
+Drop in a video to make a grid of screenshots. Let ShotMap pick frames, swap any on the timeline, and save an image beside each video.
 
-[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13+ · Apple Silicon & Intel · Free and open source
 
-Windows 11 x64 · Portable ZIP · Includes .NET 10 · Requires FFmpeg and ffprobe · Unsigned
+Windows 11 x64 · Unsigned portable ZIP. Extract it and open ShotMap.exe. .NET 10, FFmpeg and ffprobe are included. No separate install.
 
 Seven languages in the macOS app.
 
@@ -48,7 +48,7 @@ MAKE YOUR VIDEO COLLECTION EASIER TO BROWSE
 
 2. #### Review the storyboard Start with automatic selection, then replace or fine-tune any frame.
 
-3. #### Export your image Export a PNG or JPG beside the source video.
+3. #### Export your image Export a PNG, JPG or WebP beside the source video.
 
 ![A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -132,6 +132,6 @@ READY TO FIND THAT CLIP?
 
 Make your first storyboard on your Mac. Free, open source, and available in seven languages.
 
-[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [View on GitHub](https://github.com/ixiehao/ShotMap)
+[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [View on GitHub](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Releases](https://github.com/ixiehao/ShotMap/releases) [Feedback](https://github.com/ixiehao/ShotMap/issues/new/choose)

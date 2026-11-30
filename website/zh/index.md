@@ -1,20 +1,20 @@
-# ShotMap｜Mac 视频一键拼图工具
+# ShotMap｜Mac 视频截图拼图工具
 
-> 把视频编成一张分镜图，方便浏览、查找和整理。ShotMap 支持自动选帧、手动精调、批量生成分镜图，在 Mac 本机导出 PNG/JPG，免费开源，内置七种语言。
+> 从视频自动选取画面，拼成一张带时间码的截图网格。支持时间轴手动换帧、批量处理和 PNG、JPG、WebP 导出。免费开源，在 Mac 本机运行。
 
 <https://ixiehao.github.io/ShotMap/zh/>
 
-Mac 视频一键拼图
+Mac 视频截图拼图
 
-## 把视频， 编成一张分镜图。
+## 视频截图， 拼成一张图。
 
-自动选帧，手动精调，批量生成。浏览家庭录像、旅行片段和剪辑素材，都更方便。
+拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。
 
-[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源
 
-Windows 11 x64 · 便携 ZIP · 内含 .NET 10 · 需另行配置 FFmpeg 和 ffprobe · 未签名
+Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。
 
 macOS 版内置七种语言。
 
@@ -48,7 +48,7 @@ ShotMap 中文工作区
 
 2. #### 查看并微调 先自动选出一组画面，再按需替换、逐帧微调。
 
-3. #### 导出分镜图 导出 PNG 或 JPG，默认保存在原视频旁。
+3. #### 导出分镜图 导出 PNG、JPG 或 WebP，默认保存在原视频旁。
 
 ![由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -132,6 +132,6 @@ ShotMap 中文工作区
 
 从第一张分镜图开始整理视频。免费开源，内置七种语言。
 
-[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [在 GitHub 查看](https://github.com/ixiehao/ShotMap)
+[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [在 GitHub 查看](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [版本发布](https://github.com/ixiehao/ShotMap/releases) [反馈](https://github.com/ixiehao/ShotMap/issues/new/choose)

@@ -1,6 +1,6 @@
 # ShotMap｜Macで動画の場面を一枚に
 
-> 動画の場面を一枚にまとめるMacアプリ。自動コマ選択、手動の微調整、複数動画の一括処理に対応。PNGやJPGでMac上に保存。無料・オープンソース、7言語対応。
+> 動画の場面を一枚にまとめるMacアプリ。自動コマ選択、手動の微調整、複数動画の一括処理に対応。PNG・JPG・WebPでMac上に保存。無料・オープンソース、7言語対応。
 
 <https://ixiehao.github.io/ShotMap/ja/>
 
@@ -10,11 +10,11 @@ Macで動画の場面を一覧に
 
 自動で選び、好きなコマに調整。複数動画もまとめて処理。家族の記録、旅行の動画、編集用の素材を見返しやすく。
 
-[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13以降 · Apple Silicon / Intel対応 · 無料・オープンソース
 
-Windows 11 x64 · ポータブル ZIP · .NET 10 同梱 · FFmpeg と ffprobe が必要 · 未署名
+Windows 11 x64 · 未署名のポータブル ZIP。すべて展開して ShotMap.exe を起動。.NET 10、FFmpeg、ffprobe は同梱済みで、別途インストールは不要です。
 
 macOS 版は7言語に対応。
 
@@ -48,7 +48,7 @@ ShotMap の日本語ワークスペース
 
 2. #### 場面を確認 まず自動で選択。好きな場面に差し替えたり、1コマずつ調整したりできます。
 
-3. #### 画像に保存 元動画と同じフォルダにPNGやJPGで保存します。
+3. #### 画像に保存 元動画と同じフォルダにPNG・JPG・WebPで保存します。
 
 ![ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -132,6 +132,6 @@ macOS 13以降に対応しています。リリースページで、Apple Silico
 
 まずは一本の動画から。Macで使える無料・オープンソースのアプリ。7言語に対応しています。
 
-[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [GitHubで見る](https://github.com/ixiehao/ShotMap)
+[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [GitHubで見る](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [リリース](https://github.com/ixiehao/ShotMap/releases) [フィードバック](https://github.com/ixiehao/ShotMap/issues/new/choose)

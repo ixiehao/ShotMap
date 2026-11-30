@@ -1,6 +1,6 @@
 # ShotMap
 
-> Turn videos into storyboard images on your Mac. Automatic frame selection, precise manual control, batch processing, and local PNG/JPG export. Free and open source.
+> Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.
 
 ## Pages
 
