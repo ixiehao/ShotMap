@@ -90,7 +90,8 @@ nav a:hover, .text-link:hover, footer a:hover { color: var(--blue); }
 h1, h2, h3, p { margin-top: 0; overflow-wrap: break-word; }
 h1, h2 { letter-spacing: -.055em; }
 h1 { max-width: 550px; margin-bottom: 23px; font-size: clamp(46px, 5vw, 64px); line-height: 1.02; }
-html:lang(en) .hero h1 { font-size: clamp(36px, 4vw, 56px); }
+html:lang(en) .hero-copy { container-type: inline-size; }
+html:lang(en) .hero h1 { font-size: clamp(32px, 11.5cqi, 56px); }
 .hero-summary { max-width: 510px; margin-bottom: 0; color: var(--muted); font-size: 18px; line-height: 1.56; }
 .hero-actions, .cta-actions { display: flex; align-items: center; gap: 20px; }
 .hero-actions { flex-wrap: wrap; }
@@ -185,7 +186,6 @@ footer span:nth-child(2) { margin-right: auto; color: var(--muted); font-weight:
   .language-options { left: 0; right: auto; max-width: calc(100vw - 40px); }
   .button-small { min-height: 34px; padding-inline: 12px; }
   h1 { font-size: clamp(40px, 12vw, 52px); }
-  html:lang(en) .hero h1 { font-size: clamp(32px, 8.4vw, 49px); }
   .hero { padding-block: 36px 48px; }
   .hero-summary { font-size: 17px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 14px; }
