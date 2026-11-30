@@ -19,14 +19,15 @@
 
 > **[Windows プレビュー版 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64 向けです。ZIP をすべて展開し、`ShotMap.exe` を起動します。.NET 10 Desktop Runtime、FFmpeg、ffprobe は同梱されており、別途インストールは不要です。プレビュー版は未署名です。
 
-![Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース](website/assets/workspace-ja.webp?v=20261101-release017)
+[![ShotMap で書き出した Tears of Steel の9コマとタイムコード](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **デモ映像のクレジット：** *Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ライセンス。この文書のスクリーンショットと操作デモに使用しています。
 
-## もう一度見つけたい場面のために
+## 編集素材が多いときは、開く動画をコマ一覧で選ぶ。
+
+素材ごとのコマ一覧を見比べ、開く動画を決めます。タイムコードを表示すれば、元の動画で同じ場面を探せます。
 
 - **家族や個人の記録：** ファイルを一つずつ開かずに、誕生日、旅行、夕日、子どもの成長の場面を探せます。
-- **動画制作や編集：** 編集ソフトに読み込む前に、素材をまとめて確認して必要なショットを選べます。
 - **動画フォルダの整理：** 各動画と同じフォルダに、場面を一覧できる画像を保存。必要ならタイムコードとファイル名も表示できます。
 
 ## 3ステップで場面を一枚に
@@ -34,6 +35,8 @@
 | 1. 動画を追加 | 2. 場面を選ぶ | 3. 画像を保存 |
 | --- | --- | --- |
 | 動画を一つ、または複数まとめてドラッグします。 | 自動選択した候補から、必要なコマだけ手動で調整します。 | 元動画と同じフォルダにPNG・JPG・WebPで保存します。 |
+
+![Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース](website/assets/workspace-ja.webp?v=20261101-release017)
 
 ## 場面もレイアウトも、自分で調整
 

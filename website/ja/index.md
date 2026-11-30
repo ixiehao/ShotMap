@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/ja/>
 
-Macで動画の場面を一覧に
-
 ## 動画の場面を、 一枚にまとめる。
 
 自動で選び、好きなコマに調整。複数動画もまとめて処理。家族の記録、旅行の動画、編集用の素材を見返しやすく。
+
+![ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[原寸で見る · Tears of Steel の9コマとタイムコード](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ macOS 版は7言語に対応。
 
 デモ画像には [Tears of Steel](https://mango.blender.org/)（2012）を使用しています。Blender Foundation / Blender Institute 制作、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ライセンス。
 
-![ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp?v=20261101-release017)
+### 編集素材が多いときは、開く動画をコマ一覧で選ぶ。
 
-ShotMap の日本語ワークスペース
-
-たくさんの動画も整理しやすく
-
-### 場面を見比べて、見たい動画を探す。
-
-1. #### 動画を追加 動画をドラッグして追加。複数まとめて追加できます。
+1. #### 動画を追加 素材をまとめてドラッグし、動画ごとに一枚のコマ一覧を作ります。
 
 2. #### 場面を確認 まず自動で選択。好きな場面に差し替えたり、1コマずつ調整したりできます。
 
 3. #### 画像に保存 元動画と同じフォルダにPNG・JPG・WebPで保存します。
 
-![ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp?v=20261101-release017)
 
-場面の流れを、一目で確認
+ShotMap の日本語ワークスペース
 
 好きな場面を選べます
 

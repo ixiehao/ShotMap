@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/ko/>
 
-MAC용 동영상 스토리보드
-
 ## 동영상 속 장면을 한 장의 이미지로.
 
 자동으로 고르고, 한 프레임씩 조정하고, 여러 영상을 한 번에 처리하세요. 가족 영상, 여행 기록, 편집용 클립을 살펴보기 편해집니다.
+
+![ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[원본 크기로 보기 · 타임코드가 표시된 Tears of Steel의 아홉 장면](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ macOS 앱은 7개 언어를 지원합니다.
 
 데모 이미지는 Blender Foundation / Blender Institute의 [Tears of Steel](https://mango.blender.org/)(2012)을 사용했습니다. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 라이선스에 따라 사용합니다.
 
-![동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면](https://ixiehao.github.io/ShotMap/assets/workspace-ko.webp?v=20261101-release017)
+### 편집할 영상이 많다면, 한 장에 모은 화면을 보고 열 영상을 고르세요.
 
-ShotMap 한국어 작업 화면
-
-많은 동영상도 정리하기 쉽게
-
-### 장면을 살펴보고 원하는 동영상을 찾으세요.
-
-1. #### 동영상 추가 동영상을 하나만 드래그하거나 여러 개를 한 번에 추가하세요.
+1. #### 동영상 추가 여러 클립을 한꺼번에 끌어다 놓으면 영상마다 한 장의 이미지가 만들어집니다.
 
 2. #### 장면 확인 자동 선택으로 시작한 뒤 원하는 프레임으로 바꾸거나 한 프레임씩 조정하세요.
 
 3. #### 이미지 저장 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요.
 
-![ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면](https://ixiehao.github.io/ShotMap/assets/workspace-ko.webp?v=20261101-release017)
 
-장면의 흐름을 한눈에
+ShotMap 한국어 작업 화면
 
 원하는 장면을 직접 선택
 

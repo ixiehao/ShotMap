@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/fr/>
 
-VOS VIDÉOS EN IMAGES SUR MAC
-
 ## Les scènes de vos vidéos, réunies en une image.
 
 Sélection automatique, réglage image par image et traitement par lot. Parcourez plus facilement vos souvenirs de famille, vos voyages et vos rushes.
+
+![Planche d’images créée par ShotMap à partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[Voir en taille réelle · Neuf images de Tears of Steel avec leurs timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [Télécharger pour macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ Changez de langue dans l’application, sans la redémarrer.
 
 Les images de démonstration proviennent de [Tears of Steel](https://mango.blender.org/) (2012), de Blender Foundation / Blender Institute, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-![ShotMap en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ShotMap/assets/workspace-fr.webp?v=20261101-release017)
+### Beaucoup de rushes ? Regardez les planches avant d’ouvrir un clip.
 
-Espace de travail ShotMap
-
-VOTRE COLLECTION PLUS FACILE À PARCOURIR
-
-### Parcourez les scènes. Retrouvez la bonne vidéo.
-
-1. #### Ajoutez vos vidéos Glissez une vidéo ou plusieurs à la fois.
+1. #### Ajoutez vos vidéos Déposez plusieurs clips pour créer une planche par vidéo.
 
 2. #### Vérifiez les images Commencez par la sélection automatique, puis remplacez ou ajustez chaque image.
 
 3. #### Exportez la planche Exportez un PNG, JPG ou WebP dans le dossier de la vidéo.
 
-![Planche d’images créée par ShotMap à partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMap en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ShotMap/assets/workspace-fr.webp?v=20261101-release017)
 
-Les scènes en un coup d’œil
+Espace de travail ShotMap
 
 À VOUS DE CHOISIR
 

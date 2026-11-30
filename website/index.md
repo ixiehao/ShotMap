@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/>
 
-VIDEO CONTACT SHEETS FOR MAC
+## Video Contact Sheet Maker for Mac
 
-## Turn video frames into one image.
+Turn each clip into one grid of screenshots. Choose frames automatically or swap them on the timeline, then save each grid beside its video.
 
-Drop in a video to make a grid of screenshots. Let ShotMap pick frames, swap any on the timeline, and save an image beside each video.
+![A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[View full size · Nine frames from Tears of Steel with timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ Switch languages in the app without restarting.
 
 Demo images use [Tears of Steel](https://mango.blender.org/) (2012) by Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-![ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017)
+### Lots of footage? Preview the contact sheets before opening a clip.
 
-ShotMap workspace
-
-MAKE YOUR VIDEO COLLECTION EASIER TO BROWSE
-
-### Browse the scenes. Find the video you want.
-
-1. #### Add your videos Drag in one clip or several at once.
+1. #### Add your videos Drop in a batch of clips to make one contact sheet per video.
 
 2. #### Review the storyboard Start with automatic selection, then replace or fine-tune any frame.
 
 3. #### Export your image Export a PNG, JPG or WebP beside the source video.
 
-![A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017)
 
-See the scenes at a glance
+ShotMap workspace
 
 YOU ARE IN CONTROL
 

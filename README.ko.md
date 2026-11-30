@@ -19,16 +19,15 @@
 
 > **[Windows 프리뷰 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64용입니다. ZIP 전체를 압축 해제하고 `ShotMap.exe`를 실행하세요. .NET 10 Desktop Runtime, FFmpeg, ffprobe가 포함되어 있어 별도로 설치할 필요가 없습니다. 이 프리뷰는 서명되지 않았습니다.
 
-![Tears of Steel의 장면을 스토리보드로 만드는 ShotMap 한국어 작업 화면](website/assets/workspace-ko.webp?v=20261101-release017)
-
-*스크린샷은 실제 앱의 영어 인터페이스입니다. 앱에서 한국어로 바꿀 수 있습니다.*
+[![ShotMap으로 내보낸 Tears of Steel의 아홉 장면과 타임코드](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **데모 영상 출처:** *Tears of Steel*(2012) © Blender Foundation / Blender Institute, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). 이 문서의 스크린샷과 동작 예시에 사용한 영상입니다.
 
-## 다시 보고 싶은 순간을 찾을 때
+## 편집할 영상이 많다면, 한 장에 모은 화면을 보고 열 영상을 고르세요.
+
+클립별 이미지를 비교해 열 파일을 고르세요. 타임코드를 표시하면 원본 영상에서 그 장면으로 돌아갈 수 있습니다.
 
 - **가족 영상과 개인 기록:** 파일을 하나씩 열지 않고 생일, 여행, 노을, 아이의 첫걸음이 담긴 동영상을 찾아보세요.
-- **영상 제작과 편집:** 편집 프로그램으로 가져오기 전에 여러 클립을 훑어보고 필요한 장면을 고르세요.
 - **동영상 폴더 정리:** 원본마다 한눈에 볼 수 있는 스토리보드를 저장하세요. 필요하면 타임코드와 파일 이름도 표시할 수 있습니다.
 
 ## 세 단계로 스토리보드 만들기
@@ -36,6 +35,10 @@
 | 1. 동영상 추가 | 2. 장면 선택 | 3. 이미지 저장 |
 | --- | --- | --- |
 | 동영상 하나 또는 여러 개를 드래그하세요. | 스마트 선택으로 시작하고 필요한 프레임을 직접 바꾸세요. | 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요. |
+
+![Tears of Steel의 장면을 스토리보드로 만드는 ShotMap 한국어 작업 화면](website/assets/workspace-ko.webp?v=20261101-release017)
+
+*스크린샷은 실제 앱의 영어 인터페이스입니다. 앱에서 한국어로 바꿀 수 있습니다.*
 
 ## 장면과 레이아웃을 원하는 대로
 

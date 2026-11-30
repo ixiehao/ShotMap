@@ -43,7 +43,7 @@
     <link rel="icon" type="image/x-icon" href="../favicon.ico?v=20261101-release017" />
     <link rel="icon" type="image/png" sizes="256x256" href="../assets/app-icon.png?v=20261101-release017" />
     <link rel="apple-touch-icon" href="../assets/app-icon.png?v=20261101-release017" />
-    <link rel="stylesheet" href="../styles.css?v=0dcc07a35b74" />
+    <link rel="stylesheet" href="../styles.css?v=90e9c1bcb819" />
     <script id="software-schema" type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.20","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/zh/","description":"从视频自动选取画面，拼成一张带时间码的截图网格。支持时间轴手动换帧、批量处理和 PNG、JPG、WebP 导出。免费开源，在 Mac 本机运行。","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017","featureList":"批量生成视频分镜图；自动选帧；手动逐帧调整；PNG、JPG 和 WebP 导出；可选文件名与时间码；本机处理；七种界面语言","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
     </script>
@@ -90,9 +90,14 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Mac 视频截图拼图</p>
           <h1 id="hero-title" data-i18n-html="heroTitle">视频截图，<br />拼成一张图。</h1>
           <p class="hero-summary" data-i18n="heroSummary">拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。</p>
+        </div>
+        <figure class="product-shot hero-shot">
+          <img src="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" fetchpriority="high" decoding="async" alt="由 ShotMap 为《Tears of Steel》生成的视频分镜图" data-i18n-alt="overviewAlt" />
+          <figcaption><a href="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" data-i18n="overviewCaption">查看大图 · 《Tears of Steel》的 9 帧画面与时间码</a></figcaption>
+        </figure>
+        <div class="hero-install">
           <div class="hero-actions">
             <a class="button" href="https://github.com/ixiehao/ShotMap/releases/latest"><span data-i18n="macosDownload">下载 macOS 版</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#download"></use></svg></a>
             <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-i18n="windowsPreview">Windows 预览版</a>
@@ -108,26 +113,21 @@
           </div>
           <p class="demo-credit" data-i18n-html="demoCredit">演示图片使用 <a href="https://mango.blender.org/" rel="noreferrer">《Tears of Steel》</a>（2012），由 Blender Foundation / Blender Institute 制作，采用 <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noreferrer">CC BY 3.0</a> 许可。</p>
         </div>
-        <figure class="product-shot hero-shot">
-          <img class="localized-product" src="../assets/workspace-zh.webp?v=20261101-release017" width="1800" height="1130" fetchpriority="high" decoding="async" alt="ShotMap 中文工作区：视频队列、分镜预览和设置面板" />
-          <figcaption data-i18n="productCaption">ShotMap 中文工作区</figcaption>
-        </figure>
       </section>
 
       <section id="how-it-works" class="section shell workflow" aria-labelledby="workflow-title">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="workflowEyebrow">视频再多，也方便整理</p>
-          <h2 id="workflow-title" data-i18n="workflowTitle">先看分镜图，再找想看的视频。</h2>
+          <h2 id="workflow-title" data-i18n="workflowTitle">一堆剪辑素材，先看截图拼图再决定打开哪段</h2>
         </div>
         <div class="workflow-layout">
           <ol class="steps">
-            <li><h3 data-i18n="stepOneTitle">添加视频</h3><p data-i18n="stepOneText">拖入一部视频，也可以一次加入多部。</p></li>
+            <li><h3 data-i18n="stepOneTitle">添加视频</h3><p data-i18n="stepOneText">一次拖入多段素材，每段视频生成一张截图拼图。</p></li>
             <li><h3 data-i18n="stepTwoTitle">查看并微调</h3><p data-i18n="stepTwoText">先自动选出一组画面，再按需替换、逐帧微调。</p></li>
             <li><h3 data-i18n="stepThreeTitle">导出分镜图</h3><p data-i18n="stepThreeText">导出 PNG、JPG 或 WebP，默认保存在原视频旁。</p></li>
           </ol>
           <figure class="product-shot overview-shot">
-            <img src="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" loading="lazy" decoding="async" alt="由 ShotMap 为《Tears of Steel》生成的视频分镜图" data-i18n-alt="overviewAlt" />
-            <figcaption data-i18n="overviewCaption">一张图，快速浏览视频画面</figcaption>
+            <img class="localized-product" src="../assets/workspace-zh.webp?v=20261101-release017" width="1800" height="1130" loading="lazy" decoding="async" alt="ShotMap 中文工作区：视频队列、分镜预览和设置面板" />
+            <figcaption data-i18n="productCaption">ShotMap 中文工作区</figcaption>
           </figure>
         </div>
       </section>
