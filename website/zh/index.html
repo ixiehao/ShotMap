@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="把视频编成一张分镜图，方便浏览、查找和整理。ShotMap 支持自动选帧、手动精调、批量生成分镜图，在 Mac 本机导出 PNG/JPG，免费开源，内置七种语言。" />
+    <meta name="description" content="从视频自动选取画面，拼成一张带时间码的截图网格。支持时间轴手动换帧、批量处理和 PNG、JPG、WebP 导出。免费开源，在 Mac 本机运行。" />
     <meta name="author" content="ixiehao" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#f7f9fc" />
@@ -26,8 +26,8 @@
     <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="ko_KR" />
-    <meta property="og:title" content="ShotMap — 把视频，编成一张分镜图。" />
-    <meta property="og:description" content="自动选帧，手动精调，批量整理视频。导出方便查看和分享的 PNG 或 JPG，视频始终留在你的 Mac 上。" />
+    <meta property="og:title" content="ShotMap — 视频截图，拼成一张图" />
+    <meta property="og:description" content="拖入视频，自动挑选画面并拼成一张图。支持时间轴换帧和批量导出 PNG、JPG、WebP，在 Mac 本机完成。" />
     <meta property="og:image" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
     <meta property="og:image:secure_url" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
     <meta property="og:image:type" content="image/jpeg" />
@@ -35,8 +35,8 @@
     <meta property="og:image:height" content="640" />
     <meta id="og-image-alt" property="og:image:alt" content="ShotMap 新标志与《Tears of Steel》真实分镜预览" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ShotMap — 把视频，编成一张分镜图。" />
-    <meta name="twitter:description" content="自动选帧，手动精调，批量整理视频。导出方便查看和分享的 PNG 或 JPG，视频始终留在你的 Mac 上。" />
+    <meta name="twitter:title" content="ShotMap — 视频截图，拼成一张图" />
+    <meta name="twitter:description" content="拖入视频，自动挑选画面并拼成一张图。支持时间轴换帧和批量导出 PNG、JPG、WebP，在 Mac 本机完成。" />
     <meta name="twitter:image" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
     <meta id="twitter-image-alt" name="twitter:image:alt" content="ShotMap 新标志与《Tears of Steel》真实分镜预览" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=20261101-release017" />
@@ -45,12 +45,12 @@
     <link rel="apple-touch-icon" href="../assets/app-icon.png?v=20261101-release017" />
     <link rel="stylesheet" href="../styles.css?v=0dcc07a35b74" />
     <script id="software-schema" type="application/ld+json">
-      {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.20","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/zh/","description":"把视频编成一张分镜图，方便浏览、查找和整理。ShotMap 支持自动选帧、手动精调、批量生成分镜图，在 Mac 本机导出 PNG/JPG，免费开源，内置七种语言。","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017","featureList":"批量生成视频分镜图；自动选帧；手动逐帧调整；PNG 和 JPG 导出；可选文件名与时间码；本机处理；七种界面语言","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
+      {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.20","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/zh/","description":"从视频自动选取画面，拼成一张带时间码的截图网格。支持时间轴手动换帧、批量处理和 PNG、JPG、WebP 导出。免费开源，在 Mac 本机运行。","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017","featureList":"批量生成视频分镜图；自动选帧；手动逐帧调整；PNG、JPG 和 WebP 导出；可选文件名与时间码；本机处理；七种界面语言","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
     </script>
     <script id="faq-schema" type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"使用 ShotMap 需要注册账号吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。下载应用后，就能在 Mac 上开始制作分镜图。"}},{"@type":"Question","name":"支持哪些 Mac？","acceptedAnswer":{"@type":"Answer","text":"支持 macOS 13 或更高版本。请在版本发布页选择 Apple Silicon（M 系列）或 Intel 安装包。"}},{"@type":"Question","name":"我可以自己替换某一帧吗？","acceptedAnswer":{"@type":"Answer","text":"可以。智能选帧只是起点；手动选择画面让你决定最终画面。"}},{"@type":"Question","name":"分镜图保存在哪里？","acceptedAnswer":{"@type":"Answer","text":"默认保存在原视频旁边。你也可以用“另存为”选择其他位置。"}}]}
     </script>
-    <title>ShotMap｜Mac 视频一键拼图工具</title>
+    <title>ShotMap｜Mac 视频截图拼图工具</title>
     <!-- search-discovery:start -->
     <link rel="alternate" type="text/markdown" href="https://ixiehao.github.io/ShotMap/zh/index.md" />
     <link rel="describedby" type="text/plain" href="https://ixiehao.github.io/ShotMap/llms.txt" />
@@ -90,15 +90,15 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">Mac 视频一键拼图</p>
-          <h1 id="hero-title" data-i18n-html="heroTitle">把视频，<br />编成一张分镜图。</h1>
-          <p class="hero-summary" data-i18n="heroSummary">自动选帧，手动精调，批量生成。浏览家庭录像、旅行片段和剪辑素材，都更方便。</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">Mac 视频截图拼图</p>
+          <h1 id="hero-title" data-i18n-html="heroTitle">视频截图，<br />拼成一张图。</h1>
+          <p class="hero-summary" data-i18n="heroSummary">拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。</p>
           <div class="hero-actions">
             <a class="button" href="https://github.com/ixiehao/ShotMap/releases/latest"><span data-i18n="macosDownload">下载 macOS 版</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#download"></use></svg></a>
-            <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1" data-i18n="windowsPreview">Windows 预览版</a>
+            <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-i18n="windowsPreview">Windows 预览版</a>
           </div>
           <p class="compatibility" data-i18n="compatibility">macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源</p>
-          <p class="compatibility" data-i18n="windowsPreviewDetail">Windows 11 x64 · 便携 ZIP · 内含 .NET 10 · 需另行配置 FFmpeg 和 ffprobe · 未签名</p>
+          <p class="compatibility" data-i18n="windowsPreviewDetail">Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。</p>
           <div class="app-languages">
             <p class="app-languages-title" id="app-languages-title"><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#language"></use></svg><span data-i18n="appLanguagesTitle">macOS 版内置七种语言。</span></p>
             <ul class="app-language-list" aria-labelledby="app-languages-title">
@@ -123,7 +123,7 @@
           <ol class="steps">
             <li><h3 data-i18n="stepOneTitle">添加视频</h3><p data-i18n="stepOneText">拖入一部视频，也可以一次加入多部。</p></li>
             <li><h3 data-i18n="stepTwoTitle">查看并微调</h3><p data-i18n="stepTwoText">先自动选出一组画面，再按需替换、逐帧微调。</p></li>
-            <li><h3 data-i18n="stepThreeTitle">导出分镜图</h3><p data-i18n="stepThreeText">导出 PNG 或 JPG，默认保存在原视频旁。</p></li>
+            <li><h3 data-i18n="stepThreeTitle">导出分镜图</h3><p data-i18n="stepThreeText">导出 PNG、JPG 或 WebP，默认保存在原视频旁。</p></li>
           </ol>
           <figure class="product-shot overview-shot">
             <img src="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" loading="lazy" decoding="async" alt="由 ShotMap 为《Tears of Steel》生成的视频分镜图" data-i18n-alt="overviewAlt" />
@@ -198,7 +198,7 @@
         <p class="cta-detail" data-i18n="ctaDetail">从第一张分镜图开始整理视频。免费开源，内置七种语言。</p>
         <div class="cta-actions">
           <a class="button" href="https://github.com/ixiehao/ShotMap/releases/latest"><span data-i18n="macosDownload">下载 macOS 版</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#download"></use></svg></a>
-          <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1" data-download="windows-preview" data-i18n="windowsPreview">Windows 预览版</a>
+          <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-download="windows-preview" data-i18n="windowsPreview">Windows 预览版</a>
           <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap"><span data-i18n="ctaGithub">在 GitHub 查看</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#brand-github"></use></svg></a>
         </div>
       </section>

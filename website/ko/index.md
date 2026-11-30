@@ -1,6 +1,6 @@
 # ShotMap — Mac 동영상 스토리보드 만들기
 
-> 동영상 속 장면을 한 장의 이미지로 모으세요. 자동 프레임 선택, 정밀한 수동 조정, 일괄 처리와 Mac 내 PNG/JPG 저장을 지원하는 무료 오픈 소스 앱. 7개 언어 지원.
+> 동영상 속 장면을 한 장의 이미지로 모으세요. 자동 프레임 선택, 정밀한 수동 조정, 일괄 처리와 Mac 내 PNG/JPG/WebP 저장을 지원하는 무료 오픈 소스 앱. 7개 언어 지원.
 
 <https://ixiehao.github.io/ShotMap/ko/>
 
@@ -10,11 +10,11 @@ MAC용 동영상 스토리보드
 
 자동으로 고르고, 한 프레임씩 조정하고, 여러 영상을 한 번에 처리하세요. 가족 영상, 여행 기록, 편집용 클립을 살펴보기 편해집니다.
 
-[macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)
+[macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13 이상 · Apple Silicon 및 Intel · 무료 오픈 소스
 
-Windows 11 x64 · 포터블 ZIP · .NET 10 포함 · FFmpeg와 ffprobe 필요 · 서명 없음
+Windows 11 x64 · 서명되지 않은 포터블 ZIP. 압축을 모두 풀고 ShotMap.exe를 실행하세요. .NET 10, FFmpeg, ffprobe는 포함되어 있어 별도 설치가 필요 없습니다.
 
 macOS 앱은 7개 언어를 지원합니다.
 
@@ -48,7 +48,7 @@ ShotMap 한국어 작업 화면
 
 2. #### 장면 확인 자동 선택으로 시작한 뒤 원하는 프레임으로 바꾸거나 한 프레임씩 조정하세요.
 
-3. #### 이미지 저장 원본 동영상과 같은 폴더에 PNG나 JPG로 저장하세요.
+3. #### 이미지 저장 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요.
 
 ![ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -122,6 +122,6 @@ macOS 13 이상을 지원합니다. 릴리스 페이지에서 Apple Silicon(M �
 
 첫 스토리보드를 Mac에서 만들어 보세요. 무료 오픈 소스 앱이며 7개 언어를 지원합니다.
 
-[macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1) [GitHub에서 보기](https://github.com/ixiehao/ShotMap)
+[macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [GitHub에서 보기](https://github.com/ixiehao/ShotMap)
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [릴리스](https://github.com/ixiehao/ShotMap/releases) [의견 보내기](https://github.com/ixiehao/ShotMap/issues/new/choose)

@@ -18,7 +18,7 @@
 
 ## Copy and localization
 
-Lead with the visitor's problem and the plain-language outcome. The main message is: “Turn videos into storyboards” / “把视频，编成一张分镜图。” / “動画の場面を、一枚にまとめる。” Support it with four concrete benefits: browse video content in one image, refine automatic picks by hand, process several videos in a batch, and export ordinary PNG/JPG images for viewing and sharing. “你的视频，不再难找。” remains a supporting benefit of visual browsing, not a claim that the app provides content search.
+Describe the outcome in everyday terms. The English and Simplified Chinese headlines explain that video frames become one image, and the English page title uses “video contact sheet”. The Japanese headline uses “動画の場面を、一枚にまとめる。” Show automatic selection, manual replacement, batch processing, and PNG/JPG/WebP export. Visual browsing helps people find footage by looking through the exported grids.
 
 Keep claims within the released Mac app's capabilities. Smart Select can preserve the user's selected frames while filling the remaining slots; it does not guarantee the best expression or identify a personally meaningful event. Do not advertise the proposed iPhone app, semantic search, blink/smile detection, full-resolution individual-photo export, or measured speed advantages as shipped features. Avoid obscure metaphors, keyword stuffing, and literal translations that sound unnatural. Keep product facts and user control consistent across locales; localize sentence structure naturally.
 

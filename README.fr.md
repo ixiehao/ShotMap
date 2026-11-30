@@ -11,19 +11,17 @@
 
 **L’application macOS est disponible en 7 langues :** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Toutes sont incluses dans un seul téléchargement.
 
-![ShotMap en français crée une planche à partir de Tears of Steel](website/assets/workspace-fr.webp?v=20261101-release017)
-
-*L’exemple ci-dessus montre l’interface en anglais. L’application est aussi disponible en français.*
-
-## Les scènes de vos vidéos, réunies en une image.
-
 **ShotMap** est une application Mac gratuite et open source qui rassemble les scènes d’une vidéo sur une planche d’images. Parcourez vos souvenirs de famille, vos voyages ou vos rushes sans ouvrir chaque fichier ni parcourir sa barre de lecture.
 
 Commencez par la sélection automatique, puis remplacez ou ajustez chaque image dans la chronologie. Ajoutez plusieurs vidéos pour les traiter par lot et exportez des PNG, JPG ou WebP dans le dossier des originaux. Tout se fait sur votre Mac, sans compte ni envoi de vidéos en ligne.
 
 > **Pour commencer :** [Télécharger pour macOS](https://github.com/ixiehao/ShotMap/releases/latest) · DMG Apple Silicon / Intel · macOS 13 ou ultérieur · Apple Silicon et Intel
 
-> **[Aperçu Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.1)** · Pour Windows 11 x64. Décompressez l’archive ZIP et ouvrez `ShotMap.exe`. Le runtime .NET 10 Desktop est inclus. Configurez séparément FFmpeg et ffprobe en version x64 en suivant le README fourni. L’export WebP nécessite l’encodeur `libwebp`. Cette version n’est pas signée.
+> **[Aperçu Windows 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Pour Windows 11 x64. Décompressez entièrement le ZIP et ouvrez `ShotMap.exe`. Le runtime .NET 10 Desktop, FFmpeg et ffprobe sont inclus. Aucune installation supplémentaire n’est nécessaire. Cette version est non signée.
+
+![ShotMap en français crée une planche à partir de Tears of Steel](website/assets/workspace-fr.webp?v=20261101-release017)
+
+*L’exemple ci-dessus montre l’interface en anglais. L’application est aussi disponible en français.*
 
 > **Vidéo de démonstration :** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Les captures et l’animation utilisent cette vidéo.
 
