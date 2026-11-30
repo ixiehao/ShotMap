@@ -26,7 +26,7 @@
     <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="ko_KR" />
-    <meta property="og:title" content="ShotMap — Turn video frames into one image" />
+    <meta property="og:title" content="ShotMap — Video Contact Sheet Maker for Mac" />
     <meta property="og:description" content="Turn each video into a grid of screenshots. Pick frames automatically, refine them on a timeline, and export a PNG, JPG or WebP on your Mac." />
     <meta property="og:image" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
     <meta property="og:image:secure_url" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
@@ -35,7 +35,7 @@
     <meta property="og:image:height" content="640" />
     <meta id="og-image-alt" property="og:image:alt" content="ShotMap on macOS with its new logo and a real Tears of Steel storyboard" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ShotMap — Turn video frames into one image" />
+    <meta name="twitter:title" content="ShotMap — Video Contact Sheet Maker for Mac" />
     <meta name="twitter:description" content="Turn each video into a grid of screenshots. Pick frames automatically, refine them on a timeline, and export a PNG, JPG or WebP on your Mac." />
     <meta name="twitter:image" content="https://ixiehao.github.io/ShotMap/assets/social-preview.jpg?v=20261101-release017" />
     <meta id="twitter-image-alt" name="twitter:image:alt" content="ShotMap on macOS with its new logo and a real Tears of Steel storyboard" />
@@ -43,7 +43,7 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=20261101-release017" />
     <link rel="icon" type="image/png" sizes="256x256" href="assets/app-icon.png?v=20261101-release017" />
     <link rel="apple-touch-icon" href="assets/app-icon.png?v=20261101-release017" />
-    <link rel="stylesheet" href="styles.css?v=0dcc07a35b74" />
+    <link rel="stylesheet" href="styles.css?v=ae9862e0fe62" />
     <script id="software-schema" type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.20","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/","description":"Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017","featureList":"Batch video storyboards; automatic frame selection; manual frame control; PNG, JPG and WebP export; optional filenames and timecodes; local processing; seven interface languages","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
     </script>
@@ -90,9 +90,14 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">VIDEO CONTACT SHEETS FOR MAC</p>
-          <h1 id="hero-title" data-i18n-html="heroTitle">Turn video frames<br />into one image.</h1>
-          <p class="hero-summary" data-i18n="heroSummary">Drop in a video to make a grid of screenshots. Let ShotMap pick frames, swap any on the timeline, and save an image beside each video.</p>
+          <h1 id="hero-title" data-i18n-html="heroTitle">Video Contact Sheet<br />Maker for Mac</h1>
+          <p class="hero-summary" data-i18n="heroSummary">Turn each clip into one grid of screenshots. Choose frames automatically or swap them on the timeline, then save each grid beside its video.</p>
+        </div>
+        <figure class="product-shot hero-shot">
+          <img src="assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" fetchpriority="high" decoding="async" alt="A ShotMap storyboard generated from Tears of Steel" data-i18n-alt="overviewAlt" />
+          <figcaption><a href="assets/tears-of-steel-storyboard.webp?v=20261101-release017" data-i18n="overviewCaption">View full size · Nine frames from Tears of Steel with timecodes</a></figcaption>
+        </figure>
+        <div class="hero-install">
           <div class="hero-actions">
             <a class="button" href="https://github.com/ixiehao/ShotMap/releases/latest"><span data-i18n="macosDownload">Download for macOS</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/tabler-icons.svg?v=20261026-seven-locales#download"></use></svg></a>
             <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-i18n="windowsPreview">Windows preview</a>
@@ -108,26 +113,21 @@
           </div>
           <p class="demo-credit" data-i18n-html="demoCredit">Demo images use <a href="https://mango.blender.org/" rel="noreferrer">Tears of Steel</a> (2012) by Blender Foundation / Blender Institute, licensed under <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noreferrer">CC BY 3.0</a>.</p>
         </div>
-        <figure class="product-shot hero-shot">
-          <img class="localized-product" src="assets/workspace-en.webp?v=20261101-release017" width="1800" height="1130" fetchpriority="high" decoding="async" alt="ShotMap workspace showing the video queue, storyboard preview, and settings panel" />
-          <figcaption data-i18n="productCaption">ShotMap workspace</figcaption>
-        </figure>
       </section>
 
       <section id="how-it-works" class="section shell workflow" aria-labelledby="workflow-title">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="workflowEyebrow">MAKE YOUR VIDEO COLLECTION EASIER TO BROWSE</p>
-          <h2 id="workflow-title" data-i18n="workflowTitle">Browse the scenes. Find the video you want.</h2>
+          <h2 id="workflow-title" data-i18n="workflowTitle">Lots of footage? Preview the contact sheets before opening a clip.</h2>
         </div>
         <div class="workflow-layout">
           <ol class="steps">
-            <li><h3 data-i18n="stepOneTitle">Add your videos</h3><p data-i18n="stepOneText">Drag in one clip or several at once.</p></li>
+            <li><h3 data-i18n="stepOneTitle">Add your videos</h3><p data-i18n="stepOneText">Drop in a batch of clips to make one contact sheet per video.</p></li>
             <li><h3 data-i18n="stepTwoTitle">Review the storyboard</h3><p data-i18n="stepTwoText">Start with automatic selection, then replace or fine-tune any frame.</p></li>
             <li><h3 data-i18n="stepThreeTitle">Export your image</h3><p data-i18n="stepThreeText">Export a PNG, JPG or WebP beside the source video.</p></li>
           </ol>
           <figure class="product-shot overview-shot">
-            <img src="assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" loading="lazy" decoding="async" alt="A ShotMap storyboard generated from Tears of Steel" data-i18n-alt="overviewAlt" />
-            <figcaption data-i18n="overviewCaption">See the scenes at a glance</figcaption>
+            <img class="localized-product" src="assets/workspace-en.webp?v=20261101-release017" width="1800" height="1130" loading="lazy" decoding="async" alt="ShotMap workspace showing the video queue, storyboard preview, and settings panel" />
+            <figcaption data-i18n="productCaption">ShotMap workspace</figcaption>
           </figure>
         </div>
       </section>

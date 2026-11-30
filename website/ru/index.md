@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/ru/>
 
-КАДРЫ ИЗ ВИДЕО НА ВАШЕМ MAC
-
 ## Кадры из видео — на одном изображении.
 
 Автовыбор кадров, точная ручная настройка и пакетная обработка. Семейные записи, видео из поездок и материалы для монтажа удобнее просматривать.
+
+![Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[Полный размер · Девять кадров из Tears of Steel с таймкодами](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 В примерах использован фильм [Tears of Steel](https://mango.blender.org/) (2012), Blender Foundation / Blender Institute. Лицензия: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-![ShotMap на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ShotMap/assets/workspace-ru.webp?v=20261101-release017)
+### Много материала для монтажа? Выберите ролик по раскадровке.
 
-Рабочее окно ShotMap
-
-КОЛЛЕКЦИЮ ВИДЕО ПРОЩЕ ПРОСМАТРИВАТЬ
-
-### Посмотрите кадры. Найдите нужное видео.
-
-1. #### Добавьте видео Перетащите один файл или сразу несколько.
+1. #### Добавьте видео Перетащите несколько файлов, чтобы получить по одной раскадровке на ролик.
 
 2. #### Проверьте кадры Начните с автовыбора, затем замените кадры или уточните момент покадрово.
 
 3. #### Сохраните изображение Сохраните PNG, JPG или WebP рядом с исходным видео.
 
-![Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMap на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ShotMap/assets/workspace-ru.webp?v=20261101-release017)
 
-Сцены из видео — на одном изображении
+Рабочее окно ShotMap
 
 ВЫБОР ЗА ВАМИ
 

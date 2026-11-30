@@ -1,6 +1,6 @@
 <p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
 
-# 视频一键拼图（ShotMap）
+# ShotMap — 视频截图，拼成一张图
 
 [![最新版本](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
 [![自动验证](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
@@ -19,14 +19,15 @@
 
 > **[Windows 预览版 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · 适用于 Windows 11 x64。完整解压 ZIP 后打开 `ShotMap.exe`。已内置 .NET 10 桌面运行时、FFmpeg 和 ffprobe，无需另行安装。此预览版未签名。
 
-![ShotMap 中文工作区正在处理《Tears of Steel》并生成分镜图](website/assets/workspace-zh.webp?v=20261101-release017)
+[![ShotMap 从《Tears of Steel》导出的 9 格截图拼图，带时间码](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **演示视频署名：**《Tears of Steel》（2012）© Blender Foundation / Blender Institute，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。下方的软件截图和动图均使用该视频制作。
 
-## 为想找回的那些片段而做
+## 一堆剪辑素材，先看截图拼图再决定打开哪段
+
+把一批素材拖进 ShotMap，每段各生成一张图。先扫一遍拼图，把需要的片段交给剪辑软件。显示时间码，方便在原视频中定位同一画面。
 
 - **家庭与个人影像：**不用逐个打开文件，也能找到生日、旅行、日落或孩子成长的片段。
-- **创作者与剪辑师：**在导入剪辑软件前，先快速浏览一批素材，找到真正需要的镜头。
 - **整理视频文件夹：**为每段原片保存一张易读的分镜图；需要时还可显示时间码和文件名。
 
 ## 三步生成分镜图
@@ -34,6 +35,8 @@
 | 1. 添加视频 | 2. 选择关键画面 | 3. 保存分镜图 |
 | --- | --- | --- |
 | 拖入一个或多个视频。 | 先用智能选帧，再按需手动替换。 | 在原视频旁导出 PNG、JPG 或 WebP。 |
+
+![ShotMap 中文工作区正在处理《Tears of Steel》并生成分镜图](website/assets/workspace-zh.webp?v=20261101-release017)
 
 ## 画面与排版，都按你的需要调整
 

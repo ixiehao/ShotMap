@@ -19,16 +19,15 @@ Empieza con la selección automática y después sustituye o ajusta cualquier fo
 
 > **[Versión preliminar 2 para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Para Windows 11 x64. Extrae por completo el ZIP y abre `ShotMap.exe`. .NET 10 Desktop Runtime, FFmpeg y ffprobe vienen incluidos. No hace falta instalarlos por separado. Esta versión está sin firmar.
 
-![ShotMap en español creando un mosaico de Tears of Steel](website/assets/workspace-es.webp?v=20261101-release017)
-
-*El ejemplo muestra la interfaz en inglés. La app también está disponible en español.*
+[![Nueve fotogramas de Tears of Steel con códigos de tiempo, exportados con ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **Vídeo de demostración:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las capturas y la animación usan este vídeo.
 
-## Para esos momentos que quieres volver a encontrar
+## ¿Mucho material de edición? Mira los mosaicos antes de abrir un clip.
+
+Compara los mosaicos de tus clips para decidir qué archivos abrir. Muestra los códigos de tiempo para localizar el momento en el vídeo original.
 
 - **Recuerdos personales y familiares:** localiza un cumpleaños, un viaje, una puesta de sol o los primeros pasos de un niño sin abrir cada archivo.
-- **Creación y edición:** revisa un lote de vídeos antes de elegir el material que llevarás a tu programa de edición.
 - **Organización de carpetas:** guarda un mosaico junto a cada vídeo original y añade marcas de tiempo y nombres de archivo si los necesitas.
 
 ## Del vídeo al mosaico en tres pasos
@@ -36,6 +35,10 @@ Empieza con la selección automática y después sustituye o ajusta cualquier fo
 | 1. Añade vídeos | 2. Elige los momentos | 3. Guarda el mosaico |
 | --- | --- | --- |
 | Arrastra un vídeo o añade varios a la cola. | Usa Selección auto y ajusta los fotogramas a mano. | Exporta un PNG, JPG o WebP junto al vídeo original. |
+
+![ShotMap en español creando un mosaico de Tears of Steel](website/assets/workspace-es.webp?v=20261101-release017)
+
+*El ejemplo muestra la interfaz en inglés. La app también está disponible en español.*
 
 ## Elige las imágenes y su presentación
 

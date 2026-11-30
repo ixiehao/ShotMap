@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/es/>
 
-MOSAICOS DE VÍDEO PARA MAC
-
 ## Las escenas de tu vídeo, en una sola imagen.
 
 Selección automática, ajuste manual y procesamiento por lotes. Revisa con más facilidad grabaciones familiares, viajes y material de edición.
+
+![Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ Cambia de idioma en la app sin reiniciarla.
 
 Las imágenes de demostración usan [Tears of Steel](https://mango.blender.org/) (2012), de Blender Foundation / Blender Institute, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-![ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp?v=20261101-release017)
+### ¿Mucho material de edición? Mira los mosaicos antes de abrir un clip.
 
-Espacio de trabajo de ShotMap
-
-UNA COLECCIÓN DE VÍDEOS MÁS FÁCIL DE REVISAR
-
-### Mira las escenas. Encuentra el vídeo que buscas.
-
-1. #### Añade tus vídeos Arrastra un vídeo o varios a la vez.
+1. #### Añade tus vídeos Arrastra varios clips para crear un mosaico por vídeo.
 
 2. #### Revisa las imágenes Empieza con la selección automática y después sustituye o ajusta cualquier fotograma.
 
 3. #### Exporta el mosaico Exporta un PNG, JPG o WebP junto al vídeo original.
 
-![Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp?v=20261101-release017)
 
-Las escenas, de un vistazo
+Espacio de trabajo de ShotMap
 
 TÚ ELIGES LAS IMÁGENES
 

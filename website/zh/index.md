@@ -4,11 +4,13 @@
 
 <https://ixiehao.github.io/ShotMap/zh/>
 
-Mac 视频截图拼图
-
 ## 视频截图， 拼成一张图。
 
 拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。
+
+![由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+
+[查看大图 · 《Tears of Steel》的 9 帧画面与时间码](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 [下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
 
@@ -36,23 +38,17 @@ macOS 版内置七种语言。
 
 演示图片使用 [《Tears of Steel》](https://mango.blender.org/)（2012），由 Blender Foundation / Blender Institute 制作，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。
 
-![ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017)
+### 一堆剪辑素材，先看截图拼图再决定打开哪段
 
-ShotMap 中文工作区
-
-视频再多，也方便整理
-
-### 先看分镜图，再找想看的视频。
-
-1. #### 添加视频 拖入一部视频，也可以一次加入多部。
+1. #### 添加视频 一次拖入多段素材，每段视频生成一张截图拼图。
 
 2. #### 查看并微调 先自动选出一组画面，再按需替换、逐帧微调。
 
 3. #### 导出分镜图 导出 PNG、JPG 或 WebP，默认保存在原视频旁。
 
-![由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+![ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017)
 
-一张图，快速浏览视频画面
+ShotMap 中文工作区
 
 画面由你决定
 

@@ -1,6 +1,6 @@
 <p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
 
-# ShotMap
+# ShotMap — Video Contact Sheet Maker for Mac
 
 [![Latest release](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
 [![Verify](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
@@ -19,14 +19,15 @@ Start with automatic frame selection, then replace or fine-tune any frame on the
 
 > **[Windows preview 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · For Windows 11 x64. Extract the entire ZIP and open `ShotMap.exe`. The package includes the .NET 10 Desktop Runtime, FFmpeg and ffprobe. No separate installation is needed. The preview is unsigned.
 
-![ShotMap's real English workspace creating a storyboard from Tears of Steel](website/assets/workspace-en.webp?v=20261101-release017)
+[![Nine frames from Tears of Steel with timecodes, exported by ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **Demo footage:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The screenshots and animation below use this footage.
 
-## For the moments you want to find again
+## Lots of footage? Preview the contact sheets before opening a clip.
+
+Compare the contact sheets from a batch of clips to decide which files to open. Turn on timecodes to come back to the exact moment.
 
 - **Family and personal archives:** locate a birthday, trip, sunset, or first step without opening every file.
-- **Creators and editors:** scan a batch of clips before bringing the right material into an editing timeline.
 - **Organising a video folder:** save an easy-to-scan storyboard beside each original video, with optional timecodes and filenames.
 
 ## From video to storyboard in three steps
@@ -34,6 +35,8 @@ Start with automatic frame selection, then replace or fine-tune any frame on the
 | 1. Add videos | 2. Choose the moments | 3. Save the storyboard |
 | --- | --- | --- |
 | Drop in one video or queue several. | Start with Smart Select, then adjust any frame yourself. | Export a PNG, JPG, or WebP beside the original video. |
+
+![ShotMap's real English workspace creating a storyboard from Tears of Steel](website/assets/workspace-en.webp?v=20261101-release017)
 
 ## Choose the frames and layout that work for you
 

@@ -5,7 +5,7 @@ social preview. Keep the public metadata below aligned with the stable release.
 
 ## Repository description
 
-`ShotMap turns videos into storyboard images on Mac — automatic frame selection, precise manual control, batch processing, and local PNG/JPG export.`
+`ShotMap — Video Contact Sheet Maker for Mac. Turn each clip into a screenshot grid with automatic frame selection, timeline edits and batch PNG/JPG/WebP export.`
 
 ## Suggested topics
 

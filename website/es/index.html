@@ -43,7 +43,7 @@
     <link rel="icon" type="image/x-icon" href="../favicon.ico?v=20261101-release017" />
     <link rel="icon" type="image/png" sizes="256x256" href="../assets/app-icon.png?v=20261101-release017" />
     <link rel="apple-touch-icon" href="../assets/app-icon.png?v=20261101-release017" />
-    <link rel="stylesheet" href="../styles.css?v=0dcc07a35b74" />
+    <link rel="stylesheet" href="../styles.css?v=ae9862e0fe62" />
     <script id="software-schema" type="application/ld+json">
       {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.20","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/es/","description":"Reúne las escenas de un vídeo en una imagen en tu Mac. Selección automática, ajuste manual, procesamiento por lotes y exportación local PNG, JPG o WebP. Gratis y de código abierto.","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-es.webp?v=20261101-release017","featureList":"Mosaicos de vídeo por lotes; selección automática; ajuste manual de fotogramas; exportación PNG, JPG y WebP; nombres de archivo y códigos de tiempo opcionales; procesamiento local; siete idiomas","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
     </script>
@@ -89,9 +89,14 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">MOSAICOS DE VÍDEO PARA MAC</p>
           <h1 id="hero-title" data-i18n-html="heroTitle">Las escenas de tu vídeo,<br />en una sola imagen.</h1>
           <p class="hero-summary" data-i18n="heroSummary">Selección automática, ajuste manual y procesamiento por lotes. Revisa con más facilidad grabaciones familiares, viajes y material de edición.</p>
+        </div>
+        <figure class="product-shot hero-shot">
+          <img src="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" fetchpriority="high" decoding="async" alt="Mosaico creado con ShotMap a partir de Tears of Steel" data-i18n-alt="overviewAlt" />
+          <figcaption><a href="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" data-i18n="overviewCaption">Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo</a></figcaption>
+        </figure>
+        <div class="hero-install">
           <div class="hero-actions">
             <a class="button" href="https://github.com/ixiehao/ShotMap/releases/latest"><span data-i18n="macosDownload">Descargar para macOS</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="../assets/tabler-icons.svg?v=20261026-seven-locales#download"></use></svg></a>
             <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-i18n="windowsPreview">Versión preliminar para Windows</a>
@@ -107,26 +112,21 @@
           </div>
           <p class="demo-credit" data-i18n-html="demoCredit">Las imágenes de demostración usan <a href="https://mango.blender.org/" rel="noreferrer">Tears of Steel</a> (2012), de Blender Foundation / Blender Institute, con licencia <a href="https://creativecommons.org/licenses/by/3.0/" rel="license noreferrer">CC BY 3.0</a>.</p>
         </div>
-        <figure class="product-shot hero-shot">
-          <img class="localized-product" src="../assets/workspace-es.webp?v=20261101-release017" width="1800" height="1130" fetchpriority="high" decoding="async" alt="ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes" />
-          <figcaption data-i18n="productCaption">Espacio de trabajo de ShotMap</figcaption>
-        </figure>
       </section>
 
       <section id="how-it-works" class="section shell workflow" aria-labelledby="workflow-title">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="workflowEyebrow">UNA COLECCIÓN DE VÍDEOS MÁS FÁCIL DE REVISAR</p>
-          <h2 id="workflow-title" data-i18n="workflowTitle">Mira las escenas. Encuentra el vídeo que buscas.</h2>
+          <h2 id="workflow-title" data-i18n="workflowTitle">¿Mucho material de edición? Mira los mosaicos antes de abrir un clip.</h2>
         </div>
         <div class="workflow-layout">
           <ol class="steps">
-            <li><h3 data-i18n="stepOneTitle">Añade tus vídeos</h3><p data-i18n="stepOneText">Arrastra un vídeo o varios a la vez.</p></li>
+            <li><h3 data-i18n="stepOneTitle">Añade tus vídeos</h3><p data-i18n="stepOneText">Arrastra varios clips para crear un mosaico por vídeo.</p></li>
             <li><h3 data-i18n="stepTwoTitle">Revisa las imágenes</h3><p data-i18n="stepTwoText">Empieza con la selección automática y después sustituye o ajusta cualquier fotograma.</p></li>
             <li><h3 data-i18n="stepThreeTitle">Exporta el mosaico</h3><p data-i18n="stepThreeText">Exporta un PNG, JPG o WebP junto al vídeo original.</p></li>
           </ol>
           <figure class="product-shot overview-shot">
-            <img src="../assets/tears-of-steel-storyboard.webp?v=20261101-release017" width="1400" height="629" loading="lazy" decoding="async" alt="Mosaico creado con ShotMap a partir de Tears of Steel" data-i18n-alt="overviewAlt" />
-            <figcaption data-i18n="overviewCaption">Las escenas, de un vistazo</figcaption>
+            <img class="localized-product" src="../assets/workspace-es.webp?v=20261101-release017" width="1800" height="1130" loading="lazy" decoding="async" alt="ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes" />
+            <figcaption data-i18n="productCaption">Espacio de trabajo de ShotMap</figcaption>
           </figure>
         </div>
       </section>

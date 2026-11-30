@@ -19,16 +19,15 @@ Commencez par la sélection automatique, puis remplacez ou ajustez chaque image 
 
 > **[Aperçu Windows 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Pour Windows 11 x64. Décompressez entièrement le ZIP et ouvrez `ShotMap.exe`. Le runtime .NET 10 Desktop, FFmpeg et ffprobe sont inclus. Aucune installation supplémentaire n’est nécessaire. Cette version est non signée.
 
-![ShotMap en français crée une planche à partir de Tears of Steel](website/assets/workspace-fr.webp?v=20261101-release017)
-
-*L’exemple ci-dessus montre l’interface en anglais. L’application est aussi disponible en français.*
+[![Neuf images de Tears of Steel avec leurs timecodes, exportées par ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
 > **Vidéo de démonstration :** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Les captures et l’animation utilisent cette vidéo.
 
-## Pour les moments que vous voulez retrouver
+## Beaucoup de rushes ? Regardez les planches avant d’ouvrir un clip.
+
+Comparez les planches de vos rushes pour choisir les fichiers à ouvrir. Affichez les timecodes pour retrouver le passage dans la vidéo originale.
 
 - **Souvenirs personnels et familiaux :** retrouvez un anniversaire, un voyage, un coucher de soleil ou les premiers pas d’un enfant sans ouvrir chaque fichier.
-- **Création et montage :** parcourez un lot de vidéos avant de choisir les séquences à importer dans votre logiciel de montage.
 - **Classement des vidéos :** conservez une planche d’images dans le dossier de chaque vidéo, avec les timecodes et le nom du fichier si vous le souhaitez.
 
 ## De la vidéo à la planche en trois étapes
@@ -36,6 +35,10 @@ Commencez par la sélection automatique, puis remplacez ou ajustez chaque image 
 | 1. Ajoutez des vidéos | 2. Choisissez les images | 3. Enregistrez la planche |
 | --- | --- | --- |
 | Glissez une vidéo ou plusieurs à la fois. | Utilisez Sélection auto, puis ajustez les images à la main. | Exportez un PNG, JPG ou WebP dans le dossier de la vidéo. |
+
+![ShotMap en français crée une planche à partir de Tears of Steel](website/assets/workspace-fr.webp?v=20261101-release017)
+
+*L’exemple ci-dessus montre l’interface en anglais. L’application est aussi disponible en français.*
 
 ## Choisissez vos images et leur présentation
 
