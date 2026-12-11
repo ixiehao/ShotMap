@@ -1,4 +1,4 @@
-import { test, expect, site, languages, viewports, openPage, measureLayout, checkLayout, panelBounds } from './support.mjs';
+import { test, expect, site, languages, viewports, openPage, decodedImage, measureLayout, checkLayout, panelBounds } from './support.mjs';
 
 test.describe('mobile images', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
@@ -17,11 +17,8 @@ test.describe('mobile images', () => {
         await expect(image.locator('..')).toHaveAttribute('href', new RegExp(`/${original}\\.webp$`));
         if (stem !== 'contact-sheet') await expect(image).toHaveAttribute('loading', 'lazy');
         await image.scrollIntoViewIfNeeded();
-        const source = await image.evaluate(async element => {
-          await element.decode();
-          return new URL(element.currentSrc).pathname;
-        });
-        expect(source).toMatch(new RegExp(`/${stem}-(480|720|1280)\\.webp$`));
+        const { source } = await decodedImage(image);
+        expect(new URL(source).pathname).toMatch(new RegExp(`/${stem}-(480|720|1280)\\.webp$`));
       }
       expect(await page.evaluate(() => {
         const before = (first, second) => document.querySelector(first).getBoundingClientRect().bottom <=

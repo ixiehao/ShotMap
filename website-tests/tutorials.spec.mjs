@@ -1,4 +1,4 @@
-import { test, expect, languages, measureLayout, openPage, site } from './support.mjs';
+import { test, expect, languages, measureLayout, openPage, decodedImage, site } from './support.mjs';
 
 const tutorialLanguages = ['en', 'zh', 'ja'];
 const examples = {
@@ -24,11 +24,9 @@ for (const language of languages.filter(id => tutorialLanguages.includes(id))) {
         await expect(screenshot).toHaveAttribute('alt', /\S/);
         await expect(screenshot).toHaveAttribute('loading', 'lazy');
         await screenshot.scrollIntoViewIfNeeded();
-        expect(await screenshot.evaluate(async element => {
-          await element.decode();
-          const declaredRatio = Number(element.getAttribute('width')) / Number(element.getAttribute('height'));
-          return Math.abs(element.naturalWidth / element.naturalHeight / declaredRatio - 1);
-        })).toBeLessThan(0.01);
+        const decoded = await decodedImage(screenshot);
+        const declaredRatio = await screenshot.evaluate(element => Number(element.getAttribute('width')) / Number(element.getAttribute('height')));
+        expect(Math.abs(decoded.width / decoded.height / declaredRatio - 1)).toBeLessThan(0.01);
 
         const figure = page.locator('.tutorial-figure-link');
         expect(await figure.getAttribute('href')).toBe((await screenshot.getAttribute('src')).replace('-1280.webp', '.webp'));
