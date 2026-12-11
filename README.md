@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap — Video Contact Sheet Maker for Mac
 
@@ -19,7 +19,7 @@ Start with automatic frame selection, then replace or fine-tune any frame on the
 
 > **[Windows preview 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · For Windows 11 x64. Extract the entire ZIP and open `ShotMap.exe`. The package includes the .NET 10 Desktop Runtime, FFmpeg and ffprobe. No separate installation is needed. The preview is unsigned.
 
-[![Nine frames from Tears of Steel with timecodes, exported by ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nine frames from Tears of Steel with timecodes, exported by ShotMap" /></a>
 
 > **Demo footage:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The screenshots and animation below use this footage.
 
@@ -36,7 +36,7 @@ Compare the contact sheets from a batch of clips to decide which files to open. 
 | --- | --- | --- |
 | Drop in one video or queue several. | Start with Smart Select, then adjust any frame yourself. | Export a PNG, JPG, or WebP beside the original video. |
 
-![ShotMap's real English workspace creating a storyboard from Tears of Steel](website/assets/workspace-en.webp?v=20261101-release017)
+<a href="website/assets/workspace-en.webp"><img src="website/assets/workspace-en-1280.webp" width="900" alt="ShotMap&#x27;s real English workspace creating a storyboard from Tears of Steel" /></a>
 
 ## Choose the frames and layout that work for you
 
@@ -53,7 +53,9 @@ Supports MP4, MOV, MPEG, and other video formats supported by macOS.
 
 This short demo shows the real app moving from a completed storyboard to the Manual Frame Editor, where you can find a moment on the visual timeline and choose a better candidate before saving.
 
-![ShotMap moves from its Tears of Steel storyboard workspace to the manual frame editor, showing the visual timeline and candidate gallery](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-en.webp"><img src="website/assets/manual-en-1280.webp" width="900" alt="ShotMap’s Manual Frame Editor with the timeline and candidate frames" /></a>
+
+[Watch the animated demo](docs/assets/video-to-storyboard-demo.gif)
 
 ## Download and install
 

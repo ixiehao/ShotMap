@@ -8,7 +8,7 @@
 
 自動で選び、好きなコマに調整。複数動画もまとめて処理。家族の記録、旅行の動画、編集用の素材を見返しやすく。
 
-![ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [原寸で見る · Tears of Steel の9コマとタイムコード](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ macOS 版は7言語に対応。
 
 3. #### 画像に保存 元動画と同じフォルダにPNG・JPG・WebPで保存します。
 
-![ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp?v=20261101-release017)
+[ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp)
 
 ShotMap の日本語ワークスペース
 
@@ -62,7 +62,7 @@ ShotMap の日本語ワークスペース
 
 - 選んだコマを動画の時間順に表示
 
-![ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ShotMap/assets/manual-ja.webp?v=20261101-release017)
+[ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ShotMap/assets/manual-ja.webp)
 
 手動コマ選択
 

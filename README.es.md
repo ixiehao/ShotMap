@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap
 
@@ -19,7 +19,7 @@ Empieza con la selección automática y después sustituye o ajusta cualquier fo
 
 > **[Versión preliminar 2 para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Para Windows 11 x64. Extrae por completo el ZIP y abre `ShotMap.exe`. .NET 10 Desktop Runtime, FFmpeg y ffprobe vienen incluidos. No hace falta instalarlos por separado. Esta versión está sin firmar.
 
-[![Nueve fotogramas de Tears of Steel con códigos de tiempo, exportados con ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nueve fotogramas de Tears of Steel con códigos de tiempo, exportados con ShotMap" /></a>
 
 > **Vídeo de demostración:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las capturas y la animación usan este vídeo.
 
@@ -36,9 +36,7 @@ Compara los mosaicos de tus clips para decidir qué archivos abrir. Muestra los 
 | --- | --- | --- |
 | Arrastra un vídeo o añade varios a la cola. | Usa Selección auto y ajusta los fotogramas a mano. | Exporta un PNG, JPG o WebP junto al vídeo original. |
 
-![ShotMap en español creando un mosaico de Tears of Steel](website/assets/workspace-es.webp?v=20261101-release017)
-
-*El ejemplo muestra la interfaz en inglés. La app también está disponible en español.*
+<a href="website/assets/workspace-es.webp"><img src="website/assets/workspace-es-1280.webp" width="900" alt="ShotMap en español creando un mosaico de Tears of Steel" /></a>
 
 ## Elige las imágenes y su presentación
 
@@ -55,7 +53,9 @@ Compatible con MP4, MOV, MPEG y otros formatos de vídeo admitidos por macOS.
 
 Esta demostración muestra el paso de un mosaico terminado a la selección manual. Puedes localizar un momento en la línea de tiempo, elegir otra imagen en la galería y guardar el resultado.
 
-![ShotMap pasa del mosaico de Tears of Steel a la selección manual de fotogramas, con línea de tiempo y galería](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-es.webp"><img src="website/assets/manual-es-1280.webp" width="900" alt="Selección manual en ShotMap, con línea de tiempo y fotogramas candidatos" /></a>
+
+[Ver la demostración animada](docs/assets/video-to-storyboard-demo.gif)
 
 ## Descargar e instalar
 

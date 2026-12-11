@@ -1,7 +1,7 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { appLanguageCodes, currentVersion, htmlLanguage, languageNames, localeURLs, localizedVisualAssets, releaseURL, siteURL, translations } from "./script.js";
+import { appLanguageCodes, currentVersion, htmlLanguage, languageNames, localeURLs, localizedVisualAssets, releaseURL, responsiveWebP, siteURL, translations, websiteShareImage } from "./script.js";
 import { addTutorialLinks, tutorialPages } from "./build-tutorials.mjs";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
@@ -59,7 +59,7 @@ function buildSchema(copy, language) {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": siteURL + "#software",
     name: "ShotMap", softwareVersion: currentVersion, applicationCategory: "MultimediaApplication", operatingSystem: "macOS 13 or later",
     url: localeURLs[language], description: copy.pageDescription, downloadUrl: releaseURL,
-    screenshot: new URL(product[0], siteURL).href,
+    screenshot: new URL(product[0] + "-1280.webp", siteURL).href,
     featureList: copy.schemaFeatureList,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Person", name: "ixiehao", url: "https://github.com/ixiehao" },
@@ -77,13 +77,14 @@ function replaceSchema(html, id, value) {
 function replaceProductVisual(html, className, visual, prefix) {
   const expression = new RegExp("(<img[^>]*class=\"" + className + "\"[^>]*)(>)", "i");
   if (!expression.test(html)) throw new Error("Missing visual: " + className);
-  const [sourcePath, alt, width, height] = visual;
-  const source = prefix + sourcePath;
-  return html.replace(expression, (_match, tag, close) => {
+  const [stem, alt, height] = visual;
+  const link = new RegExp('(<a[^>]*data-visual="' + className + '"[^>]*href=")[^"]*(")', 'i');
+  return html.replace(link, "$1" + prefix + stem + ".webp$2").replace(expression, (_match, tag, close) => {
     return tag
-      .replace(/src="[^"]*"/, "src=\"" + source + "\"")
+      .replace(/src="[^"]*"/, "src=\"" + prefix + stem + "-1280.webp\"")
+      .replace(/srcset="[^"]*"/, `srcset="${responsiveWebP(stem, [720, 1280], prefix)}"`)
       .replace(/alt="[^"]*"/, "alt=\"" + escapeAttribute(alt) + "\"")
-      .replace(/width="[^"]*"/, "width=\"" + width + "\"")
+      .replace(/width="[^"]*"/, 'width="1280"')
       .replace(/height="[^"]*"/, "height=\"" + height + "\"") + close;
   });
 }
@@ -121,8 +122,13 @@ function makeStaticPage(language) {
   html = setMeta(html, 'property="og:locale"', copy.locale);
   html = setMeta(html, 'name="twitter:title"', copy.ogTitle);
   html = setMeta(html, 'name="twitter:description"', copy.ogDescription);
-  html = setMeta(html, 'id="og-image-alt" property="og:image:alt"', copy.socialPreviewAlt);
-  html = setMeta(html, 'id="twitter-image-alt" name="twitter:image:alt"', copy.socialPreviewAlt);
+  html = setMeta(html, 'property="og:image"', websiteShareImage);
+  html = setMeta(html, 'property="og:image:secure_url"', websiteShareImage);
+  html = setMeta(html, 'name="twitter:image"', websiteShareImage);
+  html = setMeta(html, 'id="og-image-alt" property="og:image:alt"', copy.overviewAlt);
+  html = setMeta(html, 'id="twitter-image-alt" name="twitter:image:alt"', copy.overviewAlt);
+  html = html.replace(/(<img[^>]*class="responsive-contact-sheet"[^>]*srcset=")[^"]*(")/,
+    "$1" + responsiveWebP("assets/contact-sheet", [480, 720, 1280], prefix) + "$2");
   html = setLink(html, 'id="canonical-url" rel="canonical"', localeURLs[language]);
   html = replaceSchema(html, "software-schema", buildSchema(copy, language));
   html = replaceSchema(html, "faq-schema", {

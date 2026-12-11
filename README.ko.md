@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap
 
@@ -19,7 +19,7 @@
 
 > **[Windows 프리뷰 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64용입니다. ZIP 전체를 압축 해제하고 `ShotMap.exe`를 실행하세요. .NET 10 Desktop Runtime, FFmpeg, ffprobe가 포함되어 있어 별도로 설치할 필요가 없습니다. 이 프리뷰는 서명되지 않았습니다.
 
-[![ShotMap으로 내보낸 Tears of Steel의 아홉 장면과 타임코드](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ShotMap으로 내보낸 Tears of Steel의 아홉 장면과 타임코드" /></a>
 
 > **데모 영상 출처:** *Tears of Steel*(2012) © Blender Foundation / Blender Institute, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). 이 문서의 스크린샷과 동작 예시에 사용한 영상입니다.
 
@@ -36,9 +36,7 @@
 | --- | --- | --- |
 | 동영상 하나 또는 여러 개를 드래그하세요. | 스마트 선택으로 시작하고 필요한 프레임을 직접 바꾸세요. | 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요. |
 
-![Tears of Steel의 장면을 스토리보드로 만드는 ShotMap 한국어 작업 화면](website/assets/workspace-ko.webp?v=20261101-release017)
-
-*스크린샷은 실제 앱의 영어 인터페이스입니다. 앱에서 한국어로 바꿀 수 있습니다.*
+<a href="website/assets/workspace-ko.webp"><img src="website/assets/workspace-ko-1280.webp" width="900" alt="Tears of Steel의 장면을 스토리보드로 만드는 ShotMap 한국어 작업 화면" /></a>
 
 ## 장면과 레이아웃을 원하는 대로
 
@@ -55,7 +53,9 @@ MP4, MOV, MPEG 등 macOS에서 지원하는 동영상 형식을 처리합니다.
 
 완성된 스토리보드에서 프레임 선택 화면을 열고, 타임라인에서 원하는 순간을 찾아 후보를 고른 뒤 저장하는 과정입니다.
 
-![Tears of Steel 스토리보드에서 프레임 선택 화면으로 이동해 타임라인과 후보 갤러리를 사용하는 ShotMap 데모](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-ko.webp"><img src="website/assets/manual-ko-1280.webp" width="900" alt="타임라인과 후보 프레임이 표시된 ShotMap 수동 프레임 선택 화면" /></a>
+
+[움직이는 데모 보기](docs/assets/video-to-storyboard-demo.gif)
 
 ## 다운로드 및 설치
 

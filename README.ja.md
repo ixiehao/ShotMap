@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap
 
@@ -19,7 +19,7 @@
 
 > **[Windows プレビュー版 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64 向けです。ZIP をすべて展開し、`ShotMap.exe` を起動します。.NET 10 Desktop Runtime、FFmpeg、ffprobe は同梱されており、別途インストールは不要です。プレビュー版は未署名です。
 
-[![ShotMap で書き出した Tears of Steel の9コマとタイムコード](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ShotMap で書き出した Tears of Steel の9コマとタイムコード" /></a>
 
 > **デモ映像のクレジット：** *Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ライセンス。この文書のスクリーンショットと操作デモに使用しています。
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 動画を一つ、または複数まとめてドラッグします。 | 自動選択した候補から、必要なコマだけ手動で調整します。 | 元動画と同じフォルダにPNG・JPG・WebPで保存します。 |
 
-![Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース](website/assets/workspace-ja.webp?v=20261101-release017)
+<a href="website/assets/workspace-ja.webp"><img src="website/assets/workspace-ja-1280.webp" width="900" alt="Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース" /></a>
 
 ## 場面もレイアウトも、自分で調整
 
@@ -53,7 +53,9 @@ MP4、MOV、MPEGなど、macOSが対応する動画形式を扱えます。
 
 完成した画像から手動コマ選択画面を開き、タイムラインで場面を探して候補を選び、保存する流れです。
 
-![Tears of Steelの場面をまとめたShotMapワークスペースから、タイムラインと候補一覧のある手動コマ選択画面へ移る操作](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-ja.webp"><img src="website/assets/manual-ja-1280.webp" width="900" alt="タイムラインと候補を表示した ShotMap の手動コマ選択画面" /></a>
+
+[操作デモ（アニメーション）を見る](docs/assets/video-to-storyboard-demo.gif)
 
 ## ダウンロードとインストール
 

@@ -1,11 +1,11 @@
 import { tutorialCopy } from "./tutorial-copy.mjs";
-import { htmlLanguage, languageNames, siteURL } from "./script.js";
+import { htmlLanguage, languageNames, responsiveWebP, siteURL, translations, websiteShareImage } from "./script.js";
 
 const languages = Object.keys(tutorialCopy);
 const examples = {
-  "video-to-storyboard": ["generate", 2432, 1460, "automatic-storyboard.jpg"],
-  "choose-frames": ["frames", 2380, 1520, "manual-storyboard.jpg"],
-  "layout-and-export": ["layout", 2432, 1810, "square-storyboard.webp"]
+  "video-to-storyboard": ["generate", 769, "automatic-storyboard.jpg"],
+  "choose-frames": ["frames", 818, "manual-storyboard.jpg"],
+  "layout-and-export": ["layout", 953, "square-storyboard.webp"]
 };
 const guideKeys = Object.keys(examples);
 const assets = "assets/tutorials/";
@@ -46,8 +46,11 @@ export function tutorialPages(stylesheet) {
     const root = language === "en" ? "../../" : "../../../";
     const home = language === "en" ? root : root + language + "/";
     const url = siteURL + path;
-    const [stem, width, height, result] = examples[key];
-    const image = assets + stem + "-" + language + ".webp";
+    const [stem, height, result] = examples[key];
+    const imageStem = assets + stem + "-" + language;
+    const image = imageStem + ".webp";
+    const preview = imageStem + "-1280.webp";
+    const shareAlt = escape(translations[language].overviewAlt);
     const alternates = [...languages.map(id => [htmlLanguage(id), siteURL + route(id, key)]),
       ["x-default", siteURL + route("en", key)]];
     const localeLinks = languages.map(id => `<a href="${root + route(id, key)}" lang="${htmlLanguage(id)}" hreflang="${htmlLanguage(id)}"${id === language ? ' aria-current="page"' : ""}>${languageNames[id]}</a>`).join("\n          ");
@@ -72,8 +75,17 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
     <meta property="og:description" content="${escape(guide.summary)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:locale" content="${{ en: "en_US", zh: "zh_CN", ja: "ja_JP" }[language]}" />
-    <meta property="og:image" content="${siteURL + image}" />
-    <meta property="og:image:alt" content="${escape(guide.alt)}" />
+    <meta property="og:image" content="${websiteShareImage}" />
+    <meta property="og:image:secure_url" content="${websiteShareImage}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${shareAlt}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escape(guide.title)}" />
+    <meta name="twitter:description" content="${escape(guide.summary)}" />
+    <meta name="twitter:image" content="${websiteShareImage}" />
+    <meta name="twitter:image:alt" content="${shareAlt}" />
     <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${root + stylesheet}" />
     <link rel="stylesheet" href="${root}tutorials.css" />
@@ -82,7 +94,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
   <body>
     <header class="site-header tutorial-header">
       <a class="brand" href="${home}" aria-label="${escape(copy.home)}">
-        <img class="brand-mark" src="${root}assets/app-icon.png" width="36" height="36" alt="" />
+        <img class="brand-mark" src="${root}assets/web-icon.webp" width="36" height="36" alt="" />
         <span>ShotMap</span>
       </a>
       <nav aria-label="${escape(copy.language)}">
@@ -102,7 +114,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
 ${guide.steps.map(step => `          <li>${richText(step)}</li>`).join("\n")}
         </ol>
         <figure>
-          <a class="tutorial-figure-link" href="${root + image}" aria-label="${escape(copy.openImage)}"><img src="${root + image}" alt="${escape(guide.alt)}" width="${width}" height="${height}" /></a>
+          <a class="tutorial-figure-link" href="${root + image}" aria-label="${escape(copy.openImage)}"><img src="${root + preview}" srcset="${responsiveWebP(imageStem, [720, 1280], root)}" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1060px) calc(100vw - 80px), 980px" alt="${escape(guide.alt)}" width="1280" height="${height}" loading="lazy" decoding="async" /></a>
           <figcaption>${escape(guide.caption)} <a href="${root + image}">${escape(copy.openImage)}</a></figcaption>
         </figure>
         <h2>${escape(copy.verification)}</h2>
@@ -119,6 +131,6 @@ ${linkList(language, "../", key)}
   </body>
 </html>
 `;
-    return { path, url, alternates, content, files: [image, assets + "Color Trail.mp4", assets + result] };
+    return { path, url, alternates, content, files: [image, preview, imageStem + "-720.webp", assets + "Color Trail.mp4", assets + result] };
   }));
 }

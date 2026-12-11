@@ -8,7 +8,7 @@
 
 Selección automática, ajuste manual y procesamiento por lotes. Revisa con más facilidad grabaciones familiares, viajes y material de edición.
 
-![Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ Las imágenes de demostración usan [Tears of Steel](https://mango.blender.org/)
 
 3. #### Exporta el mosaico Exporta un PNG, JPG o WebP junto al vídeo original.
 
-![ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp?v=20261101-release017)
+[ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp)
 
 Espacio de trabajo de ShotMap
 
@@ -62,7 +62,7 @@ Encuentra el momento en la línea de tiempo y ajusta fotograma a fotograma. La s
 
 - Los fotogramas elegidos siguen el orden del vídeo
 
-![Selección de fotogramas en español con reproductor, línea de tiempo y galería](https://ixiehao.github.io/ShotMap/assets/manual-es.webp?v=20261101-release017)
+[Selección de fotogramas en español con reproductor, línea de tiempo y galería](https://ixiehao.github.io/ShotMap/assets/manual-es.webp)
 
 Selección manual de fotogramas
 
