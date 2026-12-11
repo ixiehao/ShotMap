@@ -16,9 +16,13 @@ export const localeURLs = Object.fromEntries(Object.keys(translations).map(langu
 export const htmlLanguage = language => language === "zh" ? "zh-CN" : language;
 
 // Every page uses a complete, real application capture in its own language.
+export const websiteShareImage = siteURL + "assets/shotmap-share.png";
+export const responsiveWebP = (stem, widths, prefix = "") =>
+  widths.map(width => `${prefix}${stem}-${width}.webp ${width}w`).join(", ");
+
 export const localizedVisualAssets = Object.fromEntries(Object.entries(translations).map(([language, copy]) => {
   return [language, {
-    product: [`assets/workspace-${language}.webp?v=20261101-release017`, copy.productAlt, 1800, 1130],
-    manual: [`assets/manual-${language}.webp?v=20261101-release017`, copy.manualAlt, 1600, 1035]
+    product: [`assets/workspace-${language}`, copy.productAlt, 804],
+    manual: [`assets/manual-${language}`, copy.manualAlt, 828]
   }];
 }));

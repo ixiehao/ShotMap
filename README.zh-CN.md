@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap — 视频截图，拼成一张图
 
@@ -19,7 +19,7 @@
 
 > **[Windows 预览版 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · 适用于 Windows 11 x64。完整解压 ZIP 后打开 `ShotMap.exe`。已内置 .NET 10 桌面运行时、FFmpeg 和 ffprobe，无需另行安装。此预览版未签名。
 
-[![ShotMap 从《Tears of Steel》导出的 9 格截图拼图，带时间码](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ShotMap 从《Tears of Steel》导出的 9 格截图拼图，带时间码" /></a>
 
 > **演示视频署名：**《Tears of Steel》（2012）© Blender Foundation / Blender Institute，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。下方的软件截图和动图均使用该视频制作。
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 拖入一个或多个视频。 | 先用智能选帧，再按需手动替换。 | 在原视频旁导出 PNG、JPG 或 WebP。 |
 
-![ShotMap 中文工作区正在处理《Tears of Steel》并生成分镜图](website/assets/workspace-zh.webp?v=20261101-release017)
+<a href="website/assets/workspace-zh.webp"><img src="website/assets/workspace-zh-1280.webp" width="900" alt="ShotMap 中文工作区正在处理《Tears of Steel》并生成分镜图" /></a>
 
 ## 画面与排版，都按你的需要调整
 
@@ -53,7 +53,9 @@
 
 下方动画由真实操作画面整理而成：从已完成的分镜图进入手动选帧窗口，在可视化时间轴上定位画面，再从候选区选择更合适的一帧后保存。
 
-![ShotMap 从 Tears of Steel 分镜工作区进入手动选帧窗口，展示可视化时间轴与候选画廊](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-zh.webp"><img src="website/assets/manual-zh-1280.webp" width="900" alt="ShotMap 手动选帧窗口中的时间轴和候选画面" /></a>
+
+[查看动图演示](docs/assets/video-to-storyboard-demo.gif)
 
 ## 下载与安装
 

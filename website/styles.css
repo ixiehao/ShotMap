@@ -109,6 +109,8 @@ html:lang(en) .hero h1 { font-size: clamp(32px, 11.5cqi, 56px); }
 .demo-credit a { color: #285daa; font-weight: 650; text-decoration: underline; text-decoration-color: #acc8ed; text-underline-offset: 2px; }
 .product-shot { position: relative; margin: 0; overflow: hidden; border: 1px solid #d4dfec; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); line-height: 0; }
 .product-shot img { display: block; width: 100%; height: auto; }
+.shot-link { display: block; }
+.shot-link:focus-visible { outline-offset: -4px; position: relative; z-index: 1; }
 .product-shot figcaption { padding: 11px 14px; border-top: 1px solid var(--line); color: var(--muted); background: var(--surface); font-size: 12px; font-weight: 620; letter-spacing: .005em; line-height: 1.4; }
 .hero-shot { grid-area: sample; align-self: center; box-shadow: 0 22px 54px rgba(34, 57, 86, .14); }
 

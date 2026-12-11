@@ -1,4 +1,34 @@
-import { test, expect, site, languages, viewports, openPage, measureLayout, checkLayout, panelBounds } from './support.mjs';
+import { test, expect, site, languages, viewports, openPage, decodedImage, measureLayout, checkLayout, panelBounds } from './support.mjs';
+
+test.describe('mobile images', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  for (const language of languages) {
+    test(`${language} images follow the reading order and expose the originals`, async ({ page }) => {
+      await page.goto(language === 'en' ? './' : `${language}/`);
+      await expect(page.locator('img[fetchpriority="high"]')).toHaveCount(1);
+      await expect(page.locator('.responsive-contact-sheet')).not.toHaveAttribute('loading', 'lazy');
+      for (const [selector, stem] of [
+        ['.responsive-contact-sheet', 'contact-sheet'],
+        ['.localized-product', `workspace-${language}`],
+        ['.localized-manual', `manual-${language}`]
+      ]) {
+        const image = page.locator(selector);
+        const original = stem === 'contact-sheet' ? 'tears-of-steel-storyboard' : stem;
+        await expect(image.locator('..')).toHaveAttribute('href', new RegExp(`/${original}\\.webp$`));
+        if (stem !== 'contact-sheet') await expect(image).toHaveAttribute('loading', 'lazy');
+        await image.scrollIntoViewIfNeeded();
+        const { source } = await decodedImage(image);
+        expect(new URL(source).pathname).toMatch(new RegExp(`/${stem}-(480|720|1280)\\.webp$`));
+      }
+      expect(await page.evaluate(() => {
+        const before = (first, second) => document.querySelector(first).getBoundingClientRect().bottom <=
+          document.querySelector(second).getBoundingClientRect().top;
+        return before('.hero-copy', '.hero-shot') && before('.hero-shot', '.hero-install') &&
+          before('.steps', '.overview-shot') && before('.precision-copy', '.manual-shot');
+      })).toBe(true);
+    });
+  }
+});
 
 for (const language of languages) for (const viewport of viewports) {
   test.describe(`${language} ${viewport.width}x${viewport.height}`, () => {

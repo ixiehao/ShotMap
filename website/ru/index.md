@@ -8,7 +8,7 @@
 
 Автовыбор кадров, точная ручная настройка и пакетная обработка. Семейные записи, видео из поездок и материалы для монтажа удобнее просматривать.
 
-![Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [Полный размер · Девять кадров из Tears of Steel с таймкодами](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 3. #### Сохраните изображение Сохраните PNG, JPG или WebP рядом с исходным видео.
 
-![ShotMap на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ShotMap/assets/workspace-ru.webp?v=20261101-release017)
+[ShotMap на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ShotMap/assets/workspace-ru.webp)
 
 Рабочее окно ShotMap
 
@@ -62,7 +62,7 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 - Кадры идут в том же порядке, что и в видео
 
-![Ручной выбор кадров на русском: плеер, временная шкала и галерея кадров](https://ixiehao.github.io/ShotMap/assets/manual-ru.webp?v=20261101-release017)
+[Ручной выбор кадров на русском: плеер, временная шкала и галерея кадров](https://ixiehao.github.io/ShotMap/assets/manual-ru.webp)
 
 Ручной выбор кадров
 

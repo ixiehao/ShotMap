@@ -79,6 +79,10 @@ def verify_page(path: Path, locale: str) -> None:
         target = attrs.get("src") or attrs.get("href")
         if target:
             verify_local_target(path, target)
+        for candidate in attrs.get("srcset", "").split(","):
+            if candidate.strip():
+                verify_local_target(path, candidate.split()[0])
+    verify_share_metadata(path, page)
     anchors = [attrs for tag, attrs in elements if tag == "a" and attrs.get("href")]
     verify_release_links(path, [attrs["href"] for attrs in anchors])
     if [attrs["href"] for attrs in anchors if attrs.get("data-download") == "release-list"] != [RELEASE_LIST]:
@@ -144,6 +148,20 @@ def jpeg_size(path: Path) -> tuple[int, int]:
     fail(f"could not read dimensions from {path.relative_to(ROOT)}")
 
 
+def verify_share_metadata(path: Path, page: PublicPage) -> None:
+    card = WEBSITE + "assets/shotmap-share.png"
+    tags = {attrs.get("property", attrs.get("name")): attrs.get("content")
+            for tag, attrs in page.elements if tag == "meta"}
+    expected = {"og:image": card, "og:image:secure_url": card, "og:image:type": "image/png",
+                "og:image:width": "1200", "og:image:height": "630",
+                "twitter:card": "summary_large_image", "twitter:image": card}
+    for key, value in expected.items():
+        if tags.get(key) != value:
+            fail(f"wrong {key} in {path.relative_to(ROOT)}")
+    if not tags.get("og:image:alt") or tags.get("og:image:alt") != tags.get("twitter:image:alt"):
+        fail(f"missing or inconsistent sharing image description in {path.relative_to(ROOT)}")
+
+
 def main() -> None:
     for readme in READMES:
         text = require_text(ROOT / readme, "ShotMap", REPOSITORY, WEBSITE)
@@ -151,6 +169,10 @@ def main() -> None:
             if f"]({sibling})" not in text:
                 fail(f"{readme} is missing a link to {sibling}")
         targets = re.findall(r"\]\(([^\s)]+)\)", text)
+        page = PublicPage()
+        page.feed(text)
+        targets.extend(attrs["src"] for tag, attrs in page.elements if tag == "img")
+        targets.extend(attrs["href"] for tag, attrs in page.elements if tag == "a")
         for target in targets:
             verify_local_target(ROOT / readme, target)
         verify_release_links(ROOT / readme, targets)
@@ -169,6 +191,18 @@ def main() -> None:
     )
     for locale in LANGUAGES:
         verify_page(ROOT / "website" / ("" if locale == "en" else locale) / "index.html", locale)
+    for path in (ROOT / "website").glob("**/tutorials/*/index.html"):
+        page = PublicPage()
+        page.feed(path.read_text(encoding="utf-8"))
+        verify_share_metadata(path, page)
+
+    card_path = ROOT / "website/assets/shotmap-share.png"
+    data = card_path.read_bytes()
+    expected_header = b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR"
+    if not data.startswith(expected_header):
+        fail("website sharing image must be a PNG")
+    if (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) != (1200, 630):
+        fail("website sharing image must be exactly 1200 × 630 px")
 
     sitemap = ET.parse(ROOT / "website/sitemap.xml")
     indexed_urls = {node.text for node in sitemap.findall("{*}url/{*}loc")}

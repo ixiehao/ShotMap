@@ -8,7 +8,7 @@
 
 拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。
 
-![由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [查看大图 · 《Tears of Steel》的 9 帧画面与时间码](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ macOS 版内置七种语言。
 
 3. #### 导出分镜图 导出 PNG、JPG 或 WebP，默认保存在原视频旁。
 
-![ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp?v=20261101-release017)
+[ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp)
 
 ShotMap 中文工作区
 
@@ -62,7 +62,7 @@ ShotMap 中文工作区
 
 - 已选画面按视频时间顺序排列
 
-![ShotMap 中文手动选择画面：播放器、时间轴和候选画面](https://ixiehao.github.io/ShotMap/assets/manual-zh.webp?v=20261101-release017)
+[ShotMap 中文手动选择画面：播放器、时间轴和候选画面](https://ixiehao.github.io/ShotMap/assets/manual-zh.webp)
 
 手动选帧
 

@@ -8,7 +8,7 @@
 
 Turn each clip into one grid of screenshots. Choose frames automatically or swap them on the timeline, then save each grid beside its video.
 
-![A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [View full size · Nine frames from Tears of Steel with timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ Demo images use [Tears of Steel](https://mango.blender.org/) (2012) by Blender F
 
 3. #### Export your image Export a PNG, JPG or WebP beside the source video.
 
-![ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp?v=20261101-release017)
+[ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp)
 
 ShotMap workspace
 
@@ -62,7 +62,7 @@ Use the timeline and frame steps to find the moment you want. Smart Select keeps
 
 - Selected frames follow the video’s timeline
 
-![ShotMap Manual Frame Editor with player, timeline, and candidate frames](https://ixiehao.github.io/ShotMap/assets/manual-en.webp?v=20261101-release017)
+[ShotMap Manual Frame Editor with player, timeline, and candidate frames](https://ixiehao.github.io/ShotMap/assets/manual-en.webp)
 
 Manual Frame Editor
 

@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap
 
@@ -19,7 +19,7 @@
 
 > **[Предварительная версия 2 для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Для Windows 11 x64. Распакуйте ZIP целиком и запустите `ShotMap.exe`. Среда .NET 10 Desktop, FFmpeg и ffprobe входят в комплект. Отдельная установка не требуется. Эта версия без цифровой подписи.
 
-[![Девять кадров из Tears of Steel с таймкодами, экспортированные в ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Девять кадров из Tears of Steel с таймкодами, экспортированные в ShotMap" /></a>
 
 > **Демонстрационное видео:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, лицензия [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Этот фильм использован в скриншотах и анимации.
 
@@ -36,9 +36,7 @@
 | --- | --- | --- |
 | Перетащите один файл или добавьте несколько в очередь. | Начните с «Умного выбора» и замените кадры при необходимости. | Экспортируйте PNG, JPG или WebP в папку с исходным видео. |
 
-![ShotMap на русском с раскадровкой фильма Tears of Steel](website/assets/workspace-ru.webp?v=20261101-release017)
-
-*На скриншоте показан английский интерфейс. В приложении можно выбрать русский.*
+<a href="website/assets/workspace-ru.webp"><img src="website/assets/workspace-ru-1280.webp" width="900" alt="ShotMap на русском с раскадровкой фильма Tears of Steel" /></a>
 
 ## Настройте кадры и оформление
 
@@ -55,7 +53,9 @@
 
 Запись показывает работу приложения: из готовой раскадровки можно перейти к ручному выбору, найти момент на временной шкале и выбрать подходящий кадр перед сохранением.
 
-![Переход от раскадровки Tears of Steel к ручному выбору кадров в ShotMap: временная шкала и галерея вариантов](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-ru.webp"><img src="website/assets/manual-ru-1280.webp" width="900" alt="Ручной выбор кадров в ShotMap: временная шкала и варианты кадров" /></a>
+
+[Посмотреть анимацию](docs/assets/video-to-storyboard-demo.gif)
 
 ## Скачать и установить
 

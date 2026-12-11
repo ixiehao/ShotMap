@@ -127,8 +127,46 @@ private func render(caseStudy: NSImage) throws -> Data {
     return jpeg
 }
 
+private func renderWebsite(caseStudy: NSImage) throws -> Data {
+    let size = NSSize(width: 1200, height: 630)
+    guard let bitmap = NSBitmapImageRep(
+        bitmapDataPlanes: nil, pixelsWide: Int(size.width), pixelsHigh: Int(size.height),
+        bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+        colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
+    ), let graphics = NSGraphicsContext(bitmapImageRep: bitmap) else {
+        throw SocialPreviewError.unableToCreateBitmap
+    }
+    bitmap.size = size
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = graphics
+    graphics.imageInterpolation = .high
+    defer { NSGraphicsContext.restoreGraphicsState() }
+
+    fill(NSRect(origin: .zero, size: size), color: color(0.94, 0.96, 0.99))
+    let project = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+    guard let brand = NSImage(contentsOf: project.appendingPathComponent("website/assets/app-icon.png")) else {
+        throw SocialPreviewError.unreadableImage("app-icon.png")
+    }
+    drawImage(brand, in: NSRect(x: 54, y: 549, width: 58, height: 58))
+    drawText("ShotMap", in: NSRect(x: 127, y: 554, width: 330, height: 50), size: 40,
+             weight: .bold, color: color(0.08, 0.15, 0.24))
+    drawImage(caseStudy, in: NSRect(x: 54, y: 47, width: 1092, height: 490))
+    drawText("Tears of Steel (2012) · © Blender Foundation / Blender Institute · CC BY 3.0",
+             in: NSRect(x: 54, y: 15, width: 1092, height: 23),
+             size: 16, weight: .medium, color: color(0.27, 0.33, 0.41))
+
+    guard let png = bitmap.representation(using: .png, properties: [:]) else {
+        throw SocialPreviewError.unableToWrite("website preview")
+    }
+    return png
+}
+
 guard CommandLine.arguments.count == 4 else {
-    fputs("Usage: create_social_preview.swift <real-case-image> <social-preview.jpg> <social-preview-v2.jpg>\\n", stderr)
+    fputs("""
+    Usage: create_social_preview.swift <real-case-image> <social-preview.jpg> <social-preview-v2.jpg>
+           create_social_preview.swift <real-case-image> --website <shotmap-share.png>
+    \n
+    """, stderr)
     throw SocialPreviewError.invalidArguments
 }
 
@@ -136,6 +174,11 @@ let caseURL = URL(fileURLWithPath: CommandLine.arguments[1])
 guard let caseStudy = NSImage(contentsOf: caseURL) else {
     throw SocialPreviewError.unreadableImage(caseURL.path)
 }
-let preview = try render(caseStudy: caseStudy)
-try preview.write(to: URL(fileURLWithPath: CommandLine.arguments[2]), options: .atomic)
-try preview.write(to: URL(fileURLWithPath: CommandLine.arguments[3]), options: .atomic)
+let destination = URL(fileURLWithPath: CommandLine.arguments[3])
+if CommandLine.arguments[2] == "--website" {
+    try renderWebsite(caseStudy: caseStudy).write(to: destination, options: .atomic)
+} else {
+    let preview = try render(caseStudy: caseStudy)
+    try preview.write(to: URL(fileURLWithPath: CommandLine.arguments[2]), options: .atomic)
+    try preview.write(to: destination, options: .atomic)
+}

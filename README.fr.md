@@ -1,4 +1,4 @@
-<p><img src="website/assets/app-icon.png?v=20261101-release017" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
 
 # ShotMap
 
@@ -19,7 +19,7 @@ Commencez par la sélection automatique, puis remplacez ou ajustez chaque image 
 
 > **[Aperçu Windows 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Pour Windows 11 x64. Décompressez entièrement le ZIP et ouvrez `ShotMap.exe`. Le runtime .NET 10 Desktop, FFmpeg et ffprobe sont inclus. Aucune installation supplémentaire n’est nécessaire. Cette version est non signée.
 
-[![Neuf images de Tears of Steel avec leurs timecodes, exportées par ShotMap](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)](website/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Neuf images de Tears of Steel avec leurs timecodes, exportées par ShotMap" /></a>
 
 > **Vidéo de démonstration :** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, sous licence [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Les captures et l’animation utilisent cette vidéo.
 
@@ -36,9 +36,7 @@ Comparez les planches de vos rushes pour choisir les fichiers à ouvrir. Affiche
 | --- | --- | --- |
 | Glissez une vidéo ou plusieurs à la fois. | Utilisez Sélection auto, puis ajustez les images à la main. | Exportez un PNG, JPG ou WebP dans le dossier de la vidéo. |
 
-![ShotMap en français crée une planche à partir de Tears of Steel](website/assets/workspace-fr.webp?v=20261101-release017)
-
-*L’exemple ci-dessus montre l’interface en anglais. L’application est aussi disponible en français.*
+<a href="website/assets/workspace-fr.webp"><img src="website/assets/workspace-fr-1280.webp" width="900" alt="ShotMap en français crée une planche à partir de Tears of Steel" /></a>
 
 ## Choisissez vos images et leur présentation
 
@@ -55,7 +53,9 @@ Prend en charge MP4, MOV, MPEG et les autres formats vidéo compatibles avec mac
 
 Cette démonstration montre le passage d’une planche terminée au choix manuel des images. La chronologie permet de retrouver un moment, puis la galerie de choisir une autre image avant d’enregistrer.
 
-![ShotMap passe de la planche Tears of Steel au choix manuel des images, avec chronologie et galerie](docs/assets/video-to-storyboard-demo.gif?v=20261101-release017)
+<a href="website/assets/manual-fr.webp"><img src="website/assets/manual-fr-1280.webp" width="900" alt="Choix manuel des images dans ShotMap, avec chronologie et images candidates" /></a>
+
+[Voir la démonstration animée](docs/assets/video-to-storyboard-demo.gif)
 
 ## Télécharger et installer
 

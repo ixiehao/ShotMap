@@ -8,7 +8,7 @@
 
 Sélection automatique, réglage image par image et traitement par lot. Parcourez plus facilement vos souvenirs de famille, vos voyages et vos rushes.
 
-![Planche d’images créée par ShotMap à partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Planche d’images créée par ShotMap à partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [Voir en taille réelle · Neuf images de Tears of Steel avec leurs timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ Les images de démonstration proviennent de [Tears of Steel](https://mango.blend
 
 3. #### Exportez la planche Exportez un PNG, JPG ou WebP dans le dossier de la vidéo.
 
-![ShotMap en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ShotMap/assets/workspace-fr.webp?v=20261101-release017)
+[ShotMap en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ShotMap/assets/workspace-fr.webp)
 
 Espace de travail ShotMap
 
@@ -62,7 +62,7 @@ Trouvez le bon moment avec la chronologie et le déplacement image par image. La
 
 - Les images choisies suivent l’ordre de la vidéo
 
-![Choix manuel des images en français : lecteur, chronologie et galerie](https://ixiehao.github.io/ShotMap/assets/manual-fr.webp?v=20261101-release017)
+[Choix manuel des images en français : lecteur, chronologie et galerie](https://ixiehao.github.io/ShotMap/assets/manual-fr.webp)
 
 Choix manuel des images
 

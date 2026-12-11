@@ -8,7 +8,7 @@
 
 자동으로 고르고, 한 프레임씩 조정하고, 여러 영상을 한 번에 처리하세요. 가족 영상, 여행 기록, 편집용 클립을 살펴보기 편해집니다.
 
-![ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
 [원본 크기로 보기 · 타임코드가 표시된 Tears of Steel의 아홉 장면](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +46,7 @@ macOS 앱은 7개 언어를 지원합니다.
 
 3. #### 이미지 저장 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요.
 
-![동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면](https://ixiehao.github.io/ShotMap/assets/workspace-ko.webp?v=20261101-release017)
+[동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면](https://ixiehao.github.io/ShotMap/assets/workspace-ko.webp)
 
 ShotMap 한국어 작업 화면
 
@@ -62,7 +62,7 @@ ShotMap 한국어 작업 화면
 
 - 선택한 프레임을 동영상 시간순으로 표시
 
-![플레이어, 타임라인, 후보 프레임이 있는 ShotMap 한국어 프레임 선택 화면](https://ixiehao.github.io/ShotMap/assets/manual-ko.webp?v=20261101-release017)
+[플레이어, 타임라인, 후보 프레임이 있는 ShotMap 한국어 프레임 선택 화면](https://ixiehao.github.io/ShotMap/assets/manual-ko.webp)
 
 프레임 직접 선택
 

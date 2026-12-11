@@ -44,6 +44,27 @@ export async function openPage(page, language, route = language === 'en' ? './' 
   await page.mouse.move(0, 0);
 }
 
+export async function decodedImage(image) {
+  let result;
+  await expect.poll(async () => {
+    result = await image.evaluate(async element => {
+      const source = element.currentSrc;
+      if (!source) return null;
+      try {
+        await element.decode();
+      } catch (error) {
+        // WebKit can abort decoding when a responsive candidate changes.
+        if (error.name === 'EncodingError') return null;
+        throw error;
+      }
+      if (element.currentSrc !== source) return null;
+      return { source, width: element.naturalWidth, height: element.naturalHeight };
+    });
+    return Boolean(result?.width && result?.height);
+  }).toBe(true);
+  return result;
+}
+
 // Read actual geometry, including children clipped by overflow:hidden on an ancestor.
 // Only intentional horizontal scroll containers and explicit text ellipses are exempt.
 export function measureLayout(options) {
