@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import XCTest
 @testable import ShotMapApp
 
@@ -83,14 +84,17 @@ final class ManualTimelineMarkerTests: XCTestCase {
 
     @MainActor
     func testCompactTimeFieldFitsCompleteTimestampsAndLongVideos() {
-        let font = NSFont.monospacedSystemFont(ofSize: 18, weight: .semibold)
-        for duration in [60.0, 3_661.234, 360_000] {
-            let text = TimestampFormatter.editableString(for: duration)
-            let glyphWidth = (text as NSString).size(withAttributes: [.font: font]).width
-            XCTAssertGreaterThanOrEqual(ManualEditorLayout.timeFieldWidth(duration: duration), glyphWidth + 16)
+        func width(for duration: Double) -> CGFloat {
+            NSHostingView(rootView: ManualFrameTimeField(duration: duration, text: .constant(""), label: "Time")).fittingSize.width
         }
-        XCTAssertLessThan(ManualEditorLayout.timeFieldWidth(duration: 60), 160)
-        XCTAssertGreaterThan(ManualEditorLayout.timeFieldWidth(duration: 360_000), ManualEditorLayout.timeFieldWidth(duration: 60))
+        for duration in [60.0, 3_661.234, 360_000] {
+            let label = Text(TimestampFormatter.editableString(for: duration))
+                .font(ManualFrameEditorTextFieldStyle.font)
+                .fixedSize()
+            XCTAssertGreaterThanOrEqual(width(for: duration), NSHostingView(rootView: label).fittingSize.width + 15)
+        }
+        XCTAssertLessThan(width(for: 60), 160)
+        XCTAssertGreaterThan(width(for: 360_000), width(for: 60))
     }
 
     @MainActor

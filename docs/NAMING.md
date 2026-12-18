@@ -22,24 +22,23 @@ Use the same project identity in source, packaging, and public links:
 ## Releases and downloads
 
 - Release title: `ShotMap v<version>`.
-- Apple Silicon installer: `ShotMap-<version>-arm64.dmg`.
-- Intel installer: `ShotMap-<version>-x86_64.dmg`.
+- Apple Silicon (M-series): `ShotMap-<version>-Mac-AppleSilicon.dmg`.
+- Intel Mac: `ShotMap-<version>-Mac-Intel.dmg`.
+- Universal Mac build: `ShotMap-<version>-Mac-Universal.dmg`.
 - Each checksum uses the complete installer filename followed by `.sha256`.
 
-GitHub asset labels must retain the complete filename, including the product
-name, version, architecture and extension. For example:
+GitHub defaults to showing the filename. If the release sets an asset label,
+include the complete filename with the product, version, platform, device and
+extension. For example:
 
 ```text
-ShotMap-0.2.18-arm64.dmg (Apple Silicon)
-ShotMap-0.2.18-arm64.dmg.sha256
-ShotMap-0.2.18-x86_64.dmg (Intel)
-ShotMap-0.2.18-x86_64.dmg.sha256
+ShotMap-<version>-Mac-AppleSilicon.dmg
+ShotMap-<version>-Mac-AppleSilicon.dmg.sha256
+ShotMap-<version>-Mac-Intel.dmg
+ShotMap-<version>-Mac-Intel.dmg.sha256
 ```
 
-Never replace the filename with an architecture-only label such as
-`Apple Silicon` or `Intel`. Leaving a label unset also lets GitHub display the
-actual filename. A label correction should preserve the asset's filename,
-download URL and checksum; it does not require a new app version or re-upload.
+Older releases use their original filenames and checksums.
 
 The [IINA](https://github.com/iina/iina/releases/latest) and
 [LocalSend](https://github.com/localsend/localsend/releases/latest) release pages

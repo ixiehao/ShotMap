@@ -30,7 +30,7 @@ Releases.
    signing, it strips debug and local symbol tables from the binary copied into
    the app. This removes no executable code,
    Swift runtime metadata, fonts, or supported features. Keep the matching
-   `dist/ShotMap-<version>-<architecture>/ShotMap.app.dSYM` with the matching source
+   `dist/ShotMap-<version>-<platform>/ShotMap.app.dSYM` with the matching source
    commit and release artifacts for crash investigation. It is generated before
    stripping, survives build
    cache cleanup, and is not included in the DMG. The unstripped binary also

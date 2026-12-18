@@ -54,12 +54,18 @@ final class ManualEditorStartupTests: XCTestCase {
 
         // Appearance/language updates must retain the already prepared native
         // transport rather than rebuilding the host and starting it again.
-        host.update(request: Binding(get: { request }, set: { request = $0 }), model: model,
-                    language: .japanese, colorScheme: .dark, onApply: { _, _, _ in })
-        for _ in 0..<5 { await Task.yield() }
-        window.contentView?.layoutSubtreeIfNeeded()
-        XCTAssertTrue(player(in: window.contentView) === videoPlayer)
-        XCTAssertTrue(videoPlayer.currentItem === item)
+        for pass in 0..<3 {
+            for language in AppLanguage.allCases {
+                host.update(request: Binding(get: { request }, set: { request = $0 }), model: model,
+                            language: language, colorScheme: pass.isMultiple(of: 2) ? .dark : .light,
+                            onApply: { _, _, _ in })
+                window.setContentSize(NSSize(width: pass.isMultiple(of: 2) ? 1_000 : 1_280, height: 680))
+                await Task.yield()
+                window.contentView?.layoutSubtreeIfNeeded()
+                XCTAssertTrue(player(in: window.contentView) === videoPlayer)
+                XCTAssertTrue(videoPlayer.currentItem === item)
+            }
+        }
 
         ManualFrameEditorWindowPresenter.dismantleNSView(host, coordinator: ())
         let closeDeadline = ContinuousClock.now + .seconds(2)

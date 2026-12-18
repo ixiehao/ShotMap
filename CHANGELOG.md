@@ -3,6 +3,26 @@
 All notable user-facing changes are recorded here. Stable releases remain
 available on the [GitHub Releases page](https://github.com/ixiehao/ShotMap/releases).
 
+## v0.2.21 — 2026-12-18
+
+### English
+
+- Fixed an occasional crash in the Manual Frame Editor.
+
+### 中文
+
+- 修复手动选帧界面偶发崩溃。
+
+### 日本語
+
+- 手動フレーム選択画面でまれにクラッシュする問題を修正しました。
+
+### 한국어
+
+- 수동 프레임 선택 화면에서 간헐적으로 앱이 종료되는 문제를 수정했습니다.
+
+macOS 13+ · Apple Silicon / Intel · Ad-hoc signed, without Apple notarization.
+
 ## v0.2.20 — 2026-11-20
 
 ### English

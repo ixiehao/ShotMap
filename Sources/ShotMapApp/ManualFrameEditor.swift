@@ -146,18 +146,20 @@ struct ManualFrameEditor: View {
         }
     }
 
-    private var toolbarMetrics: ManualEditorLayout.ToolbarMetrics {
-        ManualEditorLayout.toolbarMetrics(language: language, selectionLimit: max(selectionLimit, selectedIDs.count))
-    }
-
-    private func selectionCount(width: CGFloat) -> some View {
-        Text("\(selectedIDs.count) / \(selectionLimit)")
+    private var selectionCount: some View {
+        let limit = max(selectionLimit, selectedIDs.count)
+        return ZStack {
+            Text("\(limit) / \(limit)").hidden().accessibilityHidden(true)
+            Text("\(selectedIDs.count) / \(selectionLimit)")
+        }
             .font(.system(size: ManualEditorLayout.selectionCountFontSize, weight: .bold, design: .rounded))
             .foregroundStyle(palette.accent)
             .monospacedDigit()
             .lineLimit(1)
             .fixedSize(horizontal: true, vertical: false)
-            .frame(width: width, height: ManualEditorLayout.toolbarHeight)
+            .padding(.horizontal, 2)
+            .frame(height: ManualEditorLayout.toolbarHeight)
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel(t("editor.selectionCount", selectedIDs.count, selectionLimit))
             .accessibilityIdentifier("manual-frame-selection-count")
             .help(t("editor.selectionCount", selectedIDs.count, selectionLimit))
@@ -165,17 +167,7 @@ struct ManualFrameEditor: View {
 
     private var smartSelectionButton: some View {
         Button(action: smartSelectCandidates) {
-            Group {
-                if isSmartSelecting {
-                    ProgressView().controlSize(.small)
-                } else {
-                    Text(t("editor.smartSelect.short"))
-                        .font(.system(size: 12, weight: .medium))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                }
-            }
-            .frame(width: toolbarMetrics.smartSelectionWidth, height: ManualEditorLayout.compactControlHeight)
+            editorActionLabel(t("editor.smartSelect.short"), isLoading: isSmartSelecting)
         }
         .buttonStyle(ManualFrameEditorActionButtonStyle(role: .secondary))
         .disabled(isLoadingCandidates || candidates.isEmpty || isSmartSelecting || isApplyingSelection || selectedIDs.count >= selectionLimit)
@@ -187,11 +179,7 @@ struct ManualFrameEditor: View {
 
     private var newCandidatesButton: some View {
         Button(action: regenerateCandidates) {
-            Text(t("editor.regenerate.short"))
-                .font(.system(size: 12, weight: .medium))
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .frame(width: toolbarMetrics.newCandidatesWidth, height: ManualEditorLayout.compactControlHeight)
+            editorActionLabel(t("editor.regenerate.short"))
         }
         .buttonStyle(ManualFrameEditorActionButtonStyle(role: .secondary))
         .disabled(isLoadingCandidates || isSmartSelecting || isApplyingSelection)
@@ -320,11 +308,7 @@ struct ManualFrameEditor: View {
 
     private var cancelButton: some View {
         Button(role: .cancel, action: onClose) {
-            Text(t("editor.cancel"))
-                .font(.system(size: 12, weight: .medium))
-                .lineLimit(1)
-                .fixedSize(horizontal: true, vertical: false)
-                .frame(width: toolbarMetrics.cancelWidth, height: ManualEditorLayout.compactControlHeight)
+            editorActionLabel(t("editor.cancel"), minimumWidth: 64)
         }
         .buttonStyle(ManualFrameEditorActionButtonStyle(role: .secondary))
         .keyboardShortcut(.escape, modifiers: [])
@@ -333,17 +317,10 @@ struct ManualFrameEditor: View {
 
     private var applyButton: some View {
         Button(action: applySelectedFrames) {
-            Group {
-                if isRefiningSelectedFrames {
-                    ProgressView().controlSize(.small)
-                } else {
-                    Text(t("editor.apply.short"))
-                        .font(.system(size: 12, weight: .semibold))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                }
-            }
-            .frame(width: toolbarMetrics.applyWidth, height: ManualEditorLayout.compactControlHeight)
+            editorActionLabel(
+                t("editor.apply.short"), minimumWidth: 76, weight: .semibold,
+                isLoading: isRefiningSelectedFrames
+            )
         }
         .buttonStyle(ManualFrameEditorActionButtonStyle(role: .primary))
         .disabled(selectedIDs.count != selectionLimit || isLoadingCandidates || isSmartSelecting || isApplyingSelection)
@@ -351,6 +328,22 @@ struct ManualFrameEditor: View {
         .help(t("editor.apply"))
         .accessibilityLabel(t("editor.apply"))
         .accessibilityIdentifier("manual-frame-apply")
+    }
+
+    private func editorActionLabel(
+        _ title: String, minimumWidth: CGFloat = 0, weight: Font.Weight = .medium, isLoading: Bool = false
+    ) -> some View {
+        Text(title)
+            .font(.system(size: 12, weight: weight))
+            .lineLimit(1)
+            .fixedSize(horizontal: true, vertical: false)
+            .padding(.horizontal, ManualEditorLayout.actionHorizontalInset)
+            .frame(minWidth: minimumWidth)
+            .frame(height: ManualEditorLayout.compactControlHeight)
+            .opacity(isLoading ? 0 : 1)
+            .overlay {
+                if isLoading { ProgressView().controlSize(.small).accessibilityHidden(true) }
+            }
     }
 
     private func frameImage(_ frame: CapturedFrame, displayWidth: CGFloat) -> some View {
@@ -370,11 +363,10 @@ struct ManualFrameEditor: View {
             let desiredMonitorWidth = height * CGFloat(aspect)
             let availableMonitorWidth = proxy.size.width - ManualEditorLayout.workspaceGap - 544
             let monitorWidth = min(548, max(220, min(desiredMonitorWidth, availableMonitorWidth)))
-            let controlsWidth = proxy.size.width - ManualEditorLayout.workspaceGap - monitorWidth
             HStack(alignment: .top, spacing: ManualEditorLayout.workspaceGap) {
                 previewMonitor
                     .frame(width: monitorWidth, height: height)
-                timelineControlDeck(mediaHeight: height, controlsWidth: controlsWidth)
+                timelineControlDeck
                     .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
             }
         }
@@ -405,24 +397,19 @@ struct ManualFrameEditor: View {
         }
     }
 
-    private func timelineControlDeck(mediaHeight: CGFloat, controlsWidth: CGFloat) -> some View {
-        let metrics = toolbarMetrics
-        let availableWidth = controlsWidth - ManualEditorLayout.controlDeckInset * 2
-        let toolbarHeight = metrics.height(availableWidth: availableWidth)
-        let hasSelections = !selectedIDs.isEmpty
-        let stripHeight = ManualEditorLayout.timelineFilmstripHeight(
-            mediaHeight: mediaHeight, toolbarHeight: toolbarHeight,
-            hasSelections: hasSelections, hairline: hairline
-        )
-        return VStack(alignment: .leading, spacing: 0) {
-            editorToolbar(metrics: metrics, availableWidth: availableWidth)
-                .frame(height: toolbarHeight)
-                .padding(.bottom, ManualEditorLayout.toolbarTimelineGap)
+    private var timelineControlDeck: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ManualEditorToolbarLayout {
+                editorWorkingControls
+                editorCommitControls
+            }
+            .layoutPriority(1)
+            .padding(.bottom, ManualEditorLayout.toolbarTimelineGap)
 
-            if hasSelections {
+            if !selectedIDs.isEmpty {
                 timelineSelectionMarkers
             }
-            timelineFilmstrip(height: stripHeight)
+            timelineFilmstrip
             timelineNavigation.padding(.top, ManualEditorLayout.filmstripScrubberGap)
 
             Rectangle().fill(editorDivider).frame(height: hairline)
@@ -437,25 +424,7 @@ struct ManualFrameEditor: View {
         }
     }
 
-    @ViewBuilder
-    private func editorToolbar(metrics: ManualEditorLayout.ToolbarMetrics, availableWidth: CGFloat) -> some View {
-        if metrics.stacksCommitButtons(availableWidth: availableWidth) {
-            VStack(alignment: .leading, spacing: ManualEditorLayout.toolbarGap) {
-                editorWorkingControls(countWidth: metrics.countWidth)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                editorCommitControls
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
-        } else {
-            HStack(spacing: ManualEditorLayout.toolbarGap) {
-                editorWorkingControls(countWidth: metrics.countWidth)
-                Spacer(minLength: ManualEditorLayout.toolbarCommitGap)
-                editorCommitControls
-            }
-        }
-    }
-
-    private func editorWorkingControls(countWidth: CGFloat) -> some View {
+    private var editorWorkingControls: some View {
         HStack(spacing: ManualEditorLayout.toolbarGap) {
             Button(action: toggleVideoPlayback) {
                 ProjectIcon(symbol: playback.isPlaying ? .pause : .play, size: 15)
@@ -467,7 +436,7 @@ struct ManualFrameEditor: View {
             .help(t(playback.isPlaying ? "editor.pausePreview" : "editor.playPreview"))
             .accessibilityLabel(t(playback.isPlaying ? "editor.pausePreview" : "editor.playPreview"))
             .accessibilityIdentifier("manual-frame-playback")
-            selectionCount(width: countWidth)
+            selectionCount
             smartSelectionButton
             newCandidatesButton
         }
@@ -494,20 +463,18 @@ struct ManualFrameEditor: View {
         VStack(spacing: 0) {
             timelineScrubber
             timelineRuler.padding(.top, ManualEditorLayout.rulerTopGap)
-            HStack {
+        }
+        .frame(height: ManualEditorLayout.navigationHeight, alignment: .top)
+        .overlay {
+            ManualTimelineNavigationLayout(time: timeline.time, duration: safeDuration) {
                 Text(TimestampFormatter.string(for: 0))
-                Spacer()
+                    .allowsHitTesting(false)
                 Text(TimestampFormatter.string(for: safeDuration))
+                    .allowsHitTesting(false)
+                addCurrentFrameButton.fixedSize(horizontal: true, vertical: false)
             }
             .font(.system(size: 10, weight: .medium, design: .monospaced))
             .foregroundStyle(.secondary)
-            .frame(height: ManualEditorLayout.endpointHeight)
-            .padding(.top, ManualEditorLayout.endpointTopGap)
-        }
-        .padding(.bottom, ManualEditorLayout.navigationBottomInset)
-        .frame(height: ManualEditorLayout.navigationHeight)
-        .overlay(alignment: .topLeading) {
-            floatingAddFrameControl
         }
     }
 
@@ -515,13 +482,9 @@ struct ManualFrameEditor: View {
         HStack(spacing: 3) {
             frameNudgeButton(frames: -5, label: t("editor.backFiveFrames"))
             frameNudgeButton(frames: -1, label: t("editor.backOneFrame"))
-            TextField("00:00:00.000", text: $timeline.editableText)
-                .textFieldStyle(ManualFrameEditorTextFieldStyle())
-                .frame(width: ManualEditorLayout.timeFieldWidth(duration: safeDuration))
+            ManualFrameTimeField(duration: safeDuration, text: $timeline.editableText, label: t("editor.timeField"))
                 .onChange(of: timeline.editableText, perform: updateTimelineFromCompleteTimeText)
                 .onSubmit(applyEditablePreviewTime)
-                .accessibilityIdentifier("manual-frame-time-field")
-                .accessibilityLabel(t("editor.timeField"))
             frameNudgeButton(frames: 1, label: t("editor.forwardOneFrame"))
             frameNudgeButton(frames: 5, label: t("editor.forwardFiveFrames"))
         }
@@ -542,29 +505,6 @@ struct ManualFrameEditor: View {
         .accessibilityIdentifier("manual-frame-add-current")
         .background(editorControlSurface, in: RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous))
         .shadow(color: .black.opacity(configuration.colorScheme == .light ? 0.10 : 0.25), radius: 4, y: 2)
-    }
-
-    private var floatingAddFrameControl: some View {
-        let start = TimestampFormatter.string(for: 0)
-        let end = TimestampFormatter.string(for: safeDuration)
-        let timeFont = NSFont.monospacedSystemFont(ofSize: 10, weight: .medium)
-        let endpointWidth = ceil(max(
-            (start as NSString).size(withAttributes: [.font: timeFont]).width,
-            (end as NSString).size(withAttributes: [.font: timeFont]).width
-        )) + 8
-        let title = t("editor.addCurrentFrame.short")
-        let buttonWidth = ceil((title as NSString).size(withAttributes: [
-            .font: NSFont.systemFont(ofSize: 12, weight: .semibold)
-        ]).width) + 24
-        return GeometryReader { proxy in
-            let origin = ManualTimelineGeometry.insertionOrigin(
-                time: timeline.time, duration: safeDuration, width: proxy.size.width,
-                buttonWidth: buttonWidth, endpointWidth: endpointWidth
-            )
-            addCurrentFrameButton
-                .fixedSize(horizontal: true, vertical: false)
-                .offset(x: origin, y: ManualEditorLayout.floatingAddTop)
-        }
     }
 
     private var timelineSelectionMarkers: some View {
@@ -610,9 +550,10 @@ struct ManualFrameEditor: View {
             : t("editor.selectedFrameMarkers", first.number, last.number)
     }
 
-    private func timelineFilmstrip(height: CGFloat) -> some View {
+    private var timelineFilmstrip: some View {
         let frames = timelineFrames
         return GeometryReader { proxy in
+            let height = proxy.size.height
             if frames.isEmpty {
                 Rectangle().fill(mediaWell.opacity(0.12))
             } else {
@@ -635,7 +576,7 @@ struct ManualFrameEditor: View {
                 }
             }
         }
-        .frame(height: height)
+        .frame(minHeight: 62)
         .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
     }
 
