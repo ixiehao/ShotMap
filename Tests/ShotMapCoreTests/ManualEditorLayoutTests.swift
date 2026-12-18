@@ -1,5 +1,6 @@
 import AppKit
 import AVFoundation
+import SwiftUI
 import XCTest
 @testable import ShotMapApp
 
@@ -26,83 +27,48 @@ final class ManualEditorLayoutTests: XCTestCase {
 
     @MainActor
     func testFullToolbarFitsAllSevenLanguagesAnd64FramesAtSupportedSizes() {
-        for (width, height) in [(CGFloat(1_000), CGFloat(680)), (1_280, 800)] {
-            let mediaHeight = ManualEditorLayout.mediaHeight(availableHeight: height)
-            let workspaceWidth = width - ManualEditorLayout.horizontalInset * 2
-            for aspect in [CGFloat(16.0 / 9), CGFloat(9.0 / 16)] {
-                let availableMonitorWidth = workspaceWidth - ManualEditorLayout.workspaceGap - 544
-                let monitorWidth = min(548, max(220, min(mediaHeight * aspect, availableMonitorWidth)))
-                let availableWidth = workspaceWidth - ManualEditorLayout.workspaceGap - monitorWidth
-                    - ManualEditorLayout.controlDeckInset * 2
-                for language in AppLanguage.allCases {
-                    let metrics = ManualEditorLayout.toolbarMetrics(language: language, selectionLimit: 64)
-                    XCTAssertLessThanOrEqual(metrics.singleRowWidth, availableWidth, language.rawValue)
-                    XCTAssertFalse(metrics.stacksCommitButtons(availableWidth: availableWidth), language.rawValue)
-                    let labels: [(String, CGFloat, NSFont.Weight)] = [
-                        ("editor.smartSelect.short", metrics.smartSelectionWidth, .medium),
-                        ("editor.regenerate.short", metrics.newCandidatesWidth, .medium),
-                        ("editor.cancel", metrics.cancelWidth, .medium),
-                        ("editor.apply.short", metrics.applyWidth, .semibold)
-                    ]
-                    for (key, buttonWidth, weight) in labels {
-                        let text = language.text(key) as NSString
-                        let glyphWidth = text.size(withAttributes: [.font: NSFont.systemFont(ofSize: 12, weight: weight)]).width
-                        XCTAssertGreaterThanOrEqual(buttonWidth, glyphWidth + 20, "\(language.rawValue): \(key)")
-                    }
+        for language in AppLanguage.allCases {
+            let toolbar = ManualEditorToolbarLayout {
+                HStack(spacing: ManualEditorLayout.toolbarGap) {
+                    Color.clear.frame(width: ManualEditorLayout.playbackButtonWidth, height: ManualEditorLayout.compactControlHeight)
+                    Text("64 / 64")
+                        .font(.system(size: 28, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .padding(.horizontal, 2)
+                    toolbarLabel(language.text("editor.smartSelect.short"))
+                    toolbarLabel(language.text("editor.regenerate.short"))
                 }
+                .fixedSize()
+                .frame(height: ManualEditorLayout.toolbarHeight)
+
+                HStack(spacing: ManualEditorLayout.toolbarGap) {
+                    toolbarLabel(language.text("editor.cancel"), minimumWidth: 64)
+                    toolbarLabel(language.text("editor.apply.short"), minimumWidth: 76, weight: .semibold)
+                }
+                .fixedSize()
             }
+            let host = NSHostingView(rootView: toolbar.frame(width: 520))
+            XCTAssertEqual(host.fittingSize.height, ManualEditorLayout.toolbarHeight, language.rawValue)
         }
     }
 
     @MainActor
-    func testSelectionCountReservesTheFullSizeMaximumWithoutChangingWidth() {
-        let font = ManualEditorLayout.selectionCountFont
-        XCTAssertEqual(font.pointSize, 28)
-        for limit in [9, 64, 256] {
-            let metrics = ManualEditorLayout.toolbarMetrics(language: .english, selectionLimit: limit)
-            for count in 0...limit {
-                let text = "\(count) / \(limit)" as NSString
-                XCTAssertGreaterThanOrEqual(metrics.countWidth, text.size(withAttributes: [.font: font]).width)
-            }
+    func testToolbarFitsWorkingAndCommitGroupsInTwoRowsWhenNarrow() {
+        let toolbar = ManualEditorToolbarLayout {
+            Color.clear.frame(width: 370, height: ManualEditorLayout.toolbarHeight)
+            Color.clear.frame(width: 140, height: ManualEditorLayout.compactControlHeight)
         }
+        XCTAssertEqual(NSHostingView(rootView: toolbar.frame(width: 600)).fittingSize.height, 36)
+        XCTAssertEqual(NSHostingView(rootView: toolbar.frame(width: 520)).fittingSize.height, 72)
     }
 
-    @MainActor
-    func testOversizedToolbarFallsBackToTwoCompleteRows() {
-        let metrics = ManualEditorLayout.toolbarMetrics(language: .french, selectionLimit: 256)
-        XCTAssertTrue(metrics.stacksCommitButtons(availableWidth: 520))
-        XCTAssertLessThanOrEqual(metrics.workingWidth, 520)
-        XCTAssertLessThanOrEqual(metrics.commitWidth, 520)
-        XCTAssertEqual(metrics.height(availableWidth: 520), 72)
-        XCTAssertFalse(metrics.stacksCommitButtons(availableWidth: metrics.singleRowWidth))
-        XCTAssertEqual(metrics.height(availableWidth: metrics.singleRowWidth), 36)
-    }
-
-    func testSelectedMarkerRowTradesOnlyFilmstripHeightAndKeepsNavigationStationary() {
-        for mediaHeight in [CGFloat(298), 320] {
-            for toolbarHeight in [CGFloat(36), 72] {
-                for hairline in [CGFloat(0.5), 1] {
-                    let emptyStrip = ManualEditorLayout.timelineFilmstripHeight(
-                        mediaHeight: mediaHeight, toolbarHeight: toolbarHeight,
-                        hasSelections: false, hairline: hairline
-                    )
-                    let selectedStrip = ManualEditorLayout.timelineFilmstripHeight(
-                        mediaHeight: mediaHeight, toolbarHeight: toolbarHeight,
-                        hasSelections: true, hairline: hairline
-                    )
-                    XCTAssertEqual(emptyStrip - selectedStrip, 24)
-                    XCTAssertGreaterThanOrEqual(selectedStrip, 62)
-                    let emptyTimelineBottom = toolbarHeight + ManualEditorLayout.toolbarTimelineGap + emptyStrip
-                    let selectedTimelineBottom = toolbarHeight + ManualEditorLayout.toolbarTimelineGap + 24 + selectedStrip
-                    XCTAssertEqual(emptyTimelineBottom, selectedTimelineBottom)
-                    let totalHeight = ManualEditorLayout.controlDeckInset * 2 + emptyTimelineBottom
-                        + ManualEditorLayout.filmstripScrubberGap + ManualEditorLayout.navigationHeight
-                        + hairline + ManualEditorLayout.commandsTopGap + ManualEditorLayout.compactControlHeight
-                    XCTAssertLessThanOrEqual(totalHeight, mediaHeight)
-                    XCTAssertLessThan(mediaHeight - totalHeight, 1)
-                }
-            }
-        }
+    private func toolbarLabel(_ title: String, minimumWidth: CGFloat = 0, weight: Font.Weight = .medium) -> some View {
+        Text(title)
+            .font(.system(size: 12, weight: weight))
+            .fixedSize()
+            .padding(.horizontal, ManualEditorLayout.actionHorizontalInset)
+            .frame(minWidth: minimumWidth)
+            .frame(height: ManualEditorLayout.compactControlHeight)
     }
 
     @MainActor

@@ -42,7 +42,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_all_preflight_rejects_existing_intel_before_building_arm(self):
         with tempfile.TemporaryDirectory(prefix="ShotMap packaging test ") as root:
-            existing = Path(root) / f"ShotMap-{VERSION}-x86_64"
+            existing = Path(root) / f"ShotMap-{VERSION}-Mac-Intel"
             existing.mkdir()
             sentinel = existing / "keep.txt"
             sentinel.write_text("keep")
@@ -53,7 +53,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_dangling_destination_and_output_symlinks_are_not_followed(self):
         with tempfile.TemporaryDirectory() as root:
-            existing = Path(root) / f"ShotMap-{VERSION}-arm64"
+            existing = Path(root) / f"ShotMap-{VERSION}-Mac-AppleSilicon"
             existing.symlink_to(Path(root) / "missing")
             self.assertNotEqual(self.run_packager(root, "--arch", "arm64", "--preflight-only").returncode, 0)
             self.assertTrue(existing.is_symlink())

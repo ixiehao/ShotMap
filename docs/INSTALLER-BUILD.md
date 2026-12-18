@@ -9,10 +9,11 @@ Apple Silicon, then x86_64 for Intel. To build only one:
 ./scripts/package_dmg.sh --arch x86_64
 ```
 
-Each target uses `.build/package-<architecture>` and publishes a complete
-`dist/ShotMap-<version>-<architecture>/` directory containing:
+Each target uses `.build/package-<architecture>` and puts the complete build in
+`dist/ShotMap-<version>-<platform>/`. The platform suffix is `Mac-AppleSilicon`,
+`Mac-Intel`, or `Mac-Universal`. The directory contains:
 
-- `ShotMap-<version>-<architecture>.dmg` and its `.sha256`;
+- `ShotMap-<version>-<platform>.dmg` and its `.sha256`;
 - `ShotMap.app` and its matching `ShotMap.app.dSYM`;
 - `build-info.json` with architecture, toolchain, source commit/dirty state,
   minimum OS and signing status.

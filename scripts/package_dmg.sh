@@ -42,7 +42,12 @@ fi
 mkdir -p "$output_dir"
 output_dir="$(cd "$output_dir" && pwd -P)"
 for target in "${architectures[@]}"; do
-  destination="$output_dir/ShotMap-$version-$target"
+  case "$target" in
+    arm64) platform=Mac-AppleSilicon ;;
+    x86_64) platform=Mac-Intel ;;
+    universal) platform=Mac-Universal ;;
+  esac
+  destination="$output_dir/$product_name-$version-$platform"
   if [[ -e "$destination" || -L "$destination" ]]; then
     printf 'Refusing to overwrite existing artifacts: %s\nUse a new --output-dir.\n' "$destination" >&2
     exit 1
@@ -55,8 +60,8 @@ if [[ "$architecture" == all ]]; then
   done
   exit 0
 fi
-readonly artifact_name="ShotMap-$version-$architecture"
-readonly destination="$output_dir/$artifact_name"
+readonly destination
+readonly artifact_name="${destination##*/}"
 # A fail-fast process lock protects SwiftPM output and the shared build-tool
 # environment even when separate architectures are invoked concurrently.
 readonly lock_dir="$project_dir/.build/package-dmg.lock"
