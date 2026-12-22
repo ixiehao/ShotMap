@@ -151,8 +151,10 @@ final class FrameQualityBenchmarkTests: XCTestCase {
         let usable = picks.filter { $0.scene >= 0 }
         let covered = Set(usable.map(\.scene))
         let missing = Set(0..<Self.gridCount).subtracting(covered).sorted()
-        let duplicatePairs = Dictionary(grouping: usable, by: \.scene).values.reduce(0) { total, group in
-            total + group.count * (group.count - 1) / 2
+        var sceneCounts: [Int: Int] = [:]
+        for pick in usable { sceneCounts[pick.scene, default: 0] += 1 }
+        let duplicatePairs = sceneCounts.values.reduce(0) { total, count in
+            total + count * (count - 1) / 2
         }
         let black = picks.filter { $0.label == "black" }.count
         let blurred = picks.filter { $0.label == "blur" }.count

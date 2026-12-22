@@ -34,9 +34,10 @@ final class AutomaticFramePipelineTests: XCTestCase {
 
     func testStaticRunProbesIncludeBoundariesAndLeaveRecoveryBudget() {
         let policy = AutomaticFrameSamplingPolicy(duration: 60, targetCount: 9)
-        let boundarySamples = (0...6).map { index in
-            auditedRecord(id: index, time: Double(index), face: 0, text: 0,
-                fingerprint: index == 0 || index == 6 ? .max : 0).descriptor
+        let boundarySamples = (0...6).map { index -> FrameDescriptor in
+            let isBoundary = index == 0 || index == 6
+            return auditedRecord(id: index, time: Double(index), face: 0, text: 0,
+                fingerprint: isBoundary ? UInt64.max : 0).descriptor
         }
         XCTAssertEqual(policy.staticRunProbeTimes(in: boundarySamples), [0.5, 1.5, 2.5, 3.5, 4.5, 5.5])
 
