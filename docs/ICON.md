@@ -39,9 +39,15 @@ backgrounds, favicon links on nested locale pages, native About, Dock and Finder
 
 The logo is original project work under the [MIT License](../LICENSE).
 Interface pictograms remain unmodified
-[Tabler Icons Outline](https://github.com/tabler/tabler-icons) v3.49.0 SVGs,
+[Tabler Icons Outline](https://github.com/tabler/tabler-icons) v3.57.0 SVGs,
 with the attribution in [NOTICE.md](../NOTICE.md). Do not replace those UI
 controls with brand artwork, emoji or a second icon family.
+
+Use `player-stop` to stop a running batch and `trash` to clear the queue.
+`folder-open` reveals a file in the file manager, and `file-export` saves an
+output in the app. Website downloads use `download`. The manual frame editor
+uses `photo-edit` for its entry. In batch failures, `alert-circle` marks the
+status, `list-details` opens the report, and `book-2` opens the conversion guide.
 
 Finder renders the system Applications-folder alias during installation.
 Apple-owned system assets are not copied into the repository.
