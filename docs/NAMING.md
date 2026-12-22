@@ -25,6 +25,7 @@ Use the same project identity in source, packaging, and public links:
 - Apple Silicon (M-series): `ShotMap-<version>-Mac-AppleSilicon.dmg`.
 - Intel Mac: `ShotMap-<version>-Mac-Intel.dmg`.
 - Universal Mac build: `ShotMap-<version>-Mac-Universal.dmg`.
+- Windows portable build for Intel and AMD PCs: `ShotMap-<version>-Windows-IntelAMD-Portable.zip`.
 - Each checksum uses the complete installer filename followed by `.sha256`.
 
 GitHub defaults to showing the filename. If the release sets an asset label,

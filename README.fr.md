@@ -59,7 +59,7 @@ Cette démonstration montre le passage d’une planche terminée au choix manuel
 
 ## Télécharger et installer
 
-Ouvrez la [dernière version](https://github.com/ixiehao/ShotMap/releases/latest) et choisissez **arm64** pour un Mac Apple Silicon (série M) ou **x86_64** pour un Mac Intel. Ouvrez le `.dmg` et glissez **ShotMap.app** dans **Applications**. Les deux versions comprennent les sept langues.
+Ouvrez la [dernière version](https://github.com/ixiehao/ShotMap/releases/latest) et choisissez **Apple Silicon** pour un Mac avec puce Apple (comme la série M) ou **Intel** pour un Mac Intel. Ouvrez le `.dmg` et glissez **ShotMap.app** dans **Applications**. Les deux versions comprennent les sept langues.
 
 La page de version fournit une somme de contrôle SHA-256 pour vérifier le téléchargement. ShotMap n’est pas encore notarié par Apple. Si macOS demande de confirmer le développeur, faites un clic avec la touche Control enfoncée sur l’application dans Applications, choisissez **Ouvrir**, puis confirmez avec **Ouvrir**. Il n’est pas nécessaire de réduire les protections de sécurité du système.
 

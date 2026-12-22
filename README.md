@@ -59,7 +59,7 @@ This short demo shows the real app moving from a completed storyboard to the Man
 
 ## Download and install
 
-Open the [latest release](https://github.com/ixiehao/ShotMap/releases/latest) and choose **arm64** for Apple Silicon (M-series) or **x86_64** for Intel. Open the `.dmg` and drag **ShotMap.app** to **Applications**. Both installers include all seven languages.
+Open the [latest release](https://github.com/ixiehao/ShotMap/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ShotMap.app** to **Applications**. Both installers include all seven languages.
 
 The release page includes a SHA-256 checksum for people who want to verify their download. ShotMap is not Apple-notarized yet. If macOS asks you to confirm the developer, Control-click the app in Applications, choose **Open**, then choose **Open** again. You do not need to lower system-wide security settings.
 
