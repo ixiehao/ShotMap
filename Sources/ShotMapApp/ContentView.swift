@@ -689,7 +689,7 @@ struct ContentView: View {
                         Button {
                             isFailureReportPresented = true
                         } label: {
-                            GlyphLabel(title: t("button.failureDetails"), glyph: .eye, glyphSize: 13)
+                            GlyphLabel(title: t("button.failureDetails"), glyph: .failureDetails, glyphSize: 13)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 8)
                         }
@@ -816,20 +816,20 @@ struct ContentView: View {
                 Button {
                     isCancelConfirmationPresented = true
                 } label: {
-                    GlyphLabel(title: t("button.cancelGeneration"), glyph: .trash, glyphSize: 13)
+                    GlyphLabel(title: t("button.cancelGeneration"), glyph: .stop, glyphSize: 13)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 7)
                 }
                 .buttonStyle(ProcessingControlButtonStyle(tone: .destructive))
             } else {
-                GlyphLabel(title: t("batch.failureSummary", model.failedJobCount), glyph: .eye, glyphSize: 14)
+                GlyphLabel(title: t("batch.failureSummary", model.failedJobCount), glyph: .failureStatus, glyphSize: 14)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button {
                     isFailureReportPresented = true
                 } label: {
-                    GlyphLabel(title: t("button.failureDetails"), glyph: .eye, glyphSize: 13)
+                    GlyphLabel(title: t("button.failureDetails"), glyph: .failureDetails, glyphSize: 13)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 7)
                 }
@@ -963,7 +963,7 @@ struct ContentView: View {
         HStack(spacing: 0) {
             if model.lastSavedURL != nil {
                 Button(action: model.revealLastSavedResult) {
-                    GlyphLabel(title: t("button.openSaved"), glyph: .folderCheck, glyphSize: 13)
+                    GlyphLabel(title: t("button.openSaved"), glyph: .revealInFinder, glyphSize: 13)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(studioAccent)
                 }
@@ -971,7 +971,7 @@ struct ContentView: View {
                 .help(t("button.openSaved.hint"))
             } else {
                 Button(action: model.exportCurrentResult) {
-                    GlyphLabel(title: t("button.saveas", (model.renderedFormat ?? model.format).rawValue), glyph: .save, glyphSize: 13)
+                    GlyphLabel(title: t("button.saveas", (model.renderedFormat ?? model.format).rawValue), glyph: .export, glyphSize: 13)
                         .font(.system(size: 11, weight: .medium))
                 }
                 .buttonStyle(.borderless)

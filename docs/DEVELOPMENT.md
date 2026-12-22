@@ -25,6 +25,8 @@ python3 scripts/verify_public_project.py
 
 For media-pipeline changes, manually export an authorized H.264/HEVC sample, cancel an active task, retry an output-folder error, and inspect manual frame selection. Check all seven interface languages: English, Simplified Chinese, French, Russian, Spanish, Japanese, and Korean. Confirm English appears first and long labels fit the minimum window size. Synthetic/API tests do not prove that the complete decode-to-export workflow works.
 
+Automatic frame-selection quality baseline: `swift test --filter FrameQualityBenchmarkTests` checks generated black, blur, motion-blur, near-duplicate, and guard scenes plus a 3×3 selection sheet. Set `SHOTMAP_RUN_FRAME_QUALITY_BENCHMARK=1` to add a synthetic H.264 encode/decode pass through the full automatic pipeline. See [FRAME-QUALITY-BENCHMARK.md](FRAME-QUALITY-BENCHMARK.md) for the corpus, metrics, and recorded before/after data.
+
 Website-only changes use [WEBSITE.md](WEBSITE.md); documentation-only edits need link and whitespace checks. Neither requires an application release.
 
 ### Large queues

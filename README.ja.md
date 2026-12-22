@@ -59,7 +59,7 @@ MP4、MOV、MPEGなど、macOSが対応する動画形式を扱えます。
 
 ## ダウンロードとインストール
 
-[最新リリース](https://github.com/ixiehao/ShotMap/releases/latest)で、Apple Silicon（Mシリーズ）は **arm64**、Intel Macは **x86_64** を選んでください。`.dmg` を開き、**ShotMap.app**を「アプリケーション」へドラッグします。どちらにも7言語すべてが含まれています。
+[最新リリース](https://github.com/ixiehao/ShotMap/releases/latest)で、Apple製チップ（Mシリーズなど）搭載のMacは **Apple Silicon**、Intel Macは **Intel** を選んでください。`.dmg` を開き、**ShotMap.app**を「アプリケーション」へドラッグします。どちらにも7言語すべてが含まれています。
 
 リリースページには、ダウンロードしたファイルを確認するためのSHA-256チェックサムもあります。ShotMapはまだAppleの公証を受けていません。macOSに開発元の確認を求められた場合は、「アプリケーション」でControlキーを押しながらアプリをクリックし、「開く」を選んで、もう一度「開く」を確認してください。macOS全体のセキュリティ設定を下げる必要はありません。
 

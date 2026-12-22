@@ -76,17 +76,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check:website
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run test:website -- --project=${{ matrix.browser }}
-      - name: Save layout reports and failure screenshots
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: website-report-${{ matrix.browser }}-${{ matrix.language }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            playwright-report/
-            test-results/report.json
-          retention-days: 7
-          if-no-files-found: ignore
+      - run: npm run test:website -- --project=${{ matrix.browser }} --reporter=dot
   deploy:
     needs: validate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

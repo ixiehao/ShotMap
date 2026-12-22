@@ -101,10 +101,14 @@ enum FrameQualityAnalyzer {
         // ramps and almost no decisive contours, is positive blur evidence.
         // Flat fog/snow has insufficient contrast; an isolated sharp subject or
         // a clean contour has sufficient acuity and remains eligible.
+        // Directional motion blur keeps one axis crisp while smearing the
+        // other, so its combined acuity and strong-edge share sit above the
+        // isotropic-blur values. The gradient-balance requirement still guards
+        // a smooth horizon or sky ramp, which has no detail on one axis at all.
         let broadBlur = principal.contrast > 0.09 && principal.dynamicRange > 0.22
-            && principal.focus < 0.09 && principal.edgeAcuity < 0.24
+            && principal.focus < 0.09 && principal.edgeAcuity < 0.32
             && principal.meanGradient > 0.0015 && principal.gradientBalance > 0.18
-            && principal.strongEdgeFraction < 0.025
+            && principal.strongEdgeFraction < 0.10
             && principal.information > 0.35
         var evidence = FrameQualityEvidence(rejection: blank ? .blank : (broadBlur ? .severelyBlurred : nil), activeContentRect: normalizedRect,
             focusScore: metrics.focus, subjectFocusScore: subjects.map(\.focus).max(), contrast: metrics.contrast,

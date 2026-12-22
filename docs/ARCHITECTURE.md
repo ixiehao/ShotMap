@@ -140,10 +140,19 @@ to a nearby keyframe during a size upgrade. A rejected final image cannot recove
 lower-resolution counterpart. Bounded audited alternatives may replace it;
 insufficient valid output is an explicit error rather than duplicated filler.
 
+Before semantic ranking, sustained runs of visually similar usable samples
+can spend a bounded portion of the recovery allowance on their unsampled
+interiors and adjacent transitions. This gives short insert shots a route
+into the verified pool even when the coarse grid already appears full.
 Recovery reserves a distributed quota before filling local requests, so a large
 set of weak local candidates cannot consume all coverage work. Coverage gaps are
 computed from the entire export-verified pool, rather than just the K current
-choices. Existing unreviewed representatives are audited before new seeking;
+choices. A coarse time bucket is wider than a shot in a short clip, so coverage
+is also measured by look: one representative of every distinct colour and
+structure signature that no export-verified frame represents is audited before
+seeking, strongest first. Without that, a five second insert sharing a bucket
+with a longer neighbour could never receive evidence and could never be chosen.
+Existing unreviewed representatives are audited before new seeking;
 confirmed credit intervals and already attempted soft improvements do not cause
 unconditional repeat searches. Request caps and final-frame gates still apply.
 Credit evidence is propagated only within content-supported segments; an

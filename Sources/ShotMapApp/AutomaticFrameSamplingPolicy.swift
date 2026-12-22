@@ -32,6 +32,53 @@ struct AutomaticFrameSamplingPolicy: Sendable {
         return (0..<initialCount).map { (Double($0) + 0.5) * duration / Double(initialCount) }
     }
 
+    /// Equal-looking samples can hide a cut that returns to the same shot.
+    /// Probe the interiors of sustained static runs, longest first. Within a
+    /// run, spread the probes if its gaps exceed the shared recovery allowance.
+    func staticRunProbeTimes(in samples: [FrameDescriptor]) -> [Double] {
+        let frames = samples.sorted { $0.time < $1.time }
+        var runs: [[Double]] = []
+        var midpoints: [Double] = []
+        var leadingBoundary: Double?
+        func finishRun(at trailingBoundary: Double?) {
+            guard midpoints.count >= 4 else { return }
+            // An insert can also sit between the end of a static shot and
+            // the next sampled shot, including an exposure/layout change.
+            if let leadingBoundary { midpoints.insert(leadingBoundary, at: 0) }
+            if let trailingBoundary { midpoints.append(trailingBoundary) }
+            runs.append(midpoints)
+        }
+        for (left, right) in zip(frames, frames.dropFirst()) {
+            let gap = right.time - left.time
+            let midpoint = gap >= 0.20 && left.isUsable && right.isUsable ? left.time + gap / 2 : nil
+            if let midpoint,
+               FrameSelection.hammingDistance(left.fingerprint, right.fingerprint) <= 5,
+               FrameSelection.histogramDistance(left.histogram, right.histogram) <= 0.08 {
+                midpoints.append(midpoint)
+            } else {
+                finishRun(at: midpoint)
+                midpoints.removeAll(keepingCapacity: true)
+                leadingBoundary = midpoint
+            }
+        }
+        finishRun(at: nil)
+
+        let limit = min(initialCount / 2, additionalRequestLimit / 2)
+        var times: [Double] = []
+        var scheduled = Set<Double>()
+        for run in runs.sorted(by: { $0.count > $1.count }) {
+            let remaining = run.filter { !scheduled.contains($0) }
+            let slots = min(remaining.count, limit - times.count)
+            guard slots > 0 else { continue }
+            for slot in 0..<slots {
+                let time = remaining[(2 * slot + 1) * remaining.count / (2 * slots)]
+                scheduled.insert(time)
+                times.append(time)
+            }
+        }
+        return times
+    }
+
     /// A window is a search region, not a claimed shot. Three positions leave
     /// room to escape a long blur while keeping each recovery round bounded.
     func localTimes(around centre: Double, expansion: Int = 0) -> [Double] {

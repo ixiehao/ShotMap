@@ -32,6 +32,25 @@ final class AutomaticFramePipelineTests: XCTestCase {
         XCTAssertTrue(policy.localTimes(around: policy.duration).allSatisfy { $0 >= 0 && $0 < policy.duration })
     }
 
+    func testStaticRunProbesIncludeBoundariesAndLeaveRecoveryBudget() {
+        let policy = AutomaticFrameSamplingPolicy(duration: 60, targetCount: 9)
+        let boundarySamples = (0...6).map { index -> FrameDescriptor in
+            let isBoundary = index == 0 || index == 6
+            return auditedRecord(id: index, time: Double(index), face: 0, text: 0,
+                fingerprint: isBoundary ? UInt64.max : 0).descriptor
+        }
+        XCTAssertEqual(policy.staticRunProbeTimes(in: boundarySamples), [0.5, 1.5, 2.5, 3.5, 4.5, 5.5])
+
+        let staticSamples = (0..<48).map { index in
+            auditedRecord(id: index, time: Double(index), face: 0, text: 0, fingerprint: 0).descriptor
+        }
+        let probes = policy.staticRunProbeTimes(in: staticSamples)
+        XCTAssertEqual(probes.count, policy.additionalRequestLimit / 2)
+        XCTAssertEqual(Set(probes).count, probes.count)
+        XCTAssertLessThan(probes.first ?? .infinity, 2)
+        XCTAssertGreaterThan(probes.last ?? 0, 45)
+    }
+
     func testRationalSourceTimestampsDoNotCollapseIntoNominalFrames() {
         XCTAssertNotEqual(AutomaticFrameTimeKey(CMTime(value: 1_001, timescale: 1_000)),
                           AutomaticFrameTimeKey(CMTime(value: 1_009, timescale: 1_000)))
@@ -759,9 +778,9 @@ final class AutomaticFramePipelineTests: XCTestCase {
         }
     }
 
-    private func auditedRecord(id: Int, time: Double, face: Float, text: Float) -> AutomaticFrameRecord {
+    private func auditedRecord(id: Int, time: Double, face: Float, text: Float, fingerprint: UInt64? = nil) -> AutomaticFrameRecord {
         var descriptor = FrameDescriptor(id: id, time: time, histogram: Array(repeating: 1 / 16, count: 16),
-            luminance: 0.4, blackRatio: 0, sharpness: 0.2, fingerprint: UInt64(id), previewData: nil)
+            luminance: 0.4, blackRatio: 0, sharpness: 0.2, fingerprint: fingerprint ?? UInt64(id), previewData: nil)
         descriptor.personObservationState = .observed
         descriptor.textObservationState = .observed
         descriptor.faceScore = face

@@ -51,12 +51,12 @@ struct BatchFailureReport: View {
                 Spacer()
                 if !jobs.isEmpty {
                     Button(action: showSources) {
-                        GlyphLabel(title: t("failureReport.showSources"), glyph: .folder)
+                        GlyphLabel(title: t("failureReport.showSources"), glyph: .revealInFinder)
                     }
                 }
                 if jobs.contains(where: { $0.state.needsTranscoding }) {
                     Button(action: showTranscodingGuide) {
-                        GlyphLabel(title: t("failureReport.transcodingGuide"), glyph: .eye)
+                        GlyphLabel(title: t("failureReport.transcodingGuide"), glyph: .guide)
                     }
                 }
                 let retryableCount = jobs.filter { $0.state.canRetry }.count

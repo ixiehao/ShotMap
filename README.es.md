@@ -59,7 +59,7 @@ Esta demostración muestra el paso de un mosaico terminado a la selección manua
 
 ## Descargar e instalar
 
-Abre la [última versión](https://github.com/ixiehao/ShotMap/releases/latest) y elige **arm64** para un Mac con Apple Silicon (serie M) o **x86_64** para un Mac Intel. Abre el `.dmg` y arrastra **ShotMap.app** a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
+Abre la [última versión](https://github.com/ixiehao/ShotMap/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ShotMap.app** a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
 
 La página de la versión incluye una suma de comprobación SHA-256 para verificar la descarga. ShotMap aún no está notarizado por Apple. Si macOS pide confirmar el desarrollador, haz clic con la tecla Control pulsada en la app dentro de Aplicaciones, elige **Abrir** y vuelve a confirmar con **Abrir**. No necesitas reducir la seguridad del sistema.
 

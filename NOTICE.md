@@ -19,9 +19,9 @@ The font file is an unmodified upstream copy. It is bundled only so exported tit
 
 ### Tabler Icons Outline
 
-- Files: `Sources/ShotMapApp/Resources/tabler-*.svg`
-- Version: 3.49.0
-- Upstream release: <https://github.com/tabler/tabler-icons/tree/v3.49.0>
+- Files: `Sources/ShotMapApp/Resources/tabler-*.svg`, `website/assets/tabler-icons.svg`
+- Version: 3.57.0
+- Upstream release: <https://github.com/tabler/tabler-icons/tree/v3.57.0>
 - Copyright: © 2020–2026 Paweł Kuna
 - License: MIT License
 
@@ -54,9 +54,9 @@ ShotMap 内置 libwebp 1.6.0，用于 WebP 编码。[BSD 风格许可证](Source
 
 ### Tabler Icons Outline
 
-- 文件：`Sources/ShotMapApp/Resources/tabler-*.svg`
-- 版本：3.49.0
-- 上游发布：<https://github.com/tabler/tabler-icons/tree/v3.49.0>
+- 文件：`Sources/ShotMapApp/Resources/tabler-*.svg`、`website/assets/tabler-icons.svg`
+- 版本：3.57.0
+- 上游发布：<https://github.com/tabler/tabler-icons/tree/v3.57.0>
 - 版权所有：© 2020–2026 Paweł Kuna
 - 许可证：MIT License
 
@@ -89,9 +89,9 @@ ShotMap は WebP のエンコードに libwebp 1.6.0 を使用します。[BSD �
 
 ### Tabler Icons Outline
 
-- ファイル：`Sources/ShotMapApp/Resources/tabler-*.svg`
-- バージョン：3.49.0
-- アップストリームリリース：<https://github.com/tabler/tabler-icons/tree/v3.49.0>
+- ファイル：`Sources/ShotMapApp/Resources/tabler-*.svg`、`website/assets/tabler-icons.svg`
+- バージョン：3.57.0
+- アップストリームリリース：<https://github.com/tabler/tabler-icons/tree/v3.57.0>
 - 著作権：© 2020–2026 Paweł Kuna
 - ライセンス：MIT License
 

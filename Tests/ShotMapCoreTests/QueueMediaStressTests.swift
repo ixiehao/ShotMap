@@ -32,6 +32,7 @@ final class QueueMediaStressTests: XCTestCase {
             }
             urls.append(destination)
         }
+        let expectedURLs = urls.map(\.standardizedFileURL)
         let model = StoryboardViewModel()
         defer { model.cancelGeneration(); model.clearVideos() }
         model.language = .english
@@ -55,7 +56,7 @@ final class QueueMediaStressTests: XCTestCase {
         try await waitUntil(timeout: 240) { !model.isProcessing }
         let batchSeconds = ProcessInfo.processInfo.systemUptime - start
         XCTAssertEqual(model.videoJobs.map(\.id), originalIDs)
-        XCTAssertEqual(model.videoJobs.map(\.url), urls)
+        XCTAssertEqual(model.videoJobs.map(\.url), expectedURLs)
         XCTAssertEqual(model.completedPreviews.count, 24)
         XCTAssertEqual(model.failedJobs.count, 4)
         XCTAssertTrue(model.failedJobs.allSatisfy {
@@ -110,14 +111,16 @@ final class QueueMediaStressTests: XCTestCase {
         try await Task.sleep(nanoseconds: 500_000_000)
         XCTAssertFalse(model.isBusy)
         XCTAssertEqual(model.videoJobs.map(\.id), newIDs)
-        XCTAssertEqual(model.videoJobs.map(\.url), Array(urls.prefix(2)))
+        XCTAssertEqual(model.videoJobs.map(\.url), Array(expectedURLs.prefix(2)))
         XCTAssertTrue(model.videoJobs.allSatisfy { $0.state == .queued })
         XCTAssertTrue(model.completedPreviews.isEmpty)
         XCTAssertNil(model.lastSavedURL)
         XCTAssertNil(model.previewImage)
         XCTAssertEqual(model.livePreviewSlots.filledCount, 0)
         XCTAssertEqual(SHA256.hash(data: try Data(contentsOf: first)), firstHash)
-        print("QUEUE_MEDIA_STRESS paths=28 valid=24 invalid=4 source_contents=\(sources.count) batch_s=\(batchSeconds) cancellation_observation_s=\(ProcessInfo.processInfo.systemUptime - cancelStart) cancel_queue=1000 output=\(directory.path)")
+        if ProcessInfo.processInfo.environment["SHOTMAP_FRAME_PERFORMANCE"] == "1" {
+            print("QUEUE_MEDIA_STRESS paths=28 valid=24 invalid=4 source_contents=\(sources.count) batch_s=\(batchSeconds) cancellation_observation_s=\(ProcessInfo.processInfo.systemUptime - cancelStart) cancel_queue=1000")
+        }
     }
 
     @MainActor

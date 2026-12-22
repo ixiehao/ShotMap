@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// Tabler Icons Outline, v3.49.0, rendered from the original bundled SVGs.
+/// Tabler Icons Outline, v3.57.0, rendered from the original bundled SVGs.
 ///
 /// The Tabler project designs each icon on a 24-point grid with a 2 pt outline.
 /// Keeping its source SVGs in the app bundle gives ShotMap a consistent,
@@ -12,8 +12,8 @@ struct ProjectIcon: View {
     enum Symbol {
         case language, appearance, moon, disclosure, check, selector
         case grid, frame, layers, export, privacy, videoImport
-        case wand, smartSelect, refreshCandidates, previous, next, skipPrevious, skipNext, folder, folderCheck, save, sliders, frameSelect
-        case film, selected, eye, filmStack, plus, trash, refresh, pause, play, ellipsis
+        case wand, smartSelect, refreshCandidates, previous, next, skipPrevious, skipNext, revealInFinder, sliders, frameSelect
+        case film, selected, failureDetails, failureStatus, guide, filmStack, plus, trash, refresh, pause, play, stop, ellipsis
         case sidebarLeft, sidebarRight, zoomIn, zoomOut, maximize, minimize
 
         fileprivate var tablerAsset: String {
@@ -27,7 +27,7 @@ struct ProjectIcon: View {
             case .grid: "layout-grid"
             case .frame: "photo"
             case .layers: "stack-2"
-            case .export: "download"
+            case .export: "file-export"
             case .privacy: "shield-check"
             case .videoImport: "video-plus"
             case .wand: "wand"
@@ -37,19 +37,20 @@ struct ProjectIcon: View {
             case .next: "chevron-right"
             case .skipPrevious: "player-skip-back"
             case .skipNext: "player-skip-forward"
-            case .folder: "folder"
-            case .folderCheck: "folder-check"
-            case .save: "device-floppy"
+            case .revealInFinder: "folder-open"
             case .sliders: "adjustments-horizontal"
-            case .frameSelect: "scan"
+            case .frameSelect: "photo-edit"
             case .film: "movie"
             case .selected: "circle-check"
-            case .eye: "eye"
+            case .failureDetails: "list-details"
+            case .failureStatus: "alert-circle"
+            case .guide: "book-2"
             case .filmStack: "stack-2"
             case .plus: "plus"
             case .trash: "trash"
             case .pause: "player-pause"
             case .play: "player-play"
+            case .stop: "player-stop"
             case .ellipsis: "dots"
             case .sidebarLeft: "layout-sidebar"
             case .sidebarRight: "layout-sidebar-right"

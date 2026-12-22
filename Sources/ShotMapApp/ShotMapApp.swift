@@ -1,7 +1,8 @@
 import AppKit
 import SwiftUI
 
-private enum ProjectLinks {
+enum ProjectLinks {
+    static let author = URL(string: "https://github.com/ixiehao")!
     static let repository = URL(string: "https://github.com/ixiehao/ShotMap")!
     static let issues = URL(string: "https://github.com/ixiehao/ShotMap/issues/new/choose")!
 
@@ -10,49 +11,6 @@ private enum ProjectLinks {
         if language == .english { return URL(string: root)! }
         let route = language == .chinese ? "zh" : language.rawValue
         return URL(string: root + route + "/")!
-    }
-}
-
-private enum AboutCredits {
-    static func make(language: AppLanguage, availableUpdate: AvailableUpdate?) -> NSAttributedString {
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .center
-        paragraph.paragraphSpacing = 5
-
-        let bodyAttributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 12),
-            .foregroundColor: NSColor.secondaryLabelColor,
-            .paragraphStyle: paragraph
-        ]
-        let linkAttributes: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 12, weight: .medium),
-            .foregroundColor: NSColor.linkColor,
-            .paragraphStyle: paragraph,
-            .underlineStyle: NSUnderlineStyle.single.rawValue
-        ]
-        let credits = NSMutableAttributedString()
-
-        func appendBody(_ text: String) {
-            credits.append(NSAttributedString(string: text, attributes: bodyAttributes))
-        }
-
-        func appendLink(_ text: String, destination: URL) {
-            var attributes = linkAttributes
-            attributes[.link] = destination
-            credits.append(NSAttributedString(string: text, attributes: attributes))
-        }
-
-        appendBody("\(language.text("app.tagline"))\n\n")
-        appendBody("\(language.text("about.developer")) · ixiehao\n")
-        appendLink("ixiehao.github.io/ShotMap\n", destination: ProjectLinks.website(for: language))
-        appendLink("GitHub\n", destination: ProjectLinks.repository)
-        appendLink(language.text("about.feedback"), destination: ProjectLinks.issues)
-        if let availableUpdate {
-            appendBody("\n\n\(language.text("update.about.available", availableUpdate.version))\n")
-            appendLink(language.text("button.downloadUpdate"), destination: availableUpdate.downloadURL)
-        }
-        appendBody("\n\n\(language.text("about.privacy"))\n\(language.text("about.license"))")
-        return credits
     }
 }
 
@@ -195,6 +153,7 @@ enum MainWindowStartupLayout {
 @MainActor
 final class ShotMapAppDelegate: NSObject, NSApplicationDelegate {
     private var helpWindow: NSWindow?
+    private var aboutPanel: AboutPanel?
     private weak var mainWindow: NSWindow?
     private var mainWindowCloseObserver: NSObjectProtocol?
     private var openMainWindow: (() -> Void)?
@@ -295,16 +254,12 @@ final class ShotMapAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @MainActor
-    func showAboutPanel(language: AppLanguage, updateChecker: UpdateChecker) {
-        var options: [NSApplication.AboutPanelOptionKey: Any] = [
-            .credits: AboutCredits.make(language: language, availableUpdate: updateChecker.availableUpdate)
-        ]
-        if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
-           version == Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String {
-            options[.version] = ""
-        }
-        NSApplication.shared.orderFrontStandardAboutPanel(options: options)
+    func showAboutPanel(language: AppLanguage) {
+        let panel = aboutPanel ?? AboutPanel(language: language)
+        aboutPanel = panel
+        panel.title = language.text("about.menu")
         NSApplication.shared.activate(ignoringOtherApps: true)
+        panel.makeKeyAndOrderFront(nil)
     }
 
     @MainActor
@@ -420,7 +375,7 @@ struct ShotMapApp: App {
 
             CommandGroup(replacing: .appInfo) {
                 Button(language.text("about.menu")) {
-                    appDelegate.showAboutPanel(language: language, updateChecker: updateChecker)
+                    appDelegate.showAboutPanel(language: language)
                 }
             }
 
