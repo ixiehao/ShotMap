@@ -19,9 +19,10 @@ else
         count++
       }
       count < 12 && /^[^[:space:]]+\.swift:[0-9]+:[0-9]+: error:/ {
-        sub(/: error:.*/, ": compile error")
-        sub(/^.*\//, "")
-        print
+        message = $0
+        sub(/^.*\//, "", message)
+        if (length(message) > 220) message = substr(message, 1, 220)
+        print message
         count++
       }
     ' "$test_output"
