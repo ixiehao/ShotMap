@@ -107,6 +107,37 @@ final class FrameSelectionOptimizationTests: XCTestCase {
         XCTAssertTrue(repaired.contains { $0.id == 9 })
     }
 
+    func testSupplementalDuplicateReviewRequiresADistinctAlternative() {
+        let fingerprints: [UInt64] = [0, 0x00FF_FFFF, 0xFFFF_0000_FFFF_0000, .max]
+        let frames = fingerprints.enumerated().map { index, fingerprint in
+            var frame = FrameDescriptor(id: index, time: Double(index * 5), histogram: [0.4, 0.6],
+                luminance: 0.5, blackRatio: 0, sharpness: 0.2, fingerprint: fingerprint, previewData: nil)
+            frame.qualityEvidence = FrameQualityEvidence(rejection: nil,
+                activeContentRect: CGRect(x: 0, y: 0, width: 1, height: 1), focusScore: index == 1 ? 0.60 : 0.65,
+                subjectFocusScore: nil, contrast: 0.2, edgeCoverage: 0.2, informationFraction: 1, isSparseGraphic: false)
+            return frame
+        }
+        let selected = Array(frames.prefix(2))
+        func confirmsDuplicate(_ lhs: FrameDescriptor, _ rhs: FrameDescriptor) -> Bool {
+            let pair = Set([lhs.id, rhs.id])
+            return pair == [0, 1] || pair == [0, 2]
+        }
+        XCTAssertEqual(FrameSelection.improveVisualDiversity(selected, pool: frames, count: 2).map(\.id), [0, 1])
+        let unavailable = FrameSelection.improveVisualDiversity(selected, pool: frames, count: 2,
+            reviewDuplicate: { _, _ in false })
+        XCTAssertEqual(unavailable.map(\.id), [0, 1])
+        let noDistinctAlternative = FrameSelection.improveVisualDiversity(selected, pool: Array(frames.prefix(3)),
+            count: 2, reviewDuplicate: confirmsDuplicate)
+        XCTAssertEqual(noDistinctAlternative.map(\.id), [0, 1])
+        var replacements: [[Int]] = []
+        let reviewed = FrameSelection.improveVisualDiversity(selected, pool: frames,
+            count: 2, reviewDuplicate: confirmsDuplicate) { removed, retained, replacement in
+                replacements.append([removed.id, retained.id, replacement.id])
+            }
+        XCTAssertEqual(reviewed.map(\.id), [0, 3])
+        XCTAssertEqual(replacements, [[1, 0, 3]])
+    }
+
     func testStaticAuditedVideoKeepsUniqueTimestampsWhenNoDistinctAlternativeExists() {
         let frames = (0..<12).map { index -> FrameDescriptor in
             var frame = FrameDescriptor(id: index, time: Double(index), histogram: [0.4, 0.6], luminance: 0.5,
@@ -163,6 +194,26 @@ final class FrameSelectionOptimizationTests: XCTestCase {
                 )
             }
         }
+    }
+
+    func testASecondSlotNeverDisplacesASceneThatIsStillMissing() {
+        func frame(_ id: Int, time: Double, sharpness: Float, histogram: Float, fingerprint: UInt64) -> FrameDescriptor {
+            var values = Array(repeating: (1 - histogram) / 15, count: 16)
+            values[3] = histogram
+            return FrameDescriptor(id: id, time: time, histogram: values, luminance: 0.45,
+                blackRatio: 0, sharpness: sharpness, fingerprint: fingerprint, previewData: nil)
+        }
+        // Two excellent frames of one shot, one weak frame of another shot.
+        let bright = frame(1, time: 3.0, sharpness: 0.5, histogram: 0.9, fingerprint: 0x00FF_00FF_00FF_00FF)
+        let brightNeighbour = frame(2, time: 4.4, sharpness: 0.5, histogram: 0.85, fingerprint: 0x00FF_00FF_00FF_00FE)
+        let weak = frame(3, time: 20, sharpness: 0.02, histogram: 0.1, fingerprint: 0xFF00_FF00_FF00_FF00)
+        let scenes = [1: 0, 2: 0, 3: 1]
+
+        let selected = FrameSelection.selectStoryDiverse(
+            from: [bright, brightNeighbour, weak], sceneIndexByID: scenes, count: 2
+        )
+        XCTAssertTrue(selected.contains { $0.id == 3 },
+            "A sharper crop of a chosen shot must not cost a scene that is still missing")
     }
 
     func testFullSizeDiversityMatchesFullRecalculation() {
@@ -276,10 +327,17 @@ final class FrameSelectionOptimizationTests: XCTestCase {
                     + Float(FrameSelection.hammingDistance(frame.fingerprint, $0.fingerprint)) / 64 * 0.45)
             }.min() ?? 1
             let uses = scenes[frame.id].map { sceneUses[$0, default: 0] } ?? 0
-            let penalty: Float = uses == 0 ? 0 : (uses == 1 ? 0.10 : 0.22)
-            return quality * 0.72 + novelty * 0.48 - penalty
+            let penalty: Float = uses == 0 ? 0 : (uses == 1 ? 0.24 : 0.40)
+            let contentConfidence = min(1, max(0, frame.qualityScore) / 0.15)
+            return quality * 0.72 + novelty * 0.48 * contentConfidence - penalty
         }
-        while selected.count < count, let winner = remaining.max(by: { utility($0) < utility($1) }) {
+        while selected.count < count {
+            let unrepresented = remaining.filter { frame in
+                guard let scene = scenes[frame.id] else { return true }
+                return sceneUses[scene, default: 0] == 0
+            }
+            let eligible = unrepresented.isEmpty ? remaining : unrepresented
+            guard let winner = eligible.max(by: { utility($0) < utility($1) }) else { break }
             selected.append(winner)
             if let scene = scenes[winner.id] { sceneUses[scene, default: 0] += 1 }
             remaining.removeAll {

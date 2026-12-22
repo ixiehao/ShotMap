@@ -10,6 +10,16 @@ enum FrameSelection {
         (lhs ^ rhs).nonzeroBitCount
     }
 
+    /// How different two frames look: colour distribution plus coarse
+    /// structure. A global histogram alone calls a dark hallway a repeat of an
+    /// unrelated dark title card, so the fingerprint carries the layout
+    /// difference that separates two genuinely different shots.
+    static func lookDistance(_ lhs: FrameDescriptor, _ rhs: FrameDescriptor) -> Float {
+        let histogram = histogramDistance(lhs.histogram, rhs.histogram)
+        let structure = Float(hammingDistance(lhs.fingerprint, rhs.fingerprint)) / 64
+        return min(1, histogram * 1.8 + structure * 0.45)
+    }
+
     static func sceneRanges(in frames: [FrameDescriptor], threshold: Float = 0.22) -> [Range<Int>] {
         guard !frames.isEmpty else { return [] }
         var ranges: [Range<Int>] = []
@@ -29,7 +39,10 @@ enum FrameSelection {
         return ranges
     }
 
-    static func chooseFrames(from frames: [FrameDescriptor], count: Int) -> [FrameDescriptor] {
+    static func chooseFrames(
+        from frames: [FrameDescriptor], count: Int,
+        onDiversityReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil
+    ) -> [FrameDescriptor] {
         guard count > 0, !frames.isEmpty else { return [] }
         let usablePool = frames.filter(\.isUsable)
         // A grid of black or excessively blurry cards is not a useful storyboard.
@@ -42,7 +55,11 @@ enum FrameSelection {
         // and action beats available while still removing real covers/warnings.
         // Quality exclusions are irreversible for this candidate. In particular,
         // an all-title clip must not restore its rejected pool just to fill tiles.
-        let pool = usablePool
+        // A frame with zero measured quality (for example the near-black
+        // background of a fade or title run) has nothing to show. Keep it only
+        // when the clip contains no positive-quality frame at all.
+        let positiveQuality = usablePool.filter { $0.qualityScore > 0 }
+        let pool = positiveQuality.isEmpty ? usablePool : positiveQuality
         let ranges = sceneRanges(in: pool)
         let sceneIndexByID = sceneIndexMap(ranges: ranges, frames: pool)
 
@@ -80,7 +97,8 @@ enum FrameSelection {
         let coverageAdjusted = improveTimelineCoverage(
             selected,
             candidates: candidates,
-            count: count
+            count: count,
+            sceneIndexByID: sceneIndexByID
         )
         // A very static clip can legitimately have few visually distinct frames.
         // Complete the requested grid without reintroducing unusable/title frames.
@@ -89,7 +107,8 @@ enum FrameSelection {
             : coverageAdjusted
         var ids = Set<Int>()
         let distinctTimestamps = filled.filter { ids.insert($0.id).inserted }
-        return improveVisualDiversity(Array(distinctTimestamps.prefix(count)), pool: pool, count: count)
+        return improveVisualDiversity(Array(distinctTimestamps.prefix(count)), pool: pool, count: count,
+            onReplacement: onDiversityReplacement)
             .sorted { $0.time < $1.time }
     }
 
@@ -167,7 +186,8 @@ enum FrameSelection {
     static func improveTimelineCoverage(
         _ selected: [FrameDescriptor],
         candidates: [FrameDescriptor],
-        count: Int
+        count: Int,
+        sceneIndexByID: [Int: Int] = [:]
     ) -> [FrameDescriptor] {
         guard selected.count > 1, count > 1 else { return selected }
         let orderedCandidates = candidates.sorted { $0.time < $1.time }
@@ -208,6 +228,14 @@ enum FrameSelection {
                     improvesObservedQuality = false
                 }
                 guard anchor.qualityScore >= qualityCeiling * 0.70 || improvesObservedQuality else { continue }
+                // Temporal spacing must not cost a distinct visual scene its
+                // only representative. Swapping within the same scene stays valid.
+                if let originalScene = sceneIndexByID[original.id], let anchorScene = sceneIndexByID[anchor.id],
+                   originalScene != anchorScene,
+                   output.filter({ sceneIndexByID[$0.id] == originalScene }).count == 1,
+                   output.contains(where: { $0.id != original.id && sceneIndexByID[$0.id] == anchorScene }) {
+                    continue
+                }
                 var comparison = output
                 comparison.remove(at: replacement.index)
                 guard !comparison.contains(where: { isVisualDuplicate(anchor, $0, strict: true) }) else { continue }
@@ -237,7 +265,11 @@ enum FrameSelection {
             && histogramDistance(lhs.histogram, rhs.histogram) <= 0.30
     }
 
-    static func improveVisualDiversity(_ selected: [FrameDescriptor], pool: [FrameDescriptor], count: Int) -> [FrameDescriptor] {
+    static func improveVisualDiversity(
+        _ selected: [FrameDescriptor], pool: [FrameDescriptor], count: Int,
+        reviewDuplicate: ((FrameDescriptor, FrameDescriptor) -> Bool)? = nil,
+        onReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil
+    ) -> [FrameDescriptor] {
         guard selected.count == count, pool.count > count,
               selected.contains(where: { $0.qualityEvidence?.state == .observed }) else { return selected }
         var result = selected
@@ -248,7 +280,9 @@ enum FrameSelection {
             var duplicatePairs: [(Int, Int)] = []
             for left in result.indices {
                 for right in result.indices where right > left {
-                    if isLocalNearDuplicate(result[left], result[right]) { duplicatePairs.append((left, right)) }
+                    let knownDuplicate = isLocalNearDuplicate(result[left], result[right])
+                    let duplicate = reviewDuplicate.map { !knownDuplicate && $0(result[left], result[right]) } ?? knownDuplicate
+                    if duplicate { duplicatePairs.append((left, right)) }
                 }
             }
             guard !duplicatePairs.isEmpty else { break }
@@ -262,12 +296,21 @@ enum FrameSelection {
                     !occupied.contains(candidate.id) && candidate.qualityScore >= original.qualityScore * 0.70
                         && !others.contains(where: { isLocalNearDuplicate(candidate, $0) })
                 }
-                let replacement = alternatives.max { lhs, rhs in
-                    let lhsUtility = lhs.qualityScore - Float(min(1, abs(lhs.time - original.time) / max(1, desiredGap))) * 0.12
-                    let rhsUtility = rhs.qualityScore - Float(min(1, abs(rhs.time - original.time) / max(1, desiredGap))) * 0.12
-                    return lhsUtility < rhsUtility
+                func utility(_ frame: FrameDescriptor) -> Float {
+                    frame.qualityScore - Float(min(1, abs(frame.time - original.time) / max(1, desiredGap))) * 0.12
+                }
+                let replacement: FrameDescriptor?
+                if let reviewDuplicate {
+                    // Start with the strongest viable alternate, so the
+                    // optional feature budget is not spent on poor candidates.
+                    replacement = alternatives.sorted { utility($0) > utility($1) }.first { candidate in
+                        !others.contains { reviewDuplicate(candidate, $0) }
+                    }
+                } else {
+                    replacement = alternatives.max { utility($0) < utility($1) }
                 }
                 if let replacement {
+                    onReplacement?(original, result[weaker == left ? right : left], replacement)
                     result[weaker] = replacement
                     replaced = true
                     break
@@ -290,10 +333,18 @@ enum FrameSelection {
         var sceneUseCount: [Int: Int] = [:]
 
         while selected.count < count, !remaining.isEmpty {
+            // Every visual scene gets its turn before a scene already on the
+            // sheet earns a second slot. A brighter crop or exposure variant of
+            // a selected shot must never displace a scene that is still missing.
+            let unrepresented = remaining.filter { candidate in
+                guard let scene = sceneIndexByID[candidate.frame.id] else { return true }
+                return sceneUseCount[scene, default: 0] == 0
+            }
+            let eligible = unrepresented.isEmpty ? remaining : unrepresented
             // Novelty is the minimum distance to the selected set. Updating
             // that minimum once per winner avoids re-measuring every previous
             // winner inside every comparator, without changing the score.
-            let winner = remaining.max { lhs, rhs in
+            let winner = eligible.max { lhs, rhs in
                 selectionUtility(lhs, hasSelection: !selected.isEmpty, sceneIndexByID: sceneIndexByID, sceneUseCount: sceneUseCount)
                     < selectionUtility(rhs, hasSelection: !selected.isEmpty, sceneIndexByID: sceneIndexByID, sceneUseCount: sceneUseCount)
             }!.frame
@@ -303,9 +354,7 @@ enum FrameSelection {
             guard selected.count < count else { break }
             for index in remaining.indices {
                 let frame = remaining[index].frame
-                let histogram = histogramDistance(frame.histogram, winner.histogram)
-                let hash = Float(hammingDistance(frame.fingerprint, winner.fingerprint)) / 64
-                remaining[index].novelty = min(remaining[index].novelty, min(1, histogram * 1.8 + hash * 0.45))
+                remaining[index].novelty = min(remaining[index].novelty, lookDistance(frame, winner))
             }
         }
         return selected
@@ -328,13 +377,20 @@ enum FrameSelection {
         if let scene = sceneIndexByID[candidate.frame.id] {
             switch sceneUseCount[scene, default: 0] {
             case 0: sameScenePenalty = 0
-            case 1: sameScenePenalty = 0.10
-            default: sameScenePenalty = 0.22
+            // Repeating a scene already on the sheet must clearly beat the
+            // best frame of a scene that is still missing; otherwise distinct
+            // shots such as a brief dark establishing scene lose their slot to
+            // a second close-up from a high-scoring person scene.
+            case 1: sameScenePenalty = 0.24
+            default: sameScenePenalty = 0.40
             }
         } else {
             sameScenePenalty = 0
         }
-        return candidate.quality * 0.72 + candidate.novelty * 0.48 - sameScenePenalty
+        // Novelty describes a different look, not content worth showing, so it
+        // is damped for very low quality frames instead of ranking them highly.
+        let contentConfidence = min(1, max(0, candidate.frame.qualityScore) / 0.15)
+        return candidate.quality * 0.72 + candidate.novelty * 0.48 * contentConfidence - sameScenePenalty
     }
 
     private static func relaxedBucketFill(

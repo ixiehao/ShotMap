@@ -66,6 +66,25 @@ enum AutomaticFramePipeline {
         try Task.checkCancellation()
         guard !state.records.isEmpty else { throw StoryboardError.unreadableVideo }
 
+        let staticRunProbes = state.makeRequests(policy.staticRunProbeTimes(in: state.records.values.map(\.descriptor)))
+        // Use the existing recovery allowance, before ranking candidates, so a
+        // short insert can compete even when repeated frames fill all slots.
+        var additionalRequests = staticRunProbes.count
+        if !staticRunProbes.isEmpty {
+            let previousUnique = state.records.count
+            let decodeStarted = performance.begin()
+            var decoded = 0
+            try await ManualFrameExtractor.decodeAutomaticFrames(
+                from: asset, requests: staticRunProbes, maximumEdge: 480, tolerance: .zero, requireExactPTS: false
+            ) { id, pts, image in
+                decoded += 1
+                state.accept(id: id, pts: pts, image: image)
+            }
+            performance.finish(.discoveryDecode, since: decodeStarted, count: staticRunProbes.count)
+            performance.increment(.discoveryDecoded, by: decoded)
+            AutomaticFrameDiagnostics.write("discovery phase=static-runs requested=\(staticRunProbes.count) decoded=\(decoded) newUnique=\(state.records.count - previousUnique)")
+        }
+
         // Reserve semantic checks for terminal candidates; absence of a check
         // never becomes a fabricated zero-person or zero-text observation.
         progress(0.42)
@@ -76,7 +95,6 @@ enum AutomaticFramePipeline {
         try state.auditCoverageCandidates(limit: count)
         try state.auditProvisionalSelection(limit: max(0, initialSemanticLimit - state.semanticChecks))
         progress(0.50)
-        var additionalRequests = 0
         additionalRequests += try await reviewDetailedText(from: asset, state: &state,
             requestLimit: min(policy.additionalRequestLimit, max(4, count)))
         try state.auditProvisionalSelection(limit: count)
@@ -136,7 +154,21 @@ enum AutomaticFramePipeline {
 
         state.markRiskAroundConfirmedTerminalCard()
         try state.confirmTerminalCardRun()
-        var selected = state.verifiedSelection()
+        var selected = state.verifiedSelection { removed, retained, replacement in
+            AutomaticFrameDiagnostics.write("legacy-replacement removed=\(removed.time) retained=\(retained.time) replacement=\(replacement.time)")
+        }
+        if #available(macOS 14, *),
+           ProcessInfo.processInfo.environment["SHOTMAP_EXPERIMENT_VISION_DEDUP"] == "1" {
+            AutomaticFrameDiagnostics.write("vision-baseline-times \(selected.map { String($0.time) }.joined(separator: ","))")
+            let review = AutomaticVisualDuplicateReview(state: state)
+            let pool = state.records.values.filter(\.isExportVerified).map(\.descriptor).sorted { $0.time < $1.time }
+            selected = FrameSelection.improveVisualDiversity(selected, pool: pool, count: count,
+                reviewDuplicate: review.confirmsDuplicate) { removed, retained, replacement in
+                    performance.increment(.visualDuplicateReplacements)
+                    AutomaticFrameDiagnostics.write("vision-replacement removed=\(removed.time) retained=\(retained.time) replacement=\(replacement.time)")
+                }
+            try Task.checkCancellation()
+        }
         state.logSelection(selected)
         guard selected.count == count else {
             throw StoryboardError.insufficientUsableFrames(selected.count, count)
@@ -241,6 +273,7 @@ enum AutomaticFramePipeline {
         guard captured.count == count else {
             throw StoryboardError.insufficientUsableFrames(captured.count, count)
         }
+        AutomaticFrameDiagnostics.write("export-times \(captured.map { String($0.time) }.joined(separator: ","))")
         // Publish the accepted set in chronological slots. Delivering each card
         // separately still lets SwiftUI render immediately without artificial waits.
         for (index, frame) in captured.enumerated() {
@@ -520,9 +553,13 @@ struct AutomaticFrameAnalysisState {
         return CapturedFrame(id: id, time: record.pts.seconds, jpegData: data, aspectRatio: record.descriptor.aspectRatio)
     }
 
-    func verifiedSelection() -> [FrameDescriptor] {
+    func verifiedSelection(
+        onDiversityReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil
+    ) -> [FrameDescriptor] {
         performance.measure(.verifiedSelection) {
-            FrameSelection.chooseFrames(from: records.values.filter(\.isExportVerified).map(\.descriptor).sorted { $0.time < $1.time }, count: policy.targetCount)
+            FrameSelection.chooseFrames(
+                from: records.values.filter(\.isExportVerified).map(\.descriptor).sorted { $0.time < $1.time },
+                count: policy.targetCount, onDiversityReplacement: onDiversityReplacement)
         }
     }
 
@@ -910,6 +947,12 @@ struct AutomaticFrameAnalysisState {
     func logSelection(_ selected: [FrameDescriptor]) {
         let values = Array(records.values)
         AutomaticFrameDiagnostics.write("pool total=\(values.count) qualityUsable=\(values.filter { $0.descriptor.isUsable }.count) semanticsObserved=\(values.filter { $0.isSemanticallyVerified }.count) needsHDUnchecked=\(values.filter { $0.isSemanticallyVerified && $0.needsDetailedTextCheck && !$0.detailedTextChecked }.count) exportVerified=\(values.filter { $0.isExportVerified }.count)")
+        AutomaticFrameDiagnostics.write("pool-coverage semanticChecks=\(semanticChecks)/\(policy.semanticRequestLimit) missingBuckets=\(missingContentBuckets().count) unrepresentedLooks=\(unrepresentedLookAuditIDs().count)")
+        let verifiedPool = values.filter { $0.isExportVerified && $0.descriptor.isUsable }.map(\.descriptor).sorted { $0.time < $1.time }
+        for (index, range) in FrameSelection.sceneRanges(in: verifiedPool).enumerated() {
+            let segment = verifiedPool[range]
+            AutomaticFrameDiagnostics.write("pool-scene index=\(index) n=\(segment.count) frames=\(segment.map { String(format: "%.2f/q%.2f", $0.time, $0.qualityScore) }.joined(separator: ","))")
+        }
         for reason in [FrameQualityRejection.blank, .titleCard, .severelyBlurred] {
             AutomaticFrameDiagnostics.write("quality-rejections reason=\(reason.rawValue) count=\(values.filter { $0.descriptor.qualityEvidence?.rejection == reason }.count)")
         }
@@ -985,7 +1028,7 @@ struct AutomaticFrameAnalysisState {
 
     func coverageAuditIDs(limit: Int) -> [Int] {
         guard limit > 0 else { return [] }
-        return Array(missingContentBuckets().compactMap { bucket in
+        let bucketPicks = missingContentBuckets().compactMap { bucket in
             records.values.filter { coverageBucket(for: $0.pts.seconds) == bucket
                 && !isConfirmedCardTime($0.pts.seconds) && $0.descriptor.isUsable
                 && $0.descriptor.qualityEvidence?.state == .observed
@@ -995,11 +1038,57 @@ struct AutomaticFrameAnalysisState {
                 let left = lhs.descriptor.qualityScore, right = rhs.descriptor.qualityScore
                 return left == right ? lhs.pts.seconds > rhs.pts.seconds : left < right
             }?.descriptor.id
-        }.prefix(limit))
+        }
+        // A time bucket is far coarser than a shot in a short video: a five
+        // second insert sharing its bucket with a longer neighbour never becomes
+        // a missing bucket, so it never receives any semantic evidence and can
+        // never be chosen however clearly it differs. Cover looks as well as
+        // buckets, so every distinct shot the pool contains gets a chance.
+        var ids: [Int] = []
+        var seen = Set<Int>()
+        for id in bucketPicks + unrepresentedLookAuditIDs() where seen.insert(id).inserted {
+            ids.append(id)
+        }
+        return Array(ids.prefix(limit))
+    }
+
+    /// One audit candidate per distinct look that no verified frame represents.
+    /// A fixed time bucket, and even a scene run, merges a short insert into a
+    /// longer neighbour; comparing looks is what lets such an insert receive
+    /// evidence and compete for a slot at all. Strongest look first so a small
+    /// remaining budget still reaches real shots.
+    func unrepresentedLookAuditIDs() -> [Int] {
+        let verified = records.values.filter { $0.isExportVerified && $0.descriptor.isUsable }
+        let candidates = records.values.filter {
+            !isConfirmedCardTime($0.pts.seconds) && $0.descriptor.isUsable
+                && $0.descriptor.qualityEvidence?.state == .observed
+                && $0.descriptor.personObservationState == .notEvaluated
+                && $0.descriptor.textObservationState != .failed
+        }
+        let threshold: Float = 0.25
+        let distinct = candidates.filter { candidate in
+            !verified.contains {
+                FrameSelection.lookDistance($0.descriptor, candidate.descriptor) < threshold
+            }
+        }.sorted { lhs, rhs in
+            lhs.descriptor.qualityScore == rhs.descriptor.qualityScore
+                ? lhs.pts.seconds < rhs.pts.seconds
+                : lhs.descriptor.qualityScore > rhs.descriptor.qualityScore
+        }
+        var chosen: [FrameDescriptor] = []
+        for candidate in distinct
+        where !chosen.contains(where: {
+            FrameSelection.lookDistance($0, candidate.descriptor) < threshold
+        }) {
+            chosen.append(candidate.descriptor)
+        }
+        return chosen.map(\.id)
     }
 
     mutating func auditCoverageCandidates(limit: Int) throws {
-        for id in coverageAuditIDs(limit: min(limit, policy.semanticRequestLimit - semanticChecks)) {
+        let ids = coverageAuditIDs(limit: min(limit, policy.semanticRequestLimit - semanticChecks))
+        AutomaticFrameDiagnostics.write("coverage-audit limit=\(limit) budget=\(semanticChecks)/\(policy.semanticRequestLimit) requested=\(ids.count) times=\(ids.compactMap { records[$0]?.pts.seconds }.map { String(format: "%.2f", $0) }.joined(separator: ",")) looks=\(unrepresentedLookAuditIDs().count)")
+        for id in ids {
             try Task.checkCancellation()
             semanticChecks += 1
             try autoreleasepool { try audit(id: id) }
@@ -1187,11 +1276,12 @@ final class AutomaticFramePerformance: @unchecked Sendable {
         case discoveryDecode, detailedDecode, openingDecode, finalDecode, semanticAudit
         case pixelMetrics, initialQuality, subjectQuality, finalQuality
         case personAndTextRegions, fastOCR, accurateOCR, fullTextCoverage, fullTextRegions, fullFastOCR, detailedAudit, previewJPEG, finalJPEG
-        case verifiedSelection, semanticSelection, provisionalSelection
+        case verifiedSelection, semanticSelection, provisionalSelection, visualDuplicateFeature
     }
     enum Counter: String {
         case discoveryDecoded, finalDecoded, uniqueCandidates, semanticAudits, rawCacheEvictions, finalRawCacheHits
         case semanticQualitySkips, semanticReuses, fullQualityReuses, coverageAudits
+        case visualDuplicateFeatures, visualDuplicateReplacements
         case detailedMainThreadAudits, detailedBackgroundAudits
         case detailedTextFailureFallbacks, detailedTextFallbackRejections
     }
