@@ -26,7 +26,7 @@ enum ManualFrameExtractor {
 
     /// Automatic selection uses original rational PTS throughout. It audits the
     /// image in `consume` before encoding or publishing it; a failed decode has
-    /// no fallback to an unchecked neighbour. One generator handles each batch.
+    /// no fallback to an unchecked neighbour.
     static func decodeAutomaticFrames(
         from asset: AVURLAsset,
         requests: [AutomaticFrameTimeRequest],
@@ -38,8 +38,17 @@ enum ManualFrameExtractor {
         try Task.checkCancellation()
         guard !requests.isEmpty else { return }
         let generator = MediaImageGenerator.make(asset: asset, maximumEdge: maximumEdge, tolerance: tolerance)
+        try await decodeAutomaticFrames(using: generator, requests: requests, requireExactPTS: requireExactPTS, consume: consume)
+    }
+
+    /// The caller owns this generator and awaits each batch before reconfiguring it.
+    static func decodeAutomaticFrames(
+        using generator: AVAssetImageGenerator, requests: [AutomaticFrameTimeRequest],
+        requireExactPTS: Bool, consume: (Int, CMTime, CGImage) throws -> Void
+    ) async throws {
+        try Task.checkCancellation()
+        guard !requests.isEmpty else { return }
         let cancellation = AutomaticGeneratorCancellation(generator)
-        defer { cancellation.cancel() }
         var idsByTime: [AutomaticFrameTimeKey: [Int]] = [:]
         var times: [AutomaticFrameTimeKey: CMTime] = [:]
         for request in requests {
@@ -57,13 +66,114 @@ enum ManualFrameExtractor {
                 // A zero-tolerance final decode must reproduce the exact PTS
                 // already judged, not silently change content during upscaling.
                 if requireExactPTS && CMTimeCompare(actual, requested) != 0 { continue }
-                try autoreleasepool {
-                    for id in idsByTime[key] ?? [] { try consume(id, actual, image) }
+                do {
+                    try autoreleasepool {
+                        for id in idsByTime[key] ?? [] { try consume(id, actual, image) }
+                    }
+                } catch {
+                    cancellation.cancel()
+                    throw error
                 }
             }
             try Task.checkCancellation()
         } onCancel: {
             cancellation.cancel()
+        }
+    }
+
+    private struct LaneFrame: Sendable {
+        let key: AutomaticFrameTimeKey
+        let actual: CMTime
+        let image: CGImage
+    }
+
+    /// Several decoders read disjoint time slices of the same file at once.
+    /// A single generator walks its timestamps in order, so a clip whose sparse
+    /// samples cover only a couple of minutes serialises the whole seek cost.
+    /// Each lane owns a contiguous slice and its own decoder. Results are
+    /// buffered until all lanes return, then delivered in slice order.
+    static func decodeAutomaticFramesInLanes(
+        from asset: AVURLAsset,
+        requests: [AutomaticFrameTimeRequest],
+        maximumEdge: CGFloat,
+        tolerance: CMTime,
+        requireExactPTS: Bool,
+        laneCount: Int,
+        consume: (Int, CMTime, CGImage) throws -> Void
+    ) async throws {
+        try Task.checkCancellation()
+        guard !requests.isEmpty else { return }
+        var idsByKey: [AutomaticFrameTimeKey: [Int]] = [:]
+        var timeByKey: [AutomaticFrameTimeKey: CMTime] = [:]
+        for request in requests {
+            guard let key = AutomaticFrameTimeKey(request.time) else { continue }
+            idsByKey[key, default: []].append(request.id)
+            timeByKey[key] = request.time
+        }
+        let orderedKeys = timeByKey.keys.sorted { left, right in
+            CMTimeCompare(timeByKey[left] ?? .zero, timeByKey[right] ?? .zero) < 0
+        }
+        let lanes = max(1, min(laneCount, orderedKeys.count / 6))
+        guard lanes > 1 else {
+            try await decodeAutomaticFrames(from: asset, requests: requests, maximumEdge: maximumEdge,
+                tolerance: tolerance, requireExactPTS: requireExactPTS, consume: consume)
+            return
+        }
+        let span = (orderedKeys.count + lanes - 1) / lanes
+        let slices = stride(from: 0, to: orderedKeys.count, by: span).map { start in
+            (0..<min(span, orderedKeys.count - start)).map { orderedKeys[start + $0] }
+        }
+        let decoders = slices.map { _ in
+            AutomaticGeneratorCancellation(MediaImageGenerator.make(asset: asset,
+                maximumEdge: maximumEdge, tolerance: tolerance))
+        }
+        func deliver(_ frames: [LaneFrame]) throws {
+            for frame in frames {
+                try Task.checkCancellation()
+                try autoreleasepool {
+                    for id in idsByKey[frame.key] ?? [] { try consume(id, frame.actual, frame.image) }
+                }
+            }
+        }
+        try await withTaskCancellationHandler {
+            try await withThrowingTaskGroup(of: (Int, [LaneFrame]).self) { group in
+                for index in 1..<slices.count {
+                    let generator = decoders[index].generator
+                    let times = slices[index].compactMap { timeByKey[$0] }
+                    group.addTask {
+                        var output: [LaneFrame] = []
+                        output.reserveCapacity(times.count)
+                        for await result in generator.images(for: times) {
+                            try Task.checkCancellation()
+                            guard case let .success(requested, image, actual) = result,
+                                  let laneKey = AutomaticFrameTimeKey(requested),
+                                  actual.isNumeric else { continue }
+                            if requireExactPTS && CMTimeCompare(actual, requested) != 0 { continue }
+                            output.append(LaneFrame(key: laneKey, actual: actual, image: image))
+                        }
+                        return (index, output)
+                    }
+                }
+                var earliest: [LaneFrame] = []
+                for await result in decoders[0].generator.images(for: slices[0].compactMap { timeByKey[$0] }) {
+                    try Task.checkCancellation()
+                    guard case let .success(requested, image, actual) = result,
+                          let key = AutomaticFrameTimeKey(requested),
+                          actual.isNumeric else { continue }
+                    if requireExactPTS && CMTimeCompare(actual, requested) != 0 { continue }
+                    earliest.append(LaneFrame(key: key, actual: actual, image: image))
+                }
+                var buffered: [Int: [LaneFrame]] = [:]
+                for try await lane in group { buffered[lane.0] = lane.1 }
+                try deliver(earliest)
+                for index in 1..<slices.count {
+                    try Task.checkCancellation()
+                    try deliver(buffered[index] ?? [])
+                }
+            }
+            try Task.checkCancellation()
+        } onCancel: {
+            for decoder in decoders { decoder.cancel() }
         }
     }
 

@@ -74,6 +74,7 @@ final class StoryboardViewModel: ObservableObject {
     private var previewLoadingTask: Task<Void, Never>?
     private var generationRunID = UUID()
     private var generationControl: BatchRunControl?
+    fileprivate var generatedStoryboardCache = GeneratedStoryboardCache()
     private(set) var pendingData: Data?
     private var pendingSource: URL?
     private var pendingFormat: ExportFormat?
@@ -86,13 +87,16 @@ final class StoryboardViewModel: ObservableObject {
     }
     private var dropLoading: [UUID: DropLoading] = [:]
     private let dropTimeoutNanoseconds: UInt64
+    private let defaults: UserDefaults
     private var displayedPreview: (id: UUID, presentation: PreparedPreviewPresentation)?
     private let previewLoader: @Sendable (RenderedStoryboardPreview) throws -> PreparedPreviewPresentation
 
-    init(dropTimeoutNanoseconds: UInt64 = 30_000_000_000,
+    init(defaults: UserDefaults = .standard,
+         dropTimeoutNanoseconds: UInt64 = 30_000_000_000,
          previewLoader: @escaping @Sendable (RenderedStoryboardPreview) throws -> PreparedPreviewPresentation = {
         try $0.loadPresentation()
     }) {
+        self.defaults = defaults
         self.dropTimeoutNanoseconds = dropTimeoutNanoseconds
         self.previewLoader = previewLoader
     }
@@ -230,6 +234,7 @@ final class StoryboardViewModel: ObservableObject {
         previewLoadingTask?.cancel()
         previewLoadingTask = nil
         videoJobs.removeAll()
+        generatedStoryboardCache.removeAll()
         previewImage = nil
         displayedPreview = nil
         livePreviewSlots.reset(total: 0)
@@ -366,7 +371,8 @@ final class StoryboardViewModel: ObservableObject {
             displayedPreview = nil
             renderedFormat = nil
         }
-        let analyzer = VideoStoryboardAnalyzer()
+        let recognitionLevel = FrameRecognitionLevel.current(in: defaults)
+        let analyzer = VideoStoryboardAnalyzer(recognitionLevel: recognitionLevel)
         let bridge = UIStateBridge(model: self, generationRunID: runID)
         let selectedJobs = indices.compactMap { index -> (index: Int, url: URL)? in
             guard videoJobs.indices.contains(index) else { return nil }
@@ -401,17 +407,34 @@ final class StoryboardViewModel: ObservableObject {
                         gridSide: currentSettings.gridSide,
                         layoutAspect: currentSettings.layoutAspect
                     )
-                    let result = try await analyzer.analyze(
-                        videoURL: job.url,
-                        gridSide: currentSettings.gridSide,
-                        outputWidth: currentSettings.safeWidth,
-                        progress: { value in
-                            bridge.report(progress: value)
-                        },
-                        onPreviewFrame: { frame, frameIndex, totalFrames in
-                            await bridge.appendPreview(frame, index: frameIndex, total: totalFrames)
+                    let key = GeneratedStoryboardCache.Key(source: job.url, settings: currentSettings,
+                        recognitionLevel: recognitionLevel)
+                    let result: StoryboardResult
+                    if let key, let cached = await bridge.cachedStoryboard(for: key), key.sourceMatches {
+                        result = cached
+                    } else {
+                        result = try await BatchAnalysisWatchdog.run { activity in
+                            try await analyzer.analyze(
+                                videoURL: job.url,
+                                gridSide: currentSettings.gridSide,
+                                outputWidth: currentSettings.safeWidth,
+                                progress: { value in
+                                    activity()
+                                    bridge.report(progress: value, jobIndex: job.index)
+                                },
+                                onPreviewFrame: { frame, frameIndex, totalFrames in
+                                    activity()
+                                    await bridge.appendPreview(frame, index: frameIndex, total: totalFrames, jobIndex: job.index)
+                                }
+                            )
                         }
-                    )
+                        if let key {
+                            // A source replaced while its time ranges were being
+                            // read must not produce a mixed result or cache entry.
+                            guard key.sourceMatches else { throw StoryboardError.unreadableVideo }
+                            await bridge.rememberStoryboard(result, for: key)
+                        }
+                    }
                     let videoInfo = currentSettings.showVideoInfo ? await VideoExportInfo.load(url: result.sourceURL, duration: result.duration) : nil
                     try Task.checkCancellation()
                     let data = try StoryboardComposer.render(result: result, settings: currentSettings, videoInfo: videoInfo)
@@ -844,10 +867,16 @@ private final class UIStateBridge: @unchecked Sendable {
         model.acceptsGenerationUpdate(for: generationRunID)
     }
 
-    func report(progress: Double) {
+    @MainActor
+    private func acceptsAnalysisUpdate(_ model: StoryboardViewModel, jobIndex: Int) -> Bool {
+        acceptsCurrentGeneration(model) && model.videoJobs.indices.contains(jobIndex)
+            && model.videoJobs[jobIndex].state == .processing
+    }
+
+    func report(progress: Double, jobIndex: Int) {
         Task { @MainActor [weak self] in
-            guard let self, let model = self.model, self.acceptsCurrentGeneration(model) else { return }
-            model.progress = progress
+            guard let self, let model = self.model, self.acceptsAnalysisUpdate(model, jobIndex: jobIndex) else { return }
+            model.progress = max(model.progress, progress)
         }
     }
 
@@ -872,13 +901,13 @@ private final class UIStateBridge: @unchecked Sendable {
         }
     }
 
-    func appendPreview(_ frame: CapturedFrame, index: Int, total: Int) async {
+    func appendPreview(_ frame: CapturedFrame, index: Int, total: Int, jobIndex: Int) async {
         guard !Task.isCancelled else { return }
         let gridSide = max(1, Int(Double(max(1, total)).squareRoot().rounded(.up)))
         let request = FrameThumbnailRequest(data: frame.jpegData, maximumPixelSize: max(160, 1_280 / gridSide))
         guard let image = try? await FrameThumbnailDecoder.shared.decode(request), !Task.isCancelled else { return }
         await MainActor.run { [weak self] in
-            guard let self, let model = self.model, self.acceptsCurrentGeneration(model) else { return }
+            guard let self, let model = self.model, self.acceptsAnalysisUpdate(model, jobIndex: jobIndex) else { return }
             model.appendPreview(image, aspectRatio: frame.aspectRatio, index: index, total: total)
         }
     }
@@ -894,6 +923,18 @@ private final class UIStateBridge: @unchecked Sendable {
             guard let self, let model = self.model, self.acceptsCurrentGeneration(model) else { return }
             model.markJobFailed(index: index, failure: failure)
         }
+    }
+
+    @MainActor
+    func cachedStoryboard(for key: GeneratedStoryboardCache.Key) -> StoryboardResult? {
+        guard let model, acceptsCurrentGeneration(model), !Task.isCancelled else { return nil }
+        return model.generatedStoryboardCache.result(for: key)
+    }
+
+    @MainActor
+    func rememberStoryboard(_ result: StoryboardResult, for key: GeneratedStoryboardCache.Key) {
+        guard let model, acceptsCurrentGeneration(model), !Task.isCancelled else { return }
+        model.generatedStoryboardCache.insert(result, for: key)
     }
 
     func currentGenerationSettings() async -> ExportSettings? {

@@ -121,6 +121,55 @@ enum SelectionPalette {
     static let active = Color(red: 0.039, green: 0.400, blue: 0.851) // #0A66D9
 }
 
+struct StudioValueControl: View {
+    let value: Text
+    let width: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let palette = StudioPalette(isLight: colorScheme == .light)
+        let outline = RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous)
+        HStack(spacing: 5) {
+            Spacer(minLength: 0)
+            value
+                .font(.system(size: 11, weight: .medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .allowsTightening(true)
+            ProjectIcon(symbol: .selector, size: 11)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(.primary)
+        .padding(.horizontal, 9)
+        .frame(width: width, height: StudioLayout.controlHeight)
+        .background(palette.control, in: outline)
+        .overlay { outline.strokeBorder(palette.divider) }
+        .contentShape(outline)
+    }
+}
+
+struct StudioSwitchRow: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(title)
+                .font(.system(size: 11, weight: .medium))
+                .lineLimit(2)
+                .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            Toggle(title, isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(SelectionPalette.active)
+                .controlSize(.small)
+        }
+        .frame(maxWidth: .infinity, minHeight: StudioLayout.controlHeight)
+    }
+}
+
 struct StoryboardResultPager: View {
     let position: Int
     let count: Int

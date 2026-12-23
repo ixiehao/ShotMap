@@ -33,7 +33,15 @@ final class QueueMediaStressTests: XCTestCase {
             urls.append(destination)
         }
         let expectedURLs = urls.map(\.standardizedFileURL)
-        let model = StoryboardViewModel()
+        let domain = "ShotMap.queue-stress.\(UUID())"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: domain))
+        defer { defaults.removePersistentDomain(forName: domain) }
+        if let code = environment["SHOTMAP_QA_RECOGNITION_LEVEL"] {
+            let level = try XCTUnwrap(FrameRecognitionLevel(rawValue: code))
+            defaults.set(level.rawValue, forKey: AppPreferenceKey.frameRecognitionLevel)
+            XCTAssertEqual(FrameRecognitionLevel.current(in: defaults), level)
+        }
+        let model = StoryboardViewModel(defaults: defaults)
         defer { model.cancelGeneration(); model.clearVideos() }
         model.language = .english
         model.addVideos(urls)

@@ -1,6 +1,12 @@
 import Foundation
 import SwiftUI
 
+enum AppPreferenceKey {
+    static let automaticUpdateChecks = "automaticUpdateChecks"
+    static let frameRecognitionLevel = "frameRecognitionLevel"
+    static let visionDuplicateReview = "visionDuplicateReview"
+}
+
 /// Infrequent, app-wide choices belong in the macOS menu bar. These bindings
 /// share the existing storage keys with the workspace and manual editor; moving
 /// their controls does not migrate or replace a person's saved preferences.
@@ -40,16 +46,14 @@ struct AppPreferencesCommands: Commands {
     }
 
     var body: some Commands {
-        CommandGroup(after: .toolbar) {
-            Menu(selectedLanguage.text("app.appearance")) {
-                Picker(selectedLanguage.text("app.appearance"), selection: appearanceSelection) {
-                    ForEach(AppAppearance.allCases) { appearance in
-                        Text(appearance.displayName(in: selectedLanguage)).tag(appearance.rawValue)
-                    }
+        CommandMenu(selectedLanguage.text("app.theme")) {
+            Picker(selectedLanguage.text("app.theme"), selection: appearanceSelection) {
+                ForEach(AppAppearance.allCases) { appearance in
+                    Text(appearance.displayName(in: selectedLanguage)).tag(appearance.rawValue)
                 }
-                .pickerStyle(.inline)
-                .labelsHidden()
             }
+            .pickerStyle(.inline)
+            .labelsHidden()
         }
         CommandMenu(selectedLanguage.text("app.language")) {
             Picker(selectedLanguage.text("app.language"), selection: languageSelection) {

@@ -2,7 +2,6 @@ import AVFoundation
 import CoreGraphics
 import Foundation
 import OSLog
-import Vision
 
 /// A video-local, bounded pipeline. Evidence belongs to a particular decoded
 /// PTS; changing the image means running the same quality gate again.
@@ -11,12 +10,14 @@ enum AutomaticFramePipeline {
         videoURL: URL,
         gridSide: Int,
         outputWidth: Int,
+        recognitionLevel: FrameRecognitionLevel,
         progress: @escaping @Sendable (Double) -> Void,
         onPreviewFrame: @escaping @Sendable (CapturedFrame, Int, Int) async -> Void
     ) async throws -> StoryboardResult {
         let cancellation = AutomaticVisionCancellation()
         return try await withTaskCancellationHandler {
             try await execute(videoURL: videoURL, gridSide: gridSide, outputWidth: outputWidth,
+                recognitionLevel: recognitionLevel,
                 progress: progress, onPreviewFrame: onPreviewFrame, cancellation: cancellation)
         } onCancel: {
             cancellation.cancel()
@@ -25,12 +26,11 @@ enum AutomaticFramePipeline {
 
     private static func execute(
         videoURL: URL, gridSide: Int, outputWidth: Int,
+        recognitionLevel: FrameRecognitionLevel,
         progress: @escaping @Sendable (Double) -> Void,
         onPreviewFrame: @escaping @Sendable (CapturedFrame, Int, Int) async -> Void,
         cancellation: AutomaticVisionCancellation
     ) async throws -> StoryboardResult {
-        let performance = AutomaticFramePerformance()
-        defer { performance.emit() }
         try Task.checkCancellation()
         let asset = AVURLAsset(url: videoURL)
         let duration = try await asset.load(.duration).seconds
@@ -44,18 +44,40 @@ enum AutomaticFramePipeline {
             throw StoryboardError.unsupportedCodec
         }
         let side = StoryboardGrid.boundedSide(gridSide)
+        do {
+            return try await selectFrames(from: asset, duration: duration, side: side, outputWidth: outputWidth,
+                recognitionLevel: recognitionLevel, progress: progress, onPreviewFrame: onPreviewFrame, cancellation: cancellation)
+        } catch StoryboardError.insufficientUsableFrames where recognitionLevel.usesLongVideoSampling(duration: duration) {
+            try Task.checkCancellation()
+            AutomaticFrameDiagnostics.write("long-video-recovery mode=standard reason=insufficient-frames")
+            return try await selectFrames(from: asset, duration: duration, side: side, outputWidth: outputWidth,
+                recognitionLevel: .standard, progress: progress, onPreviewFrame: onPreviewFrame, cancellation: cancellation)
+        }
+    }
+
+    private static func selectFrames(
+        from asset: AVURLAsset, duration: Double, side: Int, outputWidth: Int,
+        recognitionLevel: FrameRecognitionLevel,
+        progress: @escaping @Sendable (Double) -> Void,
+        onPreviewFrame: @escaping @Sendable (CapturedFrame, Int, Int) async -> Void,
+        cancellation: AutomaticVisionCancellation
+    ) async throws -> StoryboardResult {
+        let performance = AutomaticFramePerformance()
+        defer { performance.emit() }
+        let videoURL = asset.url
         let count = side * side
-        let policy = AutomaticFrameSamplingPolicy(duration: duration, targetCount: count)
+        let policy = AutomaticFrameSamplingPolicy(duration: duration, targetCount: count, recognitionLevel: recognitionLevel)
         var state = AutomaticFrameAnalysisState(policy: policy, cancellation: cancellation, performance: performance)
         let started = Date()
         let initial = state.makeRequests(policy.initialTimes)
         var initialDecoded = 0
         let initialDecodeStarted = performance.begin()
-        try await ManualFrameExtractor.decodeAutomaticFrames(
-            from: asset, requests: initial, maximumEdge: 480,
-            tolerance: CMTime(seconds: min(0.25, duration / Double(policy.initialCount) * 0.2), preferredTimescale: 60_000),
-            requireExactPTS: false
-        ) { id, pts, image in
+        let analysisGenerator = MediaImageGenerator.make(asset: asset, maximumEdge: 480,
+            tolerance: CMTime(seconds: min(0.25, duration / Double(policy.initialCount) * 0.2), preferredTimescale: 60_000))
+        let canSplitDiscovery = duration >= 600 && ProcessInfo.processInfo.activeProcessorCount >= 6
+            && ProcessInfo.processInfo.physicalMemory >= 8 * 1_024 * 1_024 * 1_024
+        try await decodeDiscovery(using: analysisGenerator, videoURL: videoURL, requests: initial,
+            canSplit: canSplitDiscovery) { id, pts, image in
             initialDecoded += 1
             state.accept(id: id, pts: pts, image: image)
             progress(0.05 + 0.35 * Double(state.records.count) / Double(max(1, initial.count)))
@@ -64,9 +86,17 @@ enum AutomaticFramePipeline {
         performance.increment(.discoveryDecoded, by: initialDecoded)
         AutomaticFrameDiagnostics.write("discovery phase=initial requested=\(initial.count) decoded=\(initialDecoded) newUnique=\(state.records.count)")
         try Task.checkCancellation()
-        guard !state.records.isEmpty else { throw StoryboardError.unreadableVideo }
+        guard !state.records.isEmpty else {
+            if policy.usesLongVideoSampling { throw StoryboardError.insufficientUsableFrames(0, count) }
+            throw StoryboardError.unreadableVideo
+        }
 
-        let staticRunProbes = state.makeRequests(policy.staticRunProbeTimes(in: state.records.values.map(\.descriptor)))
+        // Subsequent discovery batches seek with zero tolerance. Retain the
+        // per-video decoder while keeping export-size generation separate.
+        analysisGenerator.requestedTimeToleranceBefore = .zero
+        analysisGenerator.requestedTimeToleranceAfter = .zero
+        let staticRunProbes = policy.usesLongVideoSampling ? [] : state.makeRequests(
+            policy.staticRunProbeTimes(in: state.records.values.map(\.descriptor)))
         // Use the existing recovery allowance, before ranking candidates, so a
         // short insert can compete even when repeated frames fill all slots.
         var additionalRequests = staticRunProbes.count
@@ -74,8 +104,8 @@ enum AutomaticFramePipeline {
             let previousUnique = state.records.count
             let decodeStarted = performance.begin()
             var decoded = 0
-            try await ManualFrameExtractor.decodeAutomaticFrames(
-                from: asset, requests: staticRunProbes, maximumEdge: 480, tolerance: .zero, requireExactPTS: false
+            try await decodeDiscovery(
+                using: analysisGenerator, videoURL: videoURL, requests: staticRunProbes, canSplit: canSplitDiscovery
             ) { id, pts, image in
                 decoded += 1
                 state.accept(id: id, pts: pts, image: image)
@@ -92,26 +122,41 @@ enum AutomaticFramePipeline {
         // appearance-based ranking. Repeated layouts otherwise spend the whole
         // semantic allowance on one end of a person-free video.
         let initialSemanticLimit = max(count * 2, count + 8)
-        try state.auditCoverageCandidates(limit: count)
-        try state.auditProvisionalSelection(limit: max(0, initialSemanticLimit - state.semanticChecks))
+        try await state.auditCoverageCandidates(limit: count)
+        try await state.auditProvisionalSelection(limit: max(0, initialSemanticLimit - state.semanticChecks))
         progress(0.50)
         additionalRequests += try await reviewDetailedText(from: asset, state: &state,
             requestLimit: min(policy.additionalRequestLimit, max(4, count)))
-        try state.auditProvisionalSelection(limit: count)
+        try await state.auditProvisionalSelection(limit: count)
         progress(0.55)
         let initialSeconds = Date().timeIntervalSince(started)
         let recoveryDeadline = Date().addingTimeInterval(min(12, max(2, initialSeconds * 2)))
+        if policy.usesLongVideoSampling {
+            // Leave some of the audit budget for a bounded retry if the first
+            // pass has not found enough usable frames for the requested grid.
+            let reserve = state.verifiedSelection().count < count ? count : 0
+            try await state.auditCoverageCandidates(limit: max(0, policy.semanticRequestLimit - state.semanticChecks - reserve))
+            try await state.auditProvisionalSelection(limit: max(0, policy.semanticRequestLimit - state.semanticChecks - reserve))
+        }
         for round in 0..<2 {
             try Task.checkCancellation()
             guard additionalRequests < policy.additionalRequestLimit else { break }
+            if policy.usesLongVideoSampling || round >= recognitionLevel.optionalRecoveryRounds,
+               state.verifiedSelection().count == count {
+                break
+            }
             // A decoded but unreviewed representative is cheaper than another
             // seek into the same interval. Coverage belongs to the whole verified
             // pool, not only the K thumbnails chosen for the current layout.
-            try state.auditCoverageCandidates(limit: max(4, count / 4))
+            try await state.auditCoverageCandidates(limit: max(4, count / 4))
             additionalRequests += try await reviewDetailedText(from: asset, state: &state,
                 requestLimit: policy.additionalRequestLimit - additionalRequests)
-            try state.auditProvisionalSelection()
-            let selected = state.verifiedSelection()
+            try await state.auditProvisionalSelection()
+            // The recovery plan reads this ranking to decide where to sample
+            // next. Spreading the provisional ranking there sent extra probes
+            // into the gap it had just repaired (+20% wall on a 31-minute film
+            // for two extra hits), so only the exported sheet repairs repeats.
+            let selected = state.verifiedSelection(spreadCrowdedMoments: false)
             let remaining = policy.additionalRequestLimit - additionalRequests
             let plan = state.recoveryPlan(selected: selected, round: round, remaining: remaining)
             if plan.centres.isEmpty && selected.count == count { break }
@@ -132,8 +177,8 @@ enum AutomaticFramePipeline {
             let previousUnique = state.records.count
             var recoveryDecoded = 0
             let recoveryDecodeStarted = performance.begin()
-            try await ManualFrameExtractor.decodeAutomaticFrames(
-                from: asset, requests: batch, maximumEdge: 480, tolerance: .zero, requireExactPTS: false
+            try await decodeDiscovery(
+                using: analysisGenerator, videoURL: videoURL, requests: batch, canSplit: canSplitDiscovery
             ) { id, pts, image in
                 recoveryDecoded += 1
                 state.accept(id: id, pts: pts, image: image)
@@ -144,23 +189,24 @@ enum AutomaticFramePipeline {
             // New local alternatives must get their own subject evidence;
             // otherwise an old face bonus can prevent a sharper unknown frame
             // from ever entering the provisional set and being inspected.
-            try state.auditRecoveredCandidates(batch.map(\.id), limit: max(count, policy.semanticRequestLimit / 4))
-            try state.auditProvisionalSelection()
+            try await state.auditRecoveredCandidates(batch.map(\.id), limit: max(count, policy.semanticRequestLimit / 4))
+            try await state.auditProvisionalSelection()
             additionalRequests += try await reviewDetailedText(from: asset, state: &state,
                 requestLimit: policy.additionalRequestLimit - additionalRequests)
-            try state.auditProvisionalSelection()
+            try await state.auditProvisionalSelection()
             progress(0.55 + 0.15 * Double(round + 1) / 2)
         }
 
         state.markRiskAroundConfirmedTerminalCard()
         try state.confirmTerminalCardRun()
-        var selected = state.verifiedSelection { removed, retained, replacement in
+        var selected = state.verifiedSelection(spreadCrowdedMoments: true) { removed, retained, replacement in
             AutomaticFrameDiagnostics.write("legacy-replacement removed=\(removed.time) retained=\(retained.time) replacement=\(replacement.time)")
         }
-        if #available(macOS 14, *),
-           ProcessInfo.processInfo.environment["SHOTMAP_EXPERIMENT_VISION_DEDUP"] == "1" {
+        if recognitionLevel == .vision, #available(macOS 14, *) {
             AutomaticFrameDiagnostics.write("vision-baseline-times \(selected.map { String($0.time) }.joined(separator: ","))")
-            let review = AutomaticVisualDuplicateReview(state: state)
+            let review = AutomaticVisualDuplicateReview(
+                imageForFrame: state.originalVerifiedImage(for:), cancellation: state.cancellation, performance: performance
+            )
             let pool = state.records.values.filter(\.isExportVerified).map(\.descriptor).sorted { $0.time < $1.time }
             selected = FrameSelection.improveVisualDiversity(selected, pool: pool, count: count,
                 reviewDuplicate: review.confirmsDuplicate) { removed, retained, replacement in
@@ -169,11 +215,44 @@ enum AutomaticFramePipeline {
                 }
             try Task.checkCancellation()
         }
-        state.logSelection(selected)
         guard selected.count == count else {
             throw StoryboardError.insufficientUsableFrames(selected.count, count)
         }
         progress(0.72)
+        let finalEdge = min(1_280, max(480, CGFloat(Double(max(1_920, outputWidth)) / Double(side) * 1.15)))
+        let nativeSize = finalEdge > 480 ? await MediaImageGenerator.unscaledSize(for: asset) : nil
+        var finalByID: [Int: CapturedFrame] = [:]
+        // Validate the alternate before moving the slot. This path can reuse an
+        // exact image or do nothing. It never schedules decoding or Vision work.
+        if policy.usesLongVideoSampling {
+            try Task.checkCancellation()
+            let pool = state.records.values.filter { record in
+                if finalEdge > 480 { return record.isExportVerified }
+                return record.reusableFinalImage(maximumEdge: finalEdge, nativeSize: nativeSize) != nil
+            }.map(\.descriptor)
+            if let alternate = FrameSelection.chooseLongVideoFrames(from: pool, duration: duration, count: count) {
+                selected = alternate
+            }
+        } else if duration >= 600 {
+            try Task.checkCancellation()
+            let cached = state.records.values.filter {
+                $0.reusableFinalImage(maximumEdge: finalEdge, nativeSize: nativeSize) != nil
+            }.map(\.descriptor)
+            if let replacement = FrameSelection.longVideoCoverageReplacement(
+                in: selected, from: cached, duration: duration
+            ), let record = state.records[replacement.frame.id],
+               let image = record.reusableFinalImage(maximumEdge: finalEdge, nativeSize: nativeSize),
+               case let .accepted(frame) = AutomaticFinalFrameRenderer.render(
+                record: record, actualPTS: record.pts, image: image, slotID: replacement.frame.id,
+                performance: performance
+               ) {
+                AutomaticFrameDiagnostics.write("chapter-coverage removed=\(selected[replacement.index].time) added=\(replacement.frame.time)")
+                selected[replacement.index] = replacement.frame
+                finalByID[frame.id] = frame
+                performance.increment(.finalRawCacheHits)
+            }
+        }
+        state.logSelection(selected)
         selected.sort { $0.time < $1.time }
         // Show only semantically and visually audited candidates, before the
         // final-size decode. Exact PTS and chronological slots are frozen here.
@@ -184,17 +263,15 @@ enum AutomaticFramePipeline {
             }
             await Task.yield()
         }
-        let finalEdge = min(1_280, max(480, CGFloat(Double(max(1_920, outputWidth)) / Double(side) * 1.15)))
-        var finalByID: [Int: CapturedFrame] = [:]
         var rejectedFinalIDs = Set<Int>()
         var finalDecoded = 0
         var requests: [AutomaticFrameTimeRequest] = []
-        for descriptor in selected {
+        for descriptor in selected where finalByID[descriptor.id] == nil {
             try Task.checkCancellation()
             guard let record = state.records[descriptor.id] else { continue }
             // The retained image is the original decoded CGImage at this exact
             // PTS and cap. A JPEG preview never qualifies for raw-image reuse.
-            if let image = record.reusableFinalImage(maximumEdge: finalEdge) {
+            if let image = record.reusableFinalImage(maximumEdge: finalEdge, nativeSize: nativeSize) {
                 performance.increment(.finalRawCacheHits)
                 switch AutomaticFinalFrameRenderer.render(record: record, actualPTS: record.pts,
                     image: image, slotID: descriptor.id, performance: performance) {
@@ -288,6 +365,72 @@ enum AutomaticFramePipeline {
         logger.debug("V2 requests initial=\(initial.count) recovery=\(additionalRequests) final=\(requests.count + replacementRequests.count); semantic=\(state.semanticChecks); retained=\(state.cachedImageBytes) bytes")
         progress(1)
         return StoryboardResult(frames: captured, sourceURL: videoURL, duration: duration)
+    }
+
+    private struct DiscoveryFrame: Sendable {
+        let id: Int
+        let pts: CMTime
+        let image: CGImage
+    }
+
+    /// Sparse seeks far apart in a long video can use a second decoder.
+    /// Source timestamps and tolerances stay identical, and the later range
+    /// waits in a bounded buffer so analysis and progress retain their order.
+    private static func decodeDiscovery(
+        using generator: AVAssetImageGenerator, videoURL: URL,
+        requests: [AutomaticFrameTimeRequest], canSplit: Bool,
+        consume: (Int, CMTime, CGImage) throws -> Void
+    ) async throws {
+        guard requests.count >= 24,
+              let first = requests.first?.time.seconds, let last = requests.last?.time.seconds else {
+            try await ManualFrameExtractor.decodeAutomaticFrames(using: generator,
+                requests: requests, requireExactPTS: false, consume: consume)
+            return
+        }
+        if !canSplit || last - first < 120 {
+            // A short clip cannot be split into distant ranges, but its sparse
+            // samples still serialise one generator's seeks. Fan out over
+            // contiguous slices of the same file when the machine has cores to
+            // spare; timestamps, tolerance and delivery order are unchanged.
+            let cores = ProcessInfo.processInfo.activeProcessorCount
+            let memory = ProcessInfo.processInfo.physicalMemory
+            guard canSplit || (cores >= 6 && memory >= 8 * 1_024 * 1_024 * 1_024),
+                  requests.count >= 36 else {
+                try await ManualFrameExtractor.decodeAutomaticFrames(using: generator,
+                    requests: requests, requireExactPTS: false, consume: consume)
+                return
+            }
+            let laneCount = min(4, max(2, cores / 2))
+            AutomaticFrameDiagnostics.write("discovery-lanes slices=\(laneCount) requests=\(requests.count)")
+            try await ManualFrameExtractor.decodeAutomaticFramesInLanes(from: AVURLAsset(url: videoURL),
+                requests: requests, maximumEdge: 480, tolerance: generator.requestedTimeToleranceBefore,
+                requireExactPTS: false, laneCount: laneCount, consume: consume)
+            return
+        }
+        let lateCount = min(48, requests.count / 2)
+        let early = Array(requests.dropLast(lateCount))
+        let late = Array(requests.suffix(lateCount))
+        let lateTolerance = generator.requestedTimeToleranceBefore
+        AutomaticFrameDiagnostics.write("discovery-lanes first=\(early.count) second=\(late.count)")
+        async let buffered = bufferDiscovery(videoURL: videoURL, requests: late, tolerance: lateTolerance)
+        try await ManualFrameExtractor.decodeAutomaticFrames(using: generator, requests: early,
+            requireExactPTS: false, consume: consume)
+        for frame in try await buffered {
+            try Task.checkCancellation()
+            try autoreleasepool { try consume(frame.id, frame.pts, frame.image) }
+        }
+    }
+
+    private static func bufferDiscovery(
+        videoURL: URL, requests: [AutomaticFrameTimeRequest], tolerance: CMTime
+    ) async throws -> [DiscoveryFrame] {
+        var frames: [DiscoveryFrame] = []
+        frames.reserveCapacity(requests.count)
+        try await ManualFrameExtractor.decodeAutomaticFrames(from: AVURLAsset(url: videoURL),
+            requests: requests, maximumEdge: 480, tolerance: tolerance, requireExactPTS: false) { id, pts, image in
+            frames.append(DiscoveryFrame(id: id, pts: pts, image: image))
+        }
+        return frames
     }
 
     /// Small credit glyphs can be below both text detectors' resolution at
@@ -391,7 +534,7 @@ enum AutomaticFramePipeline {
     }
 }
 
-struct AutomaticFrameRecord {
+struct AutomaticFrameRecord: Sendable {
     var descriptor: FrameDescriptor
     let pts: CMTime
     var image: CGImage?
@@ -412,8 +555,10 @@ struct AutomaticFrameRecord {
     var openingLayoutCandidate = false
     let analysisMaximumEdge: CGFloat = 480
 
-    func reusableFinalImage(maximumEdge: CGFloat) -> CGImage? {
-        guard maximumEdge <= analysisMaximumEdge, isExportVerified else { return nil }
+    func reusableFinalImage(maximumEdge: CGFloat, nativeSize: CGSize? = nil) -> CGImage? {
+        guard isExportVerified, let image else { return nil }
+        let size = CGSize(width: image.width, height: image.height)
+        guard maximumEdge <= analysisMaximumEdge || size == nativeSize else { return nil }
         return image
     }
 
@@ -547,6 +692,11 @@ struct AutomaticFrameAnalysisState {
         return record.image ?? record.encodedPreview.flatMap { ImageCodec.cgImage(from: $0) }
     }
 
+    func originalVerifiedImage(for id: Int) -> CGImage? {
+        guard let record = records[id], record.isExportVerified else { return nil }
+        return record.image
+    }
+
     func preview(for id: Int) -> CapturedFrame? {
         guard let record = records[id], record.isExportVerified,
               let data = record.encodedPreview ?? record.image.flatMap({ image in performance.measure(.previewJPEG) { ImageCodec.jpegData(from: image, compressionQuality: 0.9) } }) else { return nil }
@@ -554,22 +704,25 @@ struct AutomaticFrameAnalysisState {
     }
 
     func verifiedSelection(
+        spreadCrowdedMoments: Bool = false,
         onDiversityReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil
     ) -> [FrameDescriptor] {
         performance.measure(.verifiedSelection) {
             FrameSelection.chooseFrames(
                 from: records.values.filter(\.isExportVerified).map(\.descriptor).sorted { $0.time < $1.time },
-                count: policy.targetCount, onDiversityReplacement: onDiversityReplacement)
+                count: policy.targetCount, onDiversityReplacement: onDiversityReplacement,
+                spreadCrowdedMoments: spreadCrowdedMoments)
         }
     }
 
     func semanticSelection() -> [FrameDescriptor] {
         performance.measure(.semanticSelection) {
-            FrameSelection.chooseFrames(from: records.values.filter(\.isSemanticallyVerified).map(\.descriptor).sorted { $0.time < $1.time }, count: policy.targetCount)
+            FrameSelection.chooseFrames(from: records.values.filter(\.isSemanticallyVerified).map(\.descriptor).sorted { $0.time < $1.time },
+                count: policy.targetCount, spreadCrowdedMoments: false)
         }
     }
 
-    mutating func auditProvisionalSelection(limit: Int = .max) throws {
+    mutating func auditProvisionalSelection(limit: Int = .max) async throws {
         let stopAt = policy.semanticStopCount(completed: semanticChecks, additionalLimit: limit)
         while semanticChecks < stopAt {
             try Task.checkCancellation()
@@ -578,260 +731,86 @@ struct AutomaticFrameAnalysisState {
                     && $0.descriptor.personObservationState != .failed && $0.descriptor.textObservationState != .failed
             }.map(\.descriptor).sorted { $0.time < $1.time }
             let provisional = performance.measure(.provisionalSelection) {
-                FrameSelection.chooseFrames(from: pool, count: policy.targetCount)
+                FrameSelection.chooseFrames(from: pool, count: policy.targetCount,
+                    spreadCrowdedMoments: false)
             }
             let pending = provisional.filter { records[$0.id]?.isSemanticallyVerified == false }
             guard !pending.isEmpty else { break }
-            for descriptor in pending where semanticChecks < stopAt {
-                try Task.checkCancellation()
-                semanticChecks += 1
-                try autoreleasepool { try audit(id: descriptor.id) }
-            }
+            let ids = pending.prefix(stopAt - semanticChecks).map(\.id)
+            try await auditCandidates(ids)
+            semanticChecks += ids.count
             applyLocalFocusComparisons()
         }
     }
 
-    mutating func auditRecoveredCandidates(_ ids: [Int], limit: Int) throws {
-        var remaining = min(limit, policy.semanticRequestLimit - semanticChecks)
-        for id in ids where remaining > 0 {
-            try Task.checkCancellation()
+    mutating func auditRecoveredCandidates(_ ids: [Int], limit: Int) async throws {
+        let remaining = max(0, min(limit, policy.semanticRequestLimit - semanticChecks))
+        var pending: [Int] = []
+        var seen = Set<Int>()
+        for id in ids where pending.count < remaining {
             guard let record = records[id], record.descriptor.isUsable,
-                  record.descriptor.personObservationState == .notEvaluated else { continue }
-            try autoreleasepool { try audit(id: id) }
-            semanticChecks += 1
-            remaining -= 1
+                  record.descriptor.personObservationState == .notEvaluated,
+                  seen.insert(id).inserted else { continue }
+            pending.append(id)
         }
+        try await auditCandidates(pending)
+        semanticChecks += pending.count
         applyLocalFocusComparisons()
     }
 
     mutating func audit(id: Int) throws {
-        guard var record = records[id] else { return }
-        // A same-PTS candidate already audited once keeps its evidence. Images
-        // rejected by the base gate cannot reach output and need no Vision work.
-        if record.descriptor.personObservationState == .observed && record.descriptor.textObservationState == .observed {
-            performance.increment(.semanticReuses)
+        guard let record = records[id] else { return }
+        records[id] = try FrameVisualRecognition.audit(record, duration: policy.duration, cancellation: cancellation, performance: performance)
+    }
+
+    /// Inference for a shortlist reads independent frames. Keep the same
+    /// shortlist and apply its evidence before making another ranking decision.
+    private mutating func auditCandidates(_ ids: [Int]) async throws {
+        try Task.checkCancellation()
+        // Vision runs each frame's person and text request in its own handler,
+        // so a fourth in-flight shortlist entry keeps an eight-core machine busy
+        // without touching any per-frame evidence.
+        let workerCount = min(4, max(1, ProcessInfo.processInfo.activeProcessorCount / 2))
+        guard ids.count > 1, workerCount > 1 else {
+            for id in ids { try autoreleasepool { try audit(id: id) } }
             return
         }
-        guard record.descriptor.qualityEvidence?.state == .observed,
-              record.descriptor.qualityEvidence?.rejection == nil else {
-            performance.increment(.semanticQualitySkips)
-            return
-        }
-        let semanticStarted = performance.begin()
-        defer { performance.finish(.semanticAudit, since: semanticStarted) }
-        performance.increment(.semanticAudits)
-        guard let image = image(for: id) else {
-            record.descriptor.personObservationState = .failed
-            record.descriptor.textObservationState = .failed
-            records[id] = record
-            return
-        }
-        let faces = VNDetectFaceRectanglesRequest()
-        let bodies = VNDetectHumanRectanglesRequest()
-        bodies.upperBodyOnly = true
-        let text = VNDetectTextRectanglesRequest()
-        text.reportCharacterBoxes = false
-        do {
-            try performance.measure(.personAndTextRegions) { try cancellation.perform([faces, bodies, text], using: VNImageRequestHandler(cgImage: image, options: [:])) }
-            record.descriptor.personObservationState = .observed
-            record.descriptor.textObservationState = .observed
-            let faceObservations = (faces.results ?? []).filter { $0.confidence >= 0.4 }
-            let bodyObservations = (bodies.results ?? []).filter { $0.confidence >= 0.45 }
-            // A large body rectangle includes background. Judge the principal
-            // face first so a sharp wall cannot hide an out-of-focus face.
-            let primaryFace = faceObservations.max { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }
-            let primaryBody = bodyObservations.max { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height }
-            record.subjectRegions = primaryFace.map { [$0.boundingBox] } ?? primaryBody.map { [$0.boundingBox] } ?? []
-            let faceArea = faceObservations.map { Float($0.boundingBox.width * $0.boundingBox.height) }.max() ?? 0
-            let bodyArea = bodyObservations.map { Float($0.boundingBox.width * $0.boundingBox.height) }.max() ?? 0
-            record.descriptor.faceScore = min(1, faceArea * 11)
-            record.descriptor.bodyScore = min(1, bodyArea * 4)
-            record.descriptor.faceCount = faceObservations.count
-            record.descriptor.peopleScore = max(record.descriptor.faceScore, record.descriptor.bodyScore)
-            if record.subjectRegions.isEmpty {
-                // The original image at this PTS already has full-frame quality
-                // evidence. No new ROI means no second grayscale/statistics pass.
-                performance.increment(.fullQualityReuses)
-            } else {
-                record.descriptor.qualityEvidence = performance.measure(.subjectQuality) { FrameQualityAnalyzer.assess(image: image, subjectRegions: record.subjectRegions) }
+        var pending = ids.compactMap { records[$0] }.makeIterator()
+        let duration = policy.duration
+        let cancellation = self.cancellation
+        let performance = self.performance
+        let started = performance.begin()
+        defer { performance.finish(.semanticBatch, since: started, count: ids.count) }
+        let reviewed = try await withThrowingTaskGroup(of: AutomaticFrameRecord.self) { group in
+            func submit(_ record: AutomaticFrameRecord) throws {
+                guard group.addTaskUnlessCancelled(operation: {
+                    try autoreleasepool {
+                        try FrameVisualRecognition.audit(record, duration: duration, cancellation: cancellation, performance: performance)
+                    }
+                }) else { throw CancellationError() }
             }
-            let regions = (text.results ?? []).map(\.boundingBox)
-            record.textRegions = regions
-            var textScore = AutomaticTextCardEvidence.score(
-                regions: regions, sparse: record.descriptor.qualityEvidence?.isSparseGraphic ?? false,
-                hasSubject: !record.subjectRegions.isEmpty)
-            // Dense, small end-credit glyphs can yield zero text rectangles.
-            // A negative region detector is not proof of absence: only this
-            // person-free terminal shortlist receives lightweight OCR fallback.
-            if record.subjectRegions.isEmpty && textScore < 0.65 {
-                let recognition = VNRecognizeTextRequest()
-                recognition.recognitionLevel = .fast
-                recognition.usesLanguageCorrection = false
-                recognition.minimumTextHeight = 0.008
-                try performance.measure(.fastOCR) { try cancellation.perform([recognition], using: VNImageRequestHandler(cgImage: image, options: [:])) }
-                let observations = (recognition.results ?? []).filter { !$0.topCandidates(1).isEmpty }
-                let recognized = observations.map(\.boundingBox)
-                record.textRegions += recognized
-                textScore = max(textScore, AutomaticTextCardEvidence.score(
-                    regions: recognized, sparse: record.descriptor.qualityEvidence?.isSparseGraphic ?? false,
-                    hasSubject: false))
-                let paidLines = observations.compactMap { observation -> String? in
-                    guard observation.boundingBox.midY > 0.22,
-                          let candidate = observation.topCandidates(1).first, candidate.confidence >= 0.85 else { return nil }
-                    return candidate.string
-                }
-                if AutomaticTextCardEvidence.hasProductionCreditPhrases(paidLines, hasSubject: false, layoutScore: textScore)
-                    || AutomaticTextCardEvidence.hasExplicitFilmFundingSentence(paidLines) { textScore = max(textScore, 0.9) }
-                record.openingLayoutCandidate = AutomaticOpeningOverlayEvidence.hasAlignedLowerLeftRows(image: image, regions: record.textRegions)
+            for _ in 0..<workerCount {
+                guard let record = pending.next() else { break }
+                try submit(record)
             }
-            record.descriptor.textOverlayScore = textScore
-            record.independentTextScore = max(record.independentTextScore, textScore)
-            record.needsDetailedTextCheck = record.hasIndependentDetailedTextRisk
-        } catch is CancellationError {
-            throw CancellationError()
-        } catch {
-            AutomaticFrameDiagnostics.write("semantic-failure pts=\(record.pts.seconds) error=\(error)")
-            record.descriptor.personObservationState = .failed
-            record.descriptor.textObservationState = .failed
+            var output: [AutomaticFrameRecord] = []
+            while let record = try await group.next() {
+                output.append(record)
+                if let next = pending.next() { try submit(next) }
+            }
+            try Task.checkCancellation()
+            return output
         }
-        records[id] = record
+        for record in reviewed { records[record.descriptor.id] = record }
     }
 
     mutating func auditDetailedText(id: Int, image: CGImage, forOpening: Bool = false,
-        textReader: ((VNRequestTextRecognitionLevel, CGRect) throws -> [AutomaticRecognizedTextLine])? = nil
+        textReader: FrameVisualRecognition.TextReader? = nil
     ) throws {
-        guard var record = records[id], !record.detailedTextFailureFallbackUsed else { return }
-        record.detailedTextChecked = false
-        record.detailedTextCoveredFullFrame = false
-        let cancellation = self.cancellation, performance = self.performance
-        performance.recordDetailedThread()
-        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+        guard let record = records[id], !record.detailedTextFailureFallbackUsed else { return }
         let workflowContext = hasIndependentCardContext(around: record.pts.seconds, excluding: id)
-        let hasSubject = record.descriptor.faceScore >= 0.05
-        let sparse = record.descriptor.qualityEvidence?.isSparseGraphic ?? false
-        func read(_ level: VNRequestTextRecognitionLevel, roi: CGRect) throws -> [AutomaticRecognizedTextLine] {
-            // Internal dependency boundary also permits deterministic failures
-            // without swizzling Vision or changing global compute preferences.
-            if let textReader { return try textReader(level, roi) }
-            let request = VNRecognizeTextRequest()
-            request.recognitionLevel = level
-            request.usesLanguageCorrection = false
-            request.minimumTextHeight = 0.006
-            request.regionOfInterest = roi
-            try performance.measure(level == .accurate ? .accurateOCR : .fastOCR) {
-                try cancellation.perform([request], using: handler)
-            }
-            return (request.results ?? []).compactMap { observation in
-                guard let result = observation.topCandidates(1).first else { return nil }
-                return AutomaticRecognizedTextLine(text: result.string, confidence: result.confidence,
-                    region: AutomaticTextCardEvidence.fullImageRegion(observation.boundingBox, roi: roi))
-            }
-        }
-        func textScore(_ lines: [AutomaticRecognizedTextLine]) -> Float {
-            let regions = lines.map(\.region)
-            var value = AutomaticTextCardEvidence.score(regions: regions, sparse: sparse, hasSubject: hasSubject)
-            let central = lines.filter { $0.region.midY > 0.22 }
-            if AutomaticTextCardEvidence.hasProductionCreditPhrases(central.map(\.text), hasSubject: hasSubject, layoutScore: value)
-                || AutomaticTextCardEvidence.hasWorkflowCreditLayout(central, hasSubject: hasSubject, hasIndependentCardContext: workflowContext) {
-                value = max(value, 0.9)
-            }
-            if forOpening && !hasSubject && AutomaticTextCardEvidence.hasExplicitFilmFundingSentence(
-                lines.filter { $0.confidence >= 0.85 }.map(\.text)) { value = max(value, 0.9) }
-            return value
-        }
-        var fullFastLines: [AutomaticRecognizedTextLine]?
-        do {
-            let started = performance.begin()
-            let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
-            let central = CGRect(x: 0.15, y: 0.35, width: 0.7, height: 0.3)
-            let bounds = record.textRegions.reduce(CGRect.null) { $0.union($1) }
-            let padded = bounds.isNull ? central : bounds.insetBy(dx: -0.05, dy: -0.12).intersection(unit)
-            let roi: CGRect
-            if forOpening { roi = CGRect(x: 0.03, y: 0.07, width: 0.55, height: 0.30) }
-            else if hasSubject && record.descriptor.qualityEvidence?.denseTextLayout == true { roi = unit }
-            else { roi = padded.width * padded.height <= 0.45 ? padded : central }
-            var lines = try read(.accurate, roi: roi)
-            var score = textScore(lines)
-            var coveredFullFrame = roi == unit
-            var fallbackROI: CGRect?
-            // A local zero says nothing about text outside that region. Cover
-            // the same image cheaply, then accurately read at most one bounded
-            // region containing newly located text (or the independent centre).
-            if !forOpening && score < 0.65 && !coveredFullFrame {
-                let regions = VNDetectTextRectanglesRequest()
-                regions.reportCharacterBoxes = false
-                let fast = VNRecognizeTextRequest()
-                fast.recognitionLevel = .fast
-                fast.usesLanguageCorrection = false
-                fast.minimumTextHeight = 0.006
-                try performance.measure(.fullTextCoverage) {
-                    try performance.measure(.fullTextRegions) { try cancellation.perform([regions], using: handler) }
-                    try performance.measure(.fullFastOCR) { try cancellation.perform([fast], using: handler) }
-                }
-                let fullLines = (fast.results ?? []).compactMap { observation -> AutomaticRecognizedTextLine? in
-                    guard let result = observation.topCandidates(1).first else { return nil }
-                    return AutomaticRecognizedTextLine(text: result.string, confidence: result.confidence, region: observation.boundingBox)
-                }
-                fullFastLines = fullLines
-                let fullRegions = (regions.results ?? []).map(\.boundingBox)
-                score = max(score, textScore(fullLines), AutomaticTextCardEvidence.score(regions: fullRegions, sparse: sparse, hasSubject: hasSubject))
-                coveredFullFrame = true
-                let outside = (fullRegions + fullLines.map(\.region)).filter { region in
-                    let area = region.width * region.height
-                    let overlap = roi.intersection(region)
-                    return area > 0 && (overlap.isNull || overlap.width * overlap.height < area * 0.8)
-                }
-                let newBounds = outside.reduce(CGRect.null) { $0.union($1) }
-                let localized = newBounds.isNull ? central : newBounds.insetBy(dx: -0.035, dy: -0.05).intersection(unit)
-                let alternate = localized.width * localized.height <= 0.45 ? localized : central
-                if score < 0.65 && (alternate != roi || !outside.isEmpty) {
-                    fallbackROI = alternate
-                    let more = try read(.accurate, roi: alternate)
-                    score = max(score, textScore(more))
-                    lines += more
-                }
-                // Dense layout with no recognised text remains uncertain; do
-                // not turn a detector miss into a trusted person-free boundary.
-                if score == 0 && record.descriptor.qualityEvidence?.denseTextLayout == true { coveredFullFrame = false }
-            }
-            record.detailedTextChecked = score >= 0.65 || coveredFullFrame || forOpening
-            record.detailedTextCoveredFullFrame = coveredFullFrame
-            record.detailedTextObservedScore = score
-            record.descriptor.textOverlayScore = max(record.descriptor.textOverlayScore, score)
-            record.independentTextScore = max(record.independentTextScore, score)
-            record.descriptor.textObservationState = .observed
-            performance.finish(.detailedAudit, since: started)
-            AutomaticFrameDiagnostics.write("detailed pts=\(record.pts.seconds) roi=\(roi) fallbackROI=\(String(describing: fallbackROI)) fullCoverage=\(coveredFullFrame) mainThread=\(Thread.isMainThread) boxes=\(lines.count) score=\(score)")
-        } catch is CancellationError { throw CancellationError() }
-        catch {
-            record.descriptor.textObservationState = .failed
-            record.detailedTextFailureFallbackUsed = true
-            performance.increment(.detailedTextFailureFallbacks)
-            // An unavailable precise OCR model must not erase positive credit
-            // evidence obtainable by the cheaper model. Inspect the whole same
-            // image once. A negative/failed fast read NEVER clears HD risk or
-            // creates a trusted content boundary; only positive rejection is
-            // accepted. Reuse an already observed full-frame fast read if the
-            // later precise ROI request was the operation that failed.
-            do {
-                let lines = try cancellation.withActiveRequests([]) {
-                    try fullFastLines ?? read(.fast, roi: CGRect(x: 0, y: 0, width: 1, height: 1))
-                }
-                let score = textScore(lines)
-                if score >= 0.65 {
-                    record.detailedTextChecked = true
-                    record.detailedTextCoveredFullFrame = true
-                    record.detailedTextObservedScore = score
-                    record.descriptor.textOverlayScore = max(record.descriptor.textOverlayScore, score)
-                    record.independentTextScore = max(record.independentTextScore, score)
-                    record.descriptor.textObservationState = .observed
-                    performance.increment(.detailedTextFallbackRejections)
-                }
-                AutomaticFrameDiagnostics.write("detailed-failure-fallback pts=\(record.pts.seconds) score=\(score) rejected=\(score >= 0.65)")
-            } catch is CancellationError { throw CancellationError() }
-            catch { AutomaticFrameDiagnostics.write("detailed-failure-fallback pts=\(record.pts.seconds) error=\(error)") }
-        }
-        records[id] = record
+        records[id] = try FrameVisualRecognition.auditDetailedText(record, image: image, forOpening: forOpening,
+            workflowContext: workflowContext, cancellation: cancellation, performance: performance, textReader: textReader)
     }
 
     func hasIndependentCardContext(around time: Double, excluding id: Int) -> Bool {
@@ -969,23 +948,44 @@ struct AutomaticFrameAnalysisState {
     /// are eligible references. Sparse all-video samples never create motion or
     /// transition scores. This comparison is conservative around genuine cuts.
     mutating func applyLocalFocusComparisons() {
-        let checked = records.values.filter(\.isSemanticallyVerified)
-        for record in checked {
-            guard let evidence = record.descriptor.qualityEvidence else { continue }
-            let references = checked.filter { reference in
-                let delta = abs(reference.descriptor.time - record.descriptor.time)
-                guard reference.descriptor.id != record.descriptor.id, delta <= 1.5,
-                      FrameSelection.histogramDistance(record.descriptor.histogram, reference.descriptor.histogram) < 0.12,
-                      FrameSelection.hammingDistance(record.descriptor.fingerprint, reference.descriptor.fingerprint) < 18 else { return false }
-                if let lhs = record.subjectRegions.first, let rhs = reference.subjectRegions.first {
-                    let intersection = lhs.intersection(rhs)
-                    return !intersection.isNull && intersection.width * intersection.height / max(0.001, min(lhs.width * lhs.height, rhs.width * rhs.height)) >= 0.5
-                }
-                return record.subjectRegions.isEmpty && reference.subjectRegions.isEmpty
-            }
-            for reference in references {
+        let ordered = records.values.filter {
+            $0.descriptor.isUsable && $0.descriptor.qualityEvidence?.state == .observed
+        }.sorted { $0.pts.seconds < $1.pts.seconds }
+        var lower = 0
+        var upper = 0
+        for record in ordered where record.isSemanticallyVerified {
+            guard let evidence = record.descriptor.qualityEvidence,
+                  evidence.subjectFocusScore.map({ $0 < 0.12 }) ?? (evidence.focusScore < 0.42)
+            else { continue }
+            let time = record.pts.seconds
+            while lower < ordered.count && ordered[lower].pts.seconds < time - 1.5 { lower += 1 }
+            while upper < ordered.count && ordered[upper].pts.seconds <= time + 1.5 { upper += 1 }
+            for reference in ordered[lower..<upper] where reference.descriptor.id != record.descriptor.id {
                 guard let comparison = reference.descriptor.qualityEvidence else { continue }
-                let adjusted = evidence.rejectingSevereBlur(comparedWith: comparison)
+                let delta = abs(reference.pts.seconds - time)
+                let histogram = FrameVisualSimilarity.histogramDistance(record.descriptor.histogram, reference.descriptor.histogram)
+                let structure = FrameVisualSimilarity.hammingDistance(record.descriptor.fingerprint, reference.descriptor.fingerprint)
+                let sameLook = histogram < 0.12 && structure < 18
+                let noSubjects = record.subjectRegions.isEmpty && reference.subjectRegions.isEmpty
+                let closelyAligned = delta <= 0.7 && structure <= 8 && histogram < 0.22
+                var adjusted = evidence
+                if reference.isSemanticallyVerified && noSubjects && (sameLook || closelyAligned) {
+                    adjusted = evidence.rejectingSevereBlur(comparedWith: comparison)
+                } else if reference.isSemanticallyVerified && sameLook,
+                          let lhs = record.subjectRegions.first, let rhs = reference.subjectRegions.first {
+                    let overlap = lhs.intersection(rhs)
+                    if !overlap.isNull && overlap.width * overlap.height >= 0.5 * min(lhs.width * lhs.height, rhs.width * rhs.height) {
+                        adjusted = evidence.rejectingSevereBlur(comparedWith: comparison)
+                    }
+                }
+                // A decoded reference can confirm a global loss of detail when
+                // no focused subject region needs to be compared. This catches
+                // focus sweeps whose sharp endpoints were not in the shortlist.
+                let aligned = sameLook || delta <= 0.65 && structure <= 15 && histogram < 0.26
+                let similarColorsDuringSwing = delta <= 0.65 && histogram < 0.23
+                if noSubjects && (aligned || similarColorsDuringSwing) {
+                    adjusted = adjusted.rejectingDistributedBlur(comparedWith: comparison, aligned: aligned)
+                }
                 if adjusted.rejection != nil {
                     records[record.descriptor.id]?.descriptor.qualityEvidence = adjusted
                     break
@@ -1068,7 +1068,7 @@ struct AutomaticFrameAnalysisState {
         let threshold: Float = 0.25
         let distinct = candidates.filter { candidate in
             !verified.contains {
-                FrameSelection.lookDistance($0.descriptor, candidate.descriptor) < threshold
+                FrameVisualSimilarity.lookDistance($0.descriptor, candidate.descriptor) < threshold
             }
         }.sorted { lhs, rhs in
             lhs.descriptor.qualityScore == rhs.descriptor.qualityScore
@@ -1078,22 +1078,19 @@ struct AutomaticFrameAnalysisState {
         var chosen: [FrameDescriptor] = []
         for candidate in distinct
         where !chosen.contains(where: {
-            FrameSelection.lookDistance($0, candidate.descriptor) < threshold
+            FrameVisualSimilarity.lookDistance($0, candidate.descriptor) < threshold
         }) {
             chosen.append(candidate.descriptor)
         }
         return chosen.map(\.id)
     }
 
-    mutating func auditCoverageCandidates(limit: Int) throws {
+    mutating func auditCoverageCandidates(limit: Int) async throws {
         let ids = coverageAuditIDs(limit: min(limit, policy.semanticRequestLimit - semanticChecks))
         AutomaticFrameDiagnostics.write("coverage-audit limit=\(limit) budget=\(semanticChecks)/\(policy.semanticRequestLimit) requested=\(ids.count) times=\(ids.compactMap { records[$0]?.pts.seconds }.map { String(format: "%.2f", $0) }.joined(separator: ",")) looks=\(unrepresentedLookAuditIDs().count)")
-        for id in ids {
-            try Task.checkCancellation()
-            semanticChecks += 1
-            try autoreleasepool { try audit(id: id) }
-            performance.increment(.coverageAudits)
-        }
+        try await auditCandidates(ids)
+        semanticChecks += ids.count
+        performance.increment(.coverageAudits, by: ids.count)
         applyLocalFocusComparisons()
     }
 
@@ -1156,115 +1153,10 @@ struct AutomaticRecoveryPlan {
     var probesPersonFree = false
 }
 
-private enum AutomaticFrameDiagnostics {
+enum AutomaticFrameDiagnostics {
     private static let enabled = ProcessInfo.processInfo.environment["SHOTMAP_FRAME_DIAGNOSTICS"] == "1"
     static func write(_ message: @autoclosure () -> String) {
         if enabled { print("[AutomaticFrameV2] " + message()) }
-    }
-}
-
-struct AutomaticRecognizedTextLine {
-    let text: String
-    let confidence: Float
-    let region: CGRect
-}
-
-enum AutomaticTextCardEvidence {
-    static func fullImageRegion(_ region: CGRect, roi: CGRect) -> CGRect {
-        CGRect(x: roi.minX + region.minX * roi.width, y: roi.minY + region.minY * roi.height,
-               width: region.width * roi.width, height: region.height * roi.height)
-    }
-
-    /// Production roles are corroborating semantics, not single-word keyword
-    /// bans. Normal bottom subtitles are excluded by the caller, and a credible
-    /// on-screen person protects ordinary dialogue. No movie or crew names are
-    /// encoded in this local rule.
-    static func hasProductionCreditPhrases(_ lines: [String], hasSubject: Bool, layoutScore: Float) -> Bool {
-        guard !hasSubject, !lines.isEmpty, layoutScore >= 0.04 else { return false }
-        let text = lines.joined(separator: " ").lowercased()
-            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
-        let compact = text.filter { !$0.isWhitespace && $0.isLetter }
-        let strongPhrases = ["directedby", "writtenanddirected", "writtenby", "producedby", "directorofphotography",
-            "musicandsound", "visualeffectsby",
-            "directeurdelaphotographie", "realisepar", "direcciondefotografia", "dirigidopor",
-            "withsupportfrom", "supportedby", "withthesupportof", "fundedby", "filmfund"]
-        if lines.count >= 2 && strongPhrases.contains(where: compact.contains) { return true }
-        if layoutScore >= 0.1 && compact.contains("vfx") && (compact.contains("allcg") || compact.contains("created")) { return true }
-        let roleSets = [
-            ["lighting", "animation", "compositing", "rendering", "editing", "sound", "music", "camera", "casting", "costume", "crew", "supervisor"],
-            ["导演", "编剧", "摄影", "剪辑", "制片", "配乐", "出品"],
-            ["監督", "脚本", "撮影", "編集", "制作", "音楽"],
-            ["감독", "각본", "촬영", "편집", "제작", "음악"],
-            ["режиссер", "оператор", "сценарий", "монтаж", "продюсер", "музыка"],
-            ["realisation", "photographie", "montage", "production", "musique"],
-            ["direccion", "fotografia", "montaje", "produccion", "musica"]
-        ]
-        return lines.count >= 2 && roleSets.contains { roles in roles.filter { compact.contains($0) }.count >= 2 }
-    }
-
-    /// A complete production/funding relation, never a bare director, fund,
-    /// support, or institution keyword. Real subtitles may use those words too.
-    static func hasExplicitFilmFundingSentence(_ lines: [String]) -> Bool {
-        let text = lines.joined(separator: " ").lowercased()
-            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "en_US_POSIX"))
-        let compact = text.filter { !$0.isWhitespace && $0.isLetter }
-        let phrases = ["thisfilmissupportedby", "thisfilmwassupportedby", "thisfilmwasfundedby",
-            "thisfilmismadepossibleby", "thisfilmwasmadepossibleby", "thisproductionissupportedby",
-            "cefilmestrealiseaveclesoutiende", "cefilmaetefinancepar", "estapeliculafuefinanciadapor"]
-        return phrases.contains { compact.hasPrefix($0) }
-    }
-
-    /// A workflow heading over several narrower centred lines is production
-    /// evidence only inside independently observed card context. A tutorial
-    /// mentioning software pipelines in isolation is not a credit card.
-    static func hasWorkflowCreditLayout(_ lines: [AutomaticRecognizedTextLine], hasSubject: Bool,
-                                        hasIndependentCardContext: Bool) -> Bool {
-        guard !hasSubject, hasIndependentCardContext, lines.count >= 3 else { return false }
-        for heading in lines where heading.confidence >= 0.75 {
-            let compact = heading.text.lowercased().filter { $0.isLetter }
-            guard compact.contains("studiopipeline") && (compact.contains("development") || compact.contains("scripting")) else { continue }
-            let below = lines.filter { $0.confidence >= 0.75 && $0.region.maxY < heading.region.minY
-                && abs($0.region.midX - heading.region.midX) < 0.08
-                && $0.region.width <= heading.region.width * 0.7 && $0.region.midY > 0.22 }
-            if below.count >= 2 { return true }
-        }
-        return false
-    }
-
-    static func lineCount(_ regions: [CGRect]) -> Int {
-        var baselines: [CGFloat] = []
-        for region in regions.sorted(by: { $0.midY < $1.midY }) where region.midY > 0.22 && region.midY < 0.92 {
-            if !baselines.contains(where: { abs($0 - region.midY) <= max(0.015, region.height * 0.6) }) {
-                baselines.append(region.midY)
-            }
-        }
-        return baselines.count
-    }
-
-    /// Normal bottom subtitles and corner watermarks do not define a title card.
-    /// Sparse cards need less text evidence than a detailed cinematic frame.
-    static func score(regions: [CGRect], sparse: Bool, hasSubject: Bool) -> Float {
-        let content = regions.filter { $0.midY > 0.22 && $0.midY < 0.92 && $0.width > 0.08 }
-        let area = content.reduce(CGFloat.zero) { $0 + $1.width * $1.height }
-        // A face on a poster does not immunize an overwhelmingly textual card.
-        // Ordinary subtitles are outside this central region and stay eligible.
-        if content.count >= 6 && area >= 0.38 { return 0.95 }
-        let broadText = content.contains { $0.width >= 0.28 && $0.height >= 0.04 }
-        if sparse && !hasSubject && (broadText || area >= 0.025 || content.count >= 2) { return 0.9 }
-        if !hasSubject && ((content.count >= 3 && area >= 0.075) || (content.count >= 6 && area >= 0.06)) { return 0.85 }
-        if !hasSubject {
-            // A small role above a larger aligned name is a common credit/title
-            // layout even when text occupies only 2–4% of a detailed backdrop.
-            for upper in content {
-                for lower in content where upper.minY > lower.maxY {
-                    let gap = upper.minY - lower.maxY
-                    let aligned = abs(upper.minX - lower.minX) < 0.035 || abs(upper.midX - lower.midX) < 0.035
-                    if aligned && gap < 0.14 && lower.width > 0.25
-                        && lower.height > upper.height * 1.45 && lower.height >= 0.045 { return 0.85 }
-                }
-            }
-        }
-        return min(0.6, Float(area * 2 + CGFloat(content.count) * 0.035))
     }
 }
 
@@ -1273,7 +1165,7 @@ enum AutomaticTextCardEvidence {
 /// The normal path neither reads a clock nor builds a diagnostic payload.
 final class AutomaticFramePerformance: @unchecked Sendable {
     enum Stage: String {
-        case discoveryDecode, detailedDecode, openingDecode, finalDecode, semanticAudit
+        case discoveryDecode, detailedDecode, openingDecode, finalDecode, semanticAudit, semanticBatch
         case pixelMetrics, initialQuality, subjectQuality, finalQuality
         case personAndTextRegions, fastOCR, accurateOCR, fullTextCoverage, fullTextRegions, fullFastOCR, detailedAudit, previewJPEG, finalJPEG
         case verifiedSelection, semanticSelection, provisionalSelection, visualDuplicateFeature
@@ -1339,55 +1231,5 @@ final class AutomaticFramePerformance: @unchecked Sendable {
             "timingSemantics": "Nested wall and synchronous work overlap; do not sum stages."]
         if let data = try? JSONSerialization.data(withJSONObject: payload, options: [.sortedKeys]),
            let text = String(data: data, encoding: .utf8) { print("[AutomaticFramePerformance] " + text) }
-    }
-}
-
-/// Low-cost evidence for a narrowly scheduled opening review. Existing OCR
-/// fragments provide location; separated, aligned high-frequency row bands
-/// confirm layout without interpreting low-confidence recognition as words.
-enum AutomaticOpeningOverlayEvidence {
-    static func hasAlignedLowerLeftRows(image: CGImage, regions: [CGRect]) -> Bool {
-        let fragments = regions.filter { $0.minX < 0.35 && $0.maxX < 0.60 && $0.midY > 0.10
-            && $0.midY < 0.35 && $0.height < 0.18 && $0.width < 0.50 }
-        guard fragments.count >= 2 else { return false }
-        let bounds = fragments.reduce(CGRect.null) { $0.union($1) }
-        guard bounds.minX < 0.18, bounds.width >= 0.15, bounds.height >= 0.06 else { return false }
-        let roi = CGRect(x: 0.05, y: 0.10, width: 0.45, height: 0.20)
-        let cropRect = CGRect(x: roi.minX * CGFloat(image.width), y: (1 - roi.maxY) * CGFloat(image.height),
-            width: roi.width * CGFloat(image.width), height: roi.height * CGFloat(image.height)).integral
-        guard let crop = image.cropping(to: cropRect) else { return false }
-        let scale = min(1, 240 / Double(crop.width))
-        let width = max(1, Int(Double(crop.width) * scale)), height = max(1, Int(Double(crop.height) * scale))
-        guard width >= 40, height >= 12 else { return false }
-        var gray = [UInt8](repeating: 0, count: width * height)
-        let rendered = gray.withUnsafeMutableBytes { bytes -> Bool in
-            guard let context = CGContext(data: bytes.baseAddress, width: width, height: height, bitsPerComponent: 8,
-                bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return false }
-            context.interpolationQuality = .low
-            context.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
-            return true
-        }
-        guard rendered else { return false }
-        var bands: [(start: Int, end: Int, left: Int)] = []
-        var start: Int?, left = width
-        for row in 0..<height {
-            var hits = 0, first = width
-            for column in 1..<width where abs(Int(gray[row * width + column]) - Int(gray[row * width + column - 1])) > 36 {
-                hits += 1; first = min(first, column)
-            }
-            if Double(hits) / Double(width) > 0.12 {
-                if start == nil { start = row; left = first } else { left = min(left, first) }
-            } else if let began = start {
-                if row - began >= 2 { bands.append((began, row, left)) }
-                start = nil
-            }
-        }
-        if let began = start, height - began >= 2 { bands.append((began, height, left)) }
-        for (index, upper) in bands.enumerated() {
-            for lower in bands.dropFirst(index + 1) where lower.start - upper.end >= 1
-                && abs(lower.left - upper.left) <= max(3, width / 12)
-                && upper.end - upper.start < height / 2 && lower.end - lower.start < height / 2 { return true }
-        }
-        return false
     }
 }

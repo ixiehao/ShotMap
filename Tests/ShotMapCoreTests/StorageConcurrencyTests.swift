@@ -4,6 +4,37 @@ import XCTest
 @testable import ShotMapApp
 
 final class StorageConcurrencyTests: XCTestCase {
+    func testStalledAnalysisReturnsWithoutWaitingForNativeCancellation() async throws {
+        let source = URL(fileURLWithPath: "/video.mp4")
+        let nativeRequest = SuspendedAnalysis()
+        do {
+            _ = try await BatchAnalysisWatchdog.run(idleLimit: .milliseconds(100)) { activity in
+                activity()
+                await nativeRequest.wait()
+                return StoryboardResult(frames: [], sourceURL: source)
+            }
+            XCTFail("A pending native operation must not block the queue")
+        } catch StoryboardError.analysisTimedOut {
+            let failure = VideoFailure.classify(StoryboardError.analysisTimedOut, language: .english)
+            XCTAssertTrue(failure.isRetryable)
+        }
+        let next = try await BatchAnalysisWatchdog.run { _ in StoryboardResult(frames: [], sourceURL: source) }
+        await nativeRequest.release()
+        XCTAssertEqual(next.sourceURL, source)
+    }
+
+    func testAnalysisCanExceedIdleLimitWhileReportingProgress() async throws {
+        let source = URL(fileURLWithPath: "/video.mp4")
+        let result = try await BatchAnalysisWatchdog.run(idleLimit: .milliseconds(350)) { activity in
+            for _ in 0..<8 {
+                activity()
+                try await Task.sleep(nanoseconds: 60_000_000)
+            }
+            return StoryboardResult(frames: [], sourceURL: source)
+        }
+        XCTAssertEqual(result.sourceURL, source)
+    }
+
     func testCancellingOneWaiterPreservesPauseForOtherWorkers() async throws {
         let control = BatchRunControl()
         await control.requestPause()
@@ -137,5 +168,22 @@ final class StorageConcurrencyTests: XCTestCase {
         context.setFillColor(CGColor(red: 0.2, green: 0.5, blue: 0.8, alpha: 1))
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         return try XCTUnwrap(ImageCodec.jpegData(from: XCTUnwrap(context.makeImage()), compressionQuality: 0.8))
+    }
+}
+
+private actor SuspendedAnalysis {
+    private var continuation: CheckedContinuation<Void, Never>?
+    private var released = false
+
+    func wait() async {
+        await withCheckedContinuation { continuation in
+            if released { continuation.resume() } else { self.continuation = continuation }
+        }
+    }
+
+    func release() {
+        released = true
+        continuation?.resume()
+        continuation = nil
     }
 }

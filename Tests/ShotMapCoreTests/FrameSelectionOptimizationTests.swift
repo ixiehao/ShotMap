@@ -138,6 +138,38 @@ final class FrameSelectionOptimizationTests: XCTestCase {
         XCTAssertEqual(replacements, [[1, 0, 3]])
     }
 
+    func testMixedExposureFallbackKeepsEnoughUsableFramesForFullGrid() throws {
+        func auditedFrame(_ index: Int, bright: Bool) throws -> FrameDescriptor {
+            let canvas = try XCTUnwrap(CGContext(data: nil, width: 320, height: 180, bitsPerComponent: 8,
+                bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+            canvas.setFillColor(gray: bright ? 0.48 : 0.02, alpha: 1)
+            canvas.fill(CGRect(x: 0, y: 0, width: 320, height: 180))
+            canvas.setFillColor(gray: bright ? 0.76 : 0.45, alpha: 1)
+            let position = index % 9
+            canvas.fill(CGRect(x: 18 + position * 22, y: 50 + position * 3, width: 76, height: 60))
+            canvas.fill(CGRect(x: 24 + position * 22, y: 39 + position * 3, width: 9, height: 83))
+            let image = try XCTUnwrap(canvas.makeImage())
+            let metrics = PixelMetrics.make(from: image)
+            var frame = FrameDescriptor(id: index, time: Double(index) * 1.5, histogram: metrics.histogram,
+                luminance: metrics.luminance, blackRatio: metrics.blackRatio, brightRatio: metrics.brightRatio,
+                dominantToneRatio: metrics.dominantToneRatio, sharpness: metrics.sharpness,
+                fingerprint: metrics.fingerprint, previewData: nil)
+            frame.qualityEvidence = FrameQualityAnalyzer.assess(image: image)
+            return frame
+        }
+
+        let mixed = try (0..<9).map { try auditedFrame($0, bright: $0 == 0) }
+        XCTAssertTrue(mixed.allSatisfy(\.isUsable))
+        XCTAssertGreaterThan(mixed[0].qualityScore, 0)
+        XCTAssertTrue(mixed.dropFirst().allSatisfy { $0.qualityScore == 0 })
+        XCTAssertEqual(FrameSelection.chooseFrames(from: mixed, count: 9).map(\.id), Array(0..<9))
+
+        let extraBright = try (9..<17).map { try auditedFrame($0, bright: true) }
+        let full = FrameSelection.chooseFrames(from: mixed + extraBright, count: 9)
+        XCTAssertEqual(full.count, 9)
+        XCTAssertTrue(full.allSatisfy { $0.qualityScore > 0 })
+    }
+
     func testStaticAuditedVideoKeepsUniqueTimestampsWhenNoDistinctAlternativeExists() {
         let frames = (0..<12).map { index -> FrameDescriptor in
             var frame = FrameDescriptor(id: index, time: Double(index), histogram: [0.4, 0.6], luminance: 0.5,
@@ -294,6 +326,177 @@ final class FrameSelectionOptimizationTests: XCTestCase {
         print("SELECTION_BENCHMARK candidates=144 target=64 rounds=\(rounds) reference_s=\(oldDuration) incremental_s=\(newDuration)")
     }
 
+    func testLongVideoRecoversAFalseDuplicateFromTheVerifiedPool() {
+        func frame(_ id: Int, _ time: Double, _ fingerprint: UInt64,
+                   histogram: [Float] = [0.5, 0.5], focus: Float = 0.7) -> FrameDescriptor {
+            var result = FrameDescriptor(id: id, time: time, histogram: histogram, luminance: 0.5,
+                blackRatio: 0, sharpness: 0.16, fingerprint: fingerprint, previewData: nil)
+            result.qualityEvidence = FrameQualityEvidence(rejection: nil,
+                activeContentRect: CGRect(x: 0, y: 0, width: 1, height: 1), focusScore: focus,
+                subjectFocusScore: nil, contrast: 0.2, edgeCoverage: 0.3, informationFraction: 1, isSparseGraphic: false)
+            return result
+        }
+        let first = frame(0, 0, 0)
+        let selection = [
+            first, frame(1, 100, momentFingerprints[1], focus: 0.55),
+            frame(2, 102, momentFingerprints[2]), frame(3, 290, momentFingerprints[3]),
+            frame(4, 560, momentFingerprints[4])
+        ]
+        let missed = frame(5, 450, 0b111, histogram: [0.2, 0.8], focus: 0.8)
+        let duplicate = frame(6, 700, 0, focus: 0.95)
+        let onlyExposureChanged = frame(7, 730, 0, histogram: [0.2, 0.8], focus: 0.95)
+        let nearby = frame(8, 105, 0b111, histogram: [0.2, 0.8], focus: 0.9)
+        var blurred = frame(9, 610, 0b111, histogram: [0.2, 0.8], focus: 0.9)
+        blurred.qualityEvidence?.rejection = .severelyBlurred
+        let alternatives = [duplicate, onlyExposureChanged, nearby, blurred]
+        let pool = alternatives + [missed]
+
+        let result = FrameSelection.longVideoCoverageReplacement(in: selection, from: pool, duration: 900)
+        XCTAssertEqual(result?.index, 1)
+        XCTAssertEqual(result?.frame.id, missed.id)
+        XCTAssertNil(FrameSelection.longVideoCoverageReplacement(in: selection, from: alternatives, duration: 900))
+        XCTAssertNil(FrameSelection.longVideoCoverageReplacement(in: selection, from: pool, duration: 599))
+        let spaced = [first, frame(10, 175, momentFingerprints[5])] + Array(selection.dropFirst(3))
+        XCTAssertNil(FrameSelection.longVideoCoverageReplacement(in: spaced, from: pool, duration: 900))
+    }
+
+    // MARK: - Repeated moment spreading
+
+    /// Sharpness that yields the requested legacy quality score at full exposure
+    /// (luminance 0.5): quality = 0.35 + min(1, sharpness / 0.18) * 0.55.
+    private func sharpness(forQuality quality: Float) -> Float {
+        (quality - 0.35) / 0.55 * 0.18
+    }
+
+    /// Pairwise Hamming distance stays at or above 32 for every pair here, so
+    /// these frames differ visually even when their colour histograms match.
+    private let momentFingerprints: [UInt64] = [
+        0x0000_0000_0000_0000, 0x0F0F_0F0F_0F0F_0F0F, 0x00FF_00FF_00FF_00FF,
+        0x5555_5555_5555_5555, 0xAAAA_AAAA_AAAA_AAAA, 0xCCCC_CCCC_CCCC_CCCC,
+        0xF0F0_F0F0_F0F0_F0F0, 0x3333_3333_3333_3333, 0x0000_FFFF_0000_FFFF,
+        0xFFFF_0000_FFFF_0000, 0x0000_0000_FFFF_FFFF, 0xFFFF_0000_0000_FFFF,
+    ]
+
+    private func momentFrame(
+        id: Int, time: Double, quality: Float, fingerprintIndex: Int,
+        histogram: [Float] = [0.5, 0.5, 0, 0], faceScore: Float = 0
+    ) -> FrameDescriptor {
+        var frame = FrameDescriptor(id: id, time: time, histogram: histogram, luminance: 0.5,
+            blackRatio: 0, sharpness: sharpness(forQuality: quality),
+            fingerprint: momentFingerprints[fingerprintIndex], previewData: nil)
+        frame.faceScore = faceScore
+        return frame
+    }
+
+    /// Nine slots over a 90 s clip: six well spread frames plus a triple that
+    /// landed inside 0.8 s. The extra pool frames probe each bar: a weak remote
+    /// frame (below floor), a strong but nearby frame (below distance), and a
+    /// strong remote frame that should win the slot.
+    func testRepeatedMomentSpendsItsSlotOnADistantQualifiedFrame() {
+        let times: [Double] = [0, 15, 30, 40.0, 40.4, 40.8, 60, 75, 90]
+        let qualities: [Float] = [0.75, 0.75, 0.75, 0.85, 0.88, 0.90, 0.75, 0.75, 0.75]
+        let selection = times.enumerated().map { index, time in
+            momentFrame(id: index, time: time, quality: qualities[index], fingerprintIndex: index)
+        }
+        let weakRemote = momentFrame(id: 100, time: 82, quality: 0.40, fingerprintIndex: 9)
+        let strongNearby = momentFrame(id: 101, time: 45, quality: 0.70, fingerprintIndex: 10)
+        let strongRemote = momentFrame(id: 102, time: 50, quality: 0.80, fingerprintIndex: 11)
+
+        let result = FrameSelection.spreadingRepeatedMoments(
+            selection, pool: selection + [weakRemote, strongNearby, strongRemote], count: 9)
+
+        XCTAssertEqual(result.count, 9)
+        XCTAssertEqual(Set(result.map(\.id)).count, 9)
+        XCTAssertEqual(result.map(\.time), result.map(\.time).sorted())
+        XCTAssertEqual(result.map(\.time), [0, 15, 30, 40.4, 40.8, 50, 60, 75, 90],
+            "The weakest member of the crowded triple gives way to a remote frame that clears both bars")
+        XCTAssertTrue(result.contains { $0.id == 102 })
+    }
+
+    func testRepeatedMomentKeepsCrowdedSlotWithoutAQualifiedDistantFrame() {
+        let times: [Double] = [0, 15, 30, 40.0, 40.4, 40.8, 60, 75, 90]
+        let qualities: [Float] = [0.75, 0.75, 0.75, 0.85, 0.88, 0.90, 0.75, 0.75, 0.75]
+        let selection = times.enumerated().map { index, time in
+            momentFrame(id: index, time: time, quality: qualities[index], fingerprintIndex: index)
+        }
+        // A nearby frame fails the distance bar even at high quality, and a
+        // remote frame below the quality floor must not take the slot either.
+        let strongNearby = momentFrame(id: 101, time: 45, quality: 0.85, fingerprintIndex: 10)
+        let weakRemote = momentFrame(id: 102, time: 82, quality: 0.40, fingerprintIndex: 11)
+
+        let result = FrameSelection.spreadingRepeatedMoments(
+            selection, pool: selection + [strongNearby, weakRemote], count: 9)
+
+        XCTAssertEqual(result.map(\.id), selection.map(\.id),
+            "A repeated moment is kept rather than traded for a nearby or weak frame")
+    }
+
+    func testRepeatedMomentRepairsOnlyOneCrowdedPairOnASmallSheet() {
+        let times: [Double] = [0, 15, 30, 40.0, 40.4, 55, 70.0, 70.4, 90]
+        let qualities: [Float] = [0.75, 0.75, 0.75, 0.85, 0.88, 0.75, 0.88, 0.90, 0.75]
+        let selection = times.enumerated().map { index, time in
+            momentFrame(id: index, time: time, quality: qualities[index], fingerprintIndex: index)
+        }
+        let remote = momentFrame(id: 100, time: 47, quality: 0.80, fingerprintIndex: 9)
+        let remoteToo = momentFrame(id: 101, time: 82, quality: 0.80, fingerprintIndex: 10)
+
+        let result = FrameSelection.spreadingRepeatedMoments(
+            selection, pool: selection + [remote, remoteToo], count: 9)
+
+        XCTAssertEqual(result.count, 9)
+        XCTAssertEqual(result.map(\.time), [0, 15, 30, 40.4, 55, 70.0, 70.4, 82, 90],
+            "A nine-slot sheet spends one repair on its weakest repeated moment and stops")
+        XCTAssertTrue(result.contains { $0.id == 6 } && result.contains { $0.id == 7 },
+            "The second crowded pair stays intact once the repair budget is spent")
+    }
+
+    func testRepeatedMomentRequiresMoreThanThreeSlotsAndAnAlternative() {
+        let small = [10.0, 10.4, 90].enumerated().map { index, time in
+            momentFrame(id: index, time: time, quality: 0.85, fingerprintIndex: index)
+        }
+        let remote = momentFrame(id: 9, time: 50, quality: 0.85, fingerprintIndex: 9)
+        XCTAssertEqual(FrameSelection.spreadingRepeatedMoments(small, pool: small + [remote], count: 3).map(\.id),
+            small.map(\.id), "A three-slot sheet has no redundant slot to spend")
+
+        let spread = [0.0, 15, 30, 45, 60, 75, 90].enumerated().map { index, time in
+            momentFrame(id: index, time: time, quality: 0.80, fingerprintIndex: index)
+        }
+        XCTAssertEqual(FrameSelection.spreadingRepeatedMoments(spread, pool: spread, count: 7).map(\.id),
+            spread.map(\.id), "An evenly spread sheet is returned unchanged")
+    }
+
+    /// End to end through `chooseFrames`: the pool maximum is an outlier face
+    /// frame, so the anchor-replacement bar (70% of the pool ceiling) blocks the
+    /// coverage pass, leaving two repeated pairs on the sheet. Only the exported
+    /// sheet repairs one of them; provisional rankings opt out.
+    func testSpreadCrowdedMomentsFlagOnlyRepairsTheExportedSheet() {
+        let histogramA: [Float] = [0.5, 0.5, 0, 0]
+        let histogramB: [Float] = [0, 0, 0.5, 0.5]
+        let frames: [FrameDescriptor] = [
+            momentFrame(id: 1, time: 10, quality: 1.88, fingerprintIndex: 0, histogram: histogramA, faceScore: 1),
+            momentFrame(id: 2, time: 20, quality: 0.888, fingerprintIndex: 1, histogram: histogramA),
+            momentFrame(id: 3, time: 20.4, quality: 0.90, fingerprintIndex: 2, histogram: histogramA),
+            momentFrame(id: 4, time: 35, quality: 0.869, fingerprintIndex: 3, histogram: histogramA),
+            momentFrame(id: 5, time: 45, quality: 0.88, fingerprintIndex: 4, histogram: histogramB),
+            momentFrame(id: 6, time: 45.4, quality: 0.90, fingerprintIndex: 5, histogram: histogramB),
+            momentFrame(id: 7, time: 60, quality: 0.869, fingerprintIndex: 6, histogram: histogramB),
+        ]
+
+        let provisional = FrameSelection.chooseFrames(from: frames, count: 5, spreadCrowdedMoments: false)
+        XCTAssertEqual(provisional.map(\.time), [10, 20, 20.4, 45, 45.4],
+            "A provisional ranking keeps the repeated pairs the coverage guards could not repair")
+        let sharedSelection = FrameSelection.chooseFrames(from: frames, count: 5)
+        XCTAssertEqual(sharedSelection.map(\.id), provisional.map(\.id),
+            "Callers such as manual suggestions must opt in to use the final-sheet repair")
+
+        let exported = FrameSelection.chooseFrames(from: frames, count: 5, spreadCrowdedMoments: true)
+        XCTAssertEqual(exported.count, 5)
+        XCTAssertEqual(exported.map(\.time), exported.map(\.time).sorted())
+        XCTAssertEqual(exported.map(\.time), [10, 20, 20.4, 35, 45.4],
+            "The exported sheet trades the weaker repeated pair member for an uncovered stretch")
+        XCTAssertEqual(Set(exported.map(\.id)), Set([1, 2, 3, 4, 6]))
+    }
+
     private func makeFrames(seed: UInt64, count: Int = 144) -> [FrameDescriptor] {
         var state = seed &+ 1
         func next() -> UInt64 {
@@ -323,8 +526,8 @@ final class FrameSelectionOptimizationTests: XCTestCase {
             let quality = frame.qualityScore / maxQuality
             guard !selected.isEmpty else { return quality }
             let novelty = selected.map {
-                min(1, FrameSelection.histogramDistance(frame.histogram, $0.histogram) * 1.8
-                    + Float(FrameSelection.hammingDistance(frame.fingerprint, $0.fingerprint)) / 64 * 0.45)
+                min(1, FrameVisualSimilarity.histogramDistance(frame.histogram, $0.histogram) * 1.8
+                    + Float(FrameVisualSimilarity.hammingDistance(frame.fingerprint, $0.fingerprint)) / 64 * 0.45)
             }.min() ?? 1
             let uses = scenes[frame.id].map { sceneUses[$0, default: 0] } ?? 0
             let penalty: Float = uses == 0 ? 0 : (uses == 1 ? 0.24 : 0.40)
@@ -341,9 +544,9 @@ final class FrameSelectionOptimizationTests: XCTestCase {
             selected.append(winner)
             if let scene = scenes[winner.id] { sceneUses[scene, default: 0] += 1 }
             remaining.removeAll {
-                let hamming = FrameSelection.hammingDistance($0.fingerprint, winner.fingerprint)
+                let hamming = FrameVisualSimilarity.hammingDistance($0.fingerprint, winner.fingerprint)
                 return $0.id == winner.id || abs($0.time - winner.time) < 0.35 || hamming < 7
-                    || (hamming < 18 && FrameSelection.histogramDistance($0.histogram, winner.histogram) < 0.035)
+                    || (hamming < 18 && FrameVisualSimilarity.histogramDistance($0.histogram, winner.histogram) < 0.035)
             }
         }
         return selected

@@ -4,6 +4,12 @@ import Foundation
 /// Automatic selection owns a bounded decode/analyse/verify pipeline. The
 /// manual editor keeps its independent exact-position capture behaviour.
 struct VideoStoryboardAnalyzer: Sendable {
+    private let recognitionLevel: FrameRecognitionLevel
+
+    init(recognitionLevel: FrameRecognitionLevel = .standard) {
+        self.recognitionLevel = recognitionLevel
+    }
+
     func analyze(
         videoURL: URL,
         gridSide: Int,
@@ -13,6 +19,7 @@ struct VideoStoryboardAnalyzer: Sendable {
     ) async throws -> StoryboardResult {
         try await AutomaticFramePipeline.run(
             videoURL: videoURL, gridSide: gridSide, outputWidth: outputWidth,
+            recognitionLevel: recognitionLevel,
             progress: progress, onPreviewFrame: onPreviewFrame
         )
     }

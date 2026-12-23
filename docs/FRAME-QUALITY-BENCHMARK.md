@@ -65,7 +65,7 @@ The previous thresholds (`edgeAcuity < 0.24`, `strongEdgeFraction < 0.025`) were
 calibrated on uniformly blurred frames and missed that shape.
 
 **Fix:**
-[`FrameQualityAnalyzer.swift`](../Sources/ShotMapApp/FrameQualityAnalyzer.swift)
+[`FrameQualityAnalyzer.swift`](../Sources/ShotMapApp/FrameRecognition/FrameQualityAnalyzer.swift)
 now uses `edgeAcuity < 0.32` and `strongEdgeFraction < 0.10` inside the same
 broad-blur gate. The other safeguards are unchanged: significant contrast and
 dynamic range, low focus and mean gradient, `gradientBalance > 0.18`, low
@@ -150,27 +150,16 @@ The 36 s film now exports `0.375, 1.875, 5.875, 6.375, 10.875, 16.5, 26.25,
 frame and sits just before the labelled 34.375 package boundary; the package is
 34.875.
 
-The variant clip trades one scene for another: its 12.8–14.8 s and 14.8–19.2 s
-labels show the same holographic brain shot under a crop and exposure change, so
-the verified pool groups them as one visual scene. An earlier run reached nine
-scene labels by spending two slots inside that group. Forbidding a second slot
-before every scene is represented costs one of those labels: the run now drops
-13.40, which carries the next label, and spends the freed slot on 10.933, a
-crop of the 9.0 s shot. Both runs still need one manual replacement, so the
-corpus total is unchanged; the change is which slot needs a human, from the
-ruins slot in the film clip to the variant clip's missing label. Distinguishing
-a crop/exposure variant from its base shot is not a visual coverage goal, and no
-histogram or fingerprint threshold in this revision does it reliably.
+In the variant clip the fixed annotations distinguish the brain close-up
+at 12.8–14.8 s (scene 4) from the following reveal with the person
+(scene 5, 14.8–19.2 s, including its crop). The run drops 13.40 s, which
+represented scene 4, and includes 10.933 s, a crop of the already represented
+9.0 s shot (scene 3).
 
-These two clips therefore need two readings of the same run. By scene label the
-corpus covers 47/48 and needs one manual replacement. By what a viewer sees it
-covers 48/48 with no replacement, because the missing label in the variant clip
-is the same shot as the frame two slots later and only its crop and exposure
-differ. That reading is the delivery decision: the variant clip ships as is, with
-a per-slot annotation naming the label each frame belongs to and the one swap
-(10.933 s to 13.40 s) that would align it with the labels. The repeated slots,
-seven in total, all come from the two clips whose nine cells cannot be filled by
-six distinct scenes.
+On the original annotations, the film gains one scene and the variant clip
+loses one. The corpus stays at 47/48 and one estimated manual replacement.
+One repeated slot is in the variant clip; the two clips with six valid
+scenes account for the other six repeated slots.
 
 ## Short scenes inside a static opening
 The second H.264 clip is 32 seconds at 480×270 and 15 fps. Its first 16 seconds
@@ -235,10 +224,22 @@ quality comparison remain unverified.
 
 ## Local Vision duplicate-review experiment
 
+In the macOS app, choose **ShotMap → Settings… → Frame Recognition →
+Vision Enhanced** on macOS 14 or later. Settings also opens with Command-comma.
+New installs use Standard. The Fast level keeps normal quality checks and
+omits the second recovery round when all slots already have verified
+candidates. Vision Enhanced uses the Standard search and adds final image
+comparisons for ambiguous near-duplicates. Each automatic generation or retry
+uses the selected level for the entire batch.
+
 Keep the labelled input videos together in a dedicated media directory.
 Run the same Release test binary in alternating arms, using the same input
-bytes and queue order. The test copies sources to a temporary folder and
-exercises the application's normal queue, composition, and saving paths.
+bytes and queue order. The test maps the A/B flag to an isolated preference store,
+copies sources to a temporary folder, and exercises the application's normal
+queue, composition, and saving paths.
+To test an explicit Settings selection, set
+`SHOTMAP_QA_RECOGNITION_LEVEL` to `fast`, `standard`, `longVideo`, or `vision`. The
+`FRAME_RECOGNITION_LEVEL` record gives the effective selection.
 
 ```sh
 # A: existing selection
@@ -262,7 +263,7 @@ effects of the review from ordinary differences in decoding and recovery.
 `VISION_AB_BATCH` times the queue through completion and includes rendering
 and saving. Keep the raw logs outside the public repository.
 
-The flag is off by default. The experimental pass uses macOS Vision revision 2
+The benchmark flag defaults to Standard. The enhanced level uses macOS Vision revision 2
 only at the final diversity review, on nearly matching candidates already
 verified for export. It is limited to 24 feature attempts per video; missing
 features leave the normal score unchanged. Candidates still need an acceptable

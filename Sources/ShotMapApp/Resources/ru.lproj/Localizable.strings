@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "Этот Mac не поддерживает формат видео. Преобразуйте файл в MP4 или MOV с кодеком H.264 или H.265.";
 "error.previewStorage" = "Диск заполнен или недоступен. Обработка остановлена. Кнопкой «Сохранить как» сохраните текущее изображение в другую папку.";
 "error.noUsableFrames" = "Не найдено достаточно чётких и светлых кадров.";
+"error.analysisTimedOut" = "Анализ кадров перестал отвечать. Обработку этого видео можно повторить.";
 "error.noExportData" = "Не удалось создать изображение для экспорта.";
 "about.menu" = "О ShotMap";
 "about.developer" = "Разработчик";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "Нужно преобразование";
 "failureReport.showSources" = "Показать в Finder";
 "failureReport.transcodingGuide" = "Как преобразовать";
-"app.appearance" = "Оформление";
+"app.theme" = "Тема";
+"app.settings" = "Настройки";
+"settings.automaticUpdates" = "Автоматически проверять обновления";
+"settings.general" = "Основные";
+"settings.recognition.title" = "Распознавание кадров";
+"settings.recognition.level" = "Уровень";
+"settings.recognition.fast" = "Быстрый";
+"settings.recognition.fast.detail" = "Сохраняет проверки качества и пропускает дополнительный поиск, если для каждой ячейки уже есть проверенный кадр. Некоторые сцены могут быть пропущены.";
+"settings.recognition.standard" = "Стандартный";
+"settings.recognition.standard.detail" = "Выполняет полный поиск с учётом охвата сцен, чёткости кадров и времени обработки.";
+"settings.recognition.vision" = "Расширенный Vision";
+"settings.recognition.vision.detail" = "Дополнительно сравнивает похожие кадры, близкие по времени. Это может замедлить обработку.";
+"settings.recognition.scope" = "Все уровни проверяют качество и распознают людей и текст на этом Mac. Изменения действуют со следующей партии.";
+"settings.recognition.visionUnavailable" = "Для расширенного Vision требуется macOS 14 или новее.";
 "appearance.system" = "Системное";
 "appearance.light" = "Светлое";
 "appearance.dark" = "Тёмное";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "Обновить";
 "editor.apply.short" = "Сохранить";
 "language.followSystem" = "Как в системе";
+"settings.recognition.longVideo" = "Длинные";
+"settings.recognition.longVideo.detail" = "Ускоряет автовыбор кадров для видео от 10 минут. Для более коротких видео действует стандартный режим.";

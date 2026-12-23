@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "Este Mac no puede leer el formato del vídeo. Conviértelo a MP4 o MOV con H.264 o H.265.";
 "error.previewStorage" = "El almacenamiento está lleno o no está disponible. El procesamiento se ha detenido. Usa Guardar como para guardar la imagen actual en otra carpeta.";
 "error.noUsableFrames" = "No se encontraron fotogramas con suficiente nitidez y luz.";
+"error.analysisTimedOut" = "El análisis de fotogramas dejó de responder. Puedes volver a intentar procesar este vídeo.";
 "error.noExportData" = "No se pudo crear la imagen para exportar.";
 "about.menu" = "Acerca de ShotMap";
 "about.developer" = "Desarrollador";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "Requiere conversión";
 "failureReport.showSources" = "Mostrar en Finder";
 "failureReport.transcodingGuide" = "Ayuda para convertir";
-"app.appearance" = "Apariencia";
+"app.theme" = "Tema";
+"app.settings" = "Ajustes";
+"settings.automaticUpdates" = "Buscar actualizaciones automáticamente";
+"settings.general" = "General";
+"settings.recognition.title" = "Reconocimiento de fotogramas";
+"settings.recognition.level" = "Nivel";
+"settings.recognition.fast" = "Rápido";
+"settings.recognition.fast.detail" = "Mantiene los controles de calidad y omite una búsqueda adicional si todas las celdas tienen un fotograma verificado. Puede omitir algunas escenas.";
+"settings.recognition.standard" = "Estándar";
+"settings.recognition.standard.detail" = "Realiza la búsqueda completa para equilibrar la cobertura de escenas, la nitidez y el tiempo de procesamiento.";
+"settings.recognition.vision" = "Vision mejorado";
+"settings.recognition.vision.detail" = "Compara, en este Mac, fotogramas similares cercanos en el tiempo. Puede tardar más.";
+"settings.recognition.scope" = "Todos los niveles comprueban la calidad y detectan personas y texto en este Mac. Los cambios se aplican al siguiente lote.";
+"settings.recognition.visionUnavailable" = "Vision mejorado requiere macOS 14 o posterior.";
 "appearance.system" = "Sistema";
 "appearance.light" = "Claro";
 "appearance.dark" = "Oscuro";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "Actualizar";
 "editor.apply.short" = "Guardar";
 "language.followSystem" = "Seguir el sistema";
+"settings.recognition.longVideo" = "Vídeo largo";
+"settings.recognition.longVideo.detail" = "Acelera la selección automática en vídeos de 10 minutos o más. Los vídeos más cortos usan el modo Estándar.";

@@ -345,7 +345,7 @@ struct VideoFailure: Equatable {
             switch error {
             case .unsupportedCodec: return .needsTranscoding(message)
             case .unreadableVideo, .noUsableFrames, .insufficientUsableFrames: return .permanent(message)
-            case .noExportData: return .retryable(message)
+            case .noExportData, .analysisTimedOut: return .retryable(message)
             }
         }
 
@@ -534,6 +534,7 @@ enum StoryboardError: LocalizedError {
     case unsupportedCodec
     case noUsableFrames
     case insufficientUsableFrames(Int, Int)
+    case analysisTimedOut
     case noExportData
 
     func message(in language: AppLanguage) -> String {
@@ -542,6 +543,7 @@ enum StoryboardError: LocalizedError {
         case .unsupportedCodec: language.text("error.unsupportedCodec")
         case .noUsableFrames: language.text("error.noUsableFrames")
         case let .insufficientUsableFrames(found, required): language.text("error.insufficientUsableFrames", found, required)
+        case .analysisTimedOut: language.text("error.analysisTimedOut")
         case .noExportData: language.text("error.noExportData")
         }
     }
