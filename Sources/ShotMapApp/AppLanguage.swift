@@ -50,7 +50,12 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     }
 
     static let requiredLocalizationKeys = [
-        "alert.generation.title", "button.ok", "app.tagline", "app.productName", "studio.title", "app.language", "language.followSystem", "app.appearance", "appearance.system", "appearance.light", "appearance.dark", "app.icon.accessibility",
+        "alert.generation.title", "button.ok", "app.tagline", "app.productName", "studio.title", "app.language", "language.followSystem", "app.theme", "appearance.system", "appearance.light", "appearance.dark", "app.icon.accessibility",
+        "app.settings", "settings.automaticUpdates", "settings.general", "settings.recognition.title",
+        "settings.recognition.level", "settings.recognition.fast", "settings.recognition.fast.detail",
+        "settings.recognition.standard", "settings.recognition.standard.detail", "settings.recognition.vision",
+        "settings.recognition.vision.detail", "settings.recognition.scope", "settings.recognition.visionUnavailable",
+        "settings.recognition.longVideo", "settings.recognition.longVideo.detail",
         "section.grid", "section.frame", "section.aspect", "aspect.source", "aspect.landscape", "aspect.standard",
         "aspect.square", "aspect.vertical", "aspect.portrait", "aspect.ultraWide",
         "section.export", "export.autosave", "export.format", "export.width", "export.width.value", "export.background",
@@ -69,7 +74,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         "job.failed", "queue.more", "queue.clear", "queue.clear.hint", "queue.title", "queue.count", "queue.addAction", "queue.localTitle",
         "inspector.title", "batch.failureSummary", "video.add", "video.added", "video.support",
         "video.queueHint", "preview.live", "preview.empty.title", "preview.empty.description", "error.unreadableVideo",
-        "error.unsupportedCodec", "error.noUsableFrames", "error.insufficientUsableFrames", "error.noExportData", "error.previewStorage", "about.menu", "about.developer",
+        "error.unsupportedCodec", "error.noUsableFrames", "error.insufficientUsableFrames", "error.analysisTimedOut", "error.noExportData", "error.previewStorage", "about.menu", "about.developer",
         "about.description", "about.website", "about.source", "about.feedback", "about.licenses",
         "about.version", "about.versionBuild", "about.copyVersion", "about.versionCopied", "about.libwebpPatents",
         "about.thirdPartyNotices", "about.licenseUnavailable", "help.menu", "help.title", "help.intro",

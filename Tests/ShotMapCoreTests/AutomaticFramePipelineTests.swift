@@ -6,6 +6,19 @@ import XCTest
 @testable import ShotMapApp
 
 final class AutomaticFramePipelineTests: XCTestCase {
+    func testLongVideoPresetKeepsShortSamplingAndBoundsLongVideoAudits() {
+        let short = AutomaticFrameSamplingPolicy(duration: 599, targetCount: 25, recognitionLevel: .longVideo)
+        let standardShort = AutomaticFrameSamplingPolicy(duration: 599, targetCount: 25)
+        XCTAssertEqual(short.initialTimes, standardShort.initialTimes)
+        XCTAssertEqual(short.semanticRequestLimit, standardShort.semanticRequestLimit)
+
+        let long = AutomaticFrameSamplingPolicy(duration: 600, targetCount: 25, recognitionLevel: .longVideo)
+        XCTAssertEqual(long.initialTimes.count, 125)
+        XCTAssertEqual(long.semanticRequestLimit, 75)
+        let smallGrid = AutomaticFrameSamplingPolicy(duration: 600, targetCount: 9, recognitionLevel: .longVideo)
+        XCTAssertEqual(smallGrid.semanticRequestLimit, 36)
+    }
+
     func testRecoverySharesOneBoundedRequestBudgetForSmallAndLargeGrids() {
         let small = AutomaticFrameSamplingPolicy(duration: 600, targetCount: 9)
         XCTAssertEqual(small.initialCount, 48)
@@ -332,6 +345,81 @@ final class AutomaticFramePipelineTests: XCTestCase {
         }
     }
 
+    func testReusedDecoderDeliversExactNativePixelsForVariableFrameRate() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotMapNativeReuse-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("native.mov")
+        try await Self.writeVFRFixture(to: url)
+        let asset = AVURLAsset(url: url)
+        let nativeSize = await MediaImageGenerator.unscaledSize(for: asset)
+        XCTAssertEqual(nativeSize, CGSize(width: 160, height: 96))
+        let decoder = MediaImageGenerator.make(asset: asset, maximumEdge: 480,
+            tolerance: CMTime(value: 1, timescale: 4))
+        let approximate = AutomaticFrameTimeRequest(id: 6, time: CMTime(value: 998, timescale: 1_000))
+        var discovered = 0
+        try await ManualFrameExtractor.decodeAutomaticFrames(using: decoder, requests: [approximate], requireExactPTS: false) { _, _, _ in
+            discovered += 1
+        }
+        XCTAssertEqual(discovered, 1)
+
+        decoder.requestedTimeToleranceBefore = .zero
+        decoder.requestedTimeToleranceAfter = .zero
+        let requests = [1_001, 1_009].enumerated().map { index, time in
+            AutomaticFrameTimeRequest(id: index, time: CMTime(value: Int64(time), timescale: 1_000))
+        }
+        var cached: [Int: CGImage] = [:]
+        try await ManualFrameExtractor.decodeAutomaticFrames(using: decoder, requests: requests, requireExactPTS: true) { id, _, image in
+            cached[id] = image
+        }
+        XCTAssertEqual(cached.count, 2)
+        var compared = Set<Int>()
+        try await ManualFrameExtractor.decodeAutomaticFrames(from: asset, requests: requests,
+            maximumEdge: 640, tolerance: .zero, requireExactPTS: true) { id, pts, export in
+            XCTAssertTrue(compared.insert(id).inserted)
+            let image = try XCTUnwrap(cached[id])
+            XCTAssertEqual(CGSize(width: export.width, height: export.height), nativeSize)
+            XCTAssertEqual(ImageCodec.jpegData(from: image, compressionQuality: 0.92),
+                           ImageCodec.jpegData(from: export, compressionQuality: 0.92))
+            var record = auditedRecord(id: id, time: pts.seconds, face: 0, text: 0)
+            record.image = image
+            XCTAssertTrue(record.reusableFinalImage(maximumEdge: 640, nativeSize: nativeSize) === image)
+            XCTAssertNil(record.reusableFinalImage(maximumEdge: 640, nativeSize: CGSize(width: 320, height: 192)))
+        }
+        XCTAssertEqual(compared, Set(cached.keys))
+    }
+
+    func testCancellingLongDiscoveryStopsBeforePublishingFrames() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotMapLongCancel-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("long.mov")
+        try await Self.writeVFRFixture(to: url, presentationTimes: (0..<25).map { $0 * 30_000 })
+        let duration = try await AVURLAsset(url: url).load(.duration).seconds
+        XCTAssertGreaterThanOrEqual(duration, 600)
+
+        let done = expectation(description: "Both sparse decoder ranges stop after cancellation")
+        let decoder = Task.detached {
+            defer { done.fulfill() }
+            do {
+                _ = try await VideoStoryboardAnalyzer().analyze(
+                    videoURL: url, gridSide: 3, outputWidth: 1920,
+                    progress: { value in
+                        if value > 0.05 { withUnsafeCurrentTask { $0?.cancel() } }
+                    },
+                    onPreviewFrame: { _, _, _ in XCTFail("A cancelled discovery must not publish a frame") }
+                )
+                XCTFail("A cancelled discovery must not return an export")
+            } catch is CancellationError {
+                return
+            } catch {
+                XCTFail("Expected cancellation, received \(error)")
+            }
+        }
+        await fulfillment(of: [done], timeout: 8)
+        decoder.cancel()
+    }
+
     func testFinalCacheReuseRequiresOriginalImageVerifiedPTSAndSufficientResolution() throws {
         let context = try XCTUnwrap(CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8,
             bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
@@ -398,7 +486,7 @@ final class AutomaticFramePipelineTests: XCTestCase {
         XCTAssertEqual(state.records[7]?.descriptor.textOverlayScore, 0.2)
     }
 
-    func testFailedSemanticInputsExhaustABoundedPassWithoutReauditingOrExporting() throws {
+    func testFailedSemanticInputsExhaustABoundedPassWithoutReauditingOrExporting() async throws {
         let policy = AutomaticFrameSamplingPolicy(duration: 1_000, targetCount: 9)
         var state = AutomaticFrameAnalysisState(policy: policy)
         // These passed pixel inspection but lost their image backing before
@@ -411,7 +499,7 @@ final class AutomaticFramePipelineTests: XCTestCase {
             record.descriptor.textObservationState = .notEvaluated
             state.records[id] = record
         }
-        try state.auditProvisionalSelection()
+        try await state.auditProvisionalSelection()
         XCTAssertEqual(state.semanticChecks, policy.semanticRequestLimit)
         XCTAssertEqual(state.records.values.filter { $0.descriptor.personObservationState == .failed }.count,
             policy.semanticRequestLimit)
@@ -420,8 +508,8 @@ final class AutomaticFramePipelineTests: XCTestCase {
 
         // Re-entry after a budget-limited recovery must finish without either
         // restarting failed records or manufacturing an output to fill a grid.
-        try state.auditProvisionalSelection()
-        try state.auditRecoveredCandidates(Array(state.records.keys), limit: .max)
+        try await state.auditProvisionalSelection()
+        try await state.auditRecoveredCandidates(Array(state.records.keys), limit: .max)
         XCTAssertEqual(state.semanticChecks, policy.semanticRequestLimit)
         XCTAssertTrue(state.verifiedSelection().isEmpty)
     }
@@ -819,7 +907,7 @@ final class AutomaticFramePipelineTests: XCTestCase {
                     let offset = y * CVPixelBufferGetBytesPerRow(buffer) + x * 4
                     bytes[offset] = UInt8((x + index * 40) % 255)
                     bytes[offset + 1] = UInt8((y * 2 + index * 20) % 255)
-                    bytes[offset + 2] = UInt8(index * 45)
+                    bytes[offset + 2] = UInt8((index * 45) % 256)
                     bytes[offset + 3] = 255
                 } }
             }

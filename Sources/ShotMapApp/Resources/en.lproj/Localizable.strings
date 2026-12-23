@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "This Mac cannot read the video format. Convert it to MP4 or MOV using H.264 or H.265.";
 "error.previewStorage" = "Storage is full or unavailable. Processing has stopped. Use Save as to save the current image to another folder.";
 "error.noUsableFrames" = "No sufficiently clear and bright frames were found.";
+"error.analysisTimedOut" = "Frame analysis stopped responding. You can retry this video.";
 "error.noExportData" = "Unable to create the exported image.";
 "about.menu" = "About ShotMap";
 "about.developer" = "Developer";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "Conversion needed";
 "failureReport.showSources" = "Show in Finder";
 "failureReport.transcodingGuide" = "Conversion help";
-"app.appearance" = "Appearance";
+"app.theme" = "Theme";
+"app.settings" = "Settings";
+"settings.automaticUpdates" = "Check for Updates Automatically";
+"settings.general" = "General";
+"settings.recognition.title" = "Frame Recognition";
+"settings.recognition.level" = "Level";
+"settings.recognition.fast" = "Fast";
+"settings.recognition.fast.detail" = "Keeps the usual quality checks and skips a follow-up search when every slot already has a verified frame. Some scenes may be missed.";
+"settings.recognition.standard" = "Standard";
+"settings.recognition.standard.detail" = "Uses the full search budget to balance scene coverage, clarity, and processing time.";
+"settings.recognition.vision" = "Vision Enhanced";
+"settings.recognition.vision.detail" = "Adds on-device image comparison for nearby frames that look similar. It may take longer.";
+"settings.recognition.scope" = "All levels check frame quality and detect people and text on this Mac. Changes apply from the next batch.";
+"settings.recognition.visionUnavailable" = "Vision Enhanced requires macOS 14 or later.";
 "appearance.system" = "System";
 "appearance.light" = "Light";
 "appearance.dark" = "Dark";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "New frames";
 "editor.apply.short" = "Save";
 "language.followSystem" = "Follow System";
+"settings.recognition.longVideo" = "Long Video";
+"settings.recognition.longVideo.detail" = "Speeds up automatic frame selection for videos of 10 minutes or longer. Shorter videos use Standard.";

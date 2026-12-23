@@ -38,12 +38,17 @@ The UI and processing code have separate ownership:
 | `BatchSupportViews.swift` | Failure reports and conversion guidance |
 | `VideoStoryboardAnalyzer.swift`, `ManualFrameExtractor.swift` | Automatic analysis and exact manual capture |
 | `AutomaticFramePipeline.swift`, `AutomaticFrameSamplingPolicy.swift` | Audited automatic candidates, shared recovery budgets and exact output |
-| `MediaImageGenerator.swift`, `VisionComputeSupport.swift` | Shared native decoder configuration and capability-checked Vision fallback |
-| `AutomaticVisionCancellation.swift` | Thread-safe registration and cancellation of active Vision requests |
-| `FrameQualityAnalyzer.swift` | Active-area quality, subject clarity and dense-text risk |
+| `MediaImageGenerator.swift` | Shared native decoder configuration |
+| [`FrameRecognition/`](../Sources/ShotMapApp/FrameRecognition) | Per-frame Vision requests, pixel quality, text-card evidence, and optional image-similarity checks |
 | `FrameSelection.swift` | Deterministic scene, quality, and diversity selection |
 | `StoryboardComposer.swift`, `ImageCodec.swift` | Bitmap layout, encoding, and display thumbnails |
-| `StoryboardPreview.swift`, `BatchRunControl.swift` | Serialized output, temporary previews, pause and cancellation |
+| `StoryboardPreview.swift`, `BatchRunControl.swift` | Serialized output, temporary previews, pause, cancellation, and per-video analysis timeout |
+
+Batch analysis is retryable after 90 seconds without an analysis progress
+or preview update. The queue releases the stalled analysis before requesting
+native cancellation, and ignores late progress and previews from previous
+jobs. When Long Video sampling cannot fill the grid, it tries Standard once
+using the same source and exact output checks.
 
 The preview-first workspace uses compact, collapsible queue and inspector panels.
 Focus mode restores the previous panel combination; generation remains in the
@@ -107,13 +112,75 @@ video URL
 
 `AutomaticFramePipeline` owns the automatic run. `AutomaticFrameSamplingPolicy`
 shares an additional request budget across recovery and detailed text review.
+For long videos on Macs with sufficient headroom, a wide discovery batch
+can seek two disjoint time ranges in parallel. The later range buffers up to
+48 reduced-size images and commits them after the earlier range, preserving
+the original timestamp policy and cache order. Both generators stop on
+cancellation. The file queue still processes one video at a time.
+
+Short clips with at least 36 requested seeks can also use independent
+generators when the Mac has sufficient headroom. Each generator reads a
+contiguous slice. The pipeline collects the results and delivers the slices
+in order, with the same requested timestamps, tolerance, and image size.
+
+The automatic pipeline explicitly enables `spreadCrowdedMoments` when choosing
+frames for the exported sheet. When two chosen slots sit closer than 35% of
+the nominal slot width, the weaker frame can give its slot to a usable frame
+above a median-relative quality floor that is clearly apart from every kept
+frame. The pass allows one repair on sheets up to 3×3 and up to a quarter of
+the slots on larger grids. Recovery, semantic selection, shortlist auditing
+and manual suggestions use the default ranking. Applying the pass to recovery
+had increased discovery and semantic work on the long-video benchmark.
+
+For videos at least ten minutes long, the final pass can spend one crowded
+slot on a distant candidate whose coarse fingerprint matched a kept frame
+but whose tone distribution differed. It requires verified detail, spacing
+from the remaining slots and a cached original that meets the output size.
+The replacement is accepted only after the usual final pixel and encode
+checks succeed. It uses the existing discovery and semantic review budget.
+
+### Frame recognition
+
+The pipeline owns video seeks, exact presentation timestamps, frame caches and
+review budgets. `FrameVisualRecognition` accepts one decoded candidate and
+returns its evidence. It runs the face, person and text-region requests, applies
+bounded OCR when needed and records whether each observation completed or
+failed. Evidence belongs to that candidate's image and presentation timestamp.
+
+`FrameQualityAnalyzer` measures exposure and detail from pixels and uses the
+detected subject region when available. `AutomaticTextCardEvidence` evaluates
+layout and recognized text. `FrameVisualSimilarity` computes shared histogram
+and fingerprint distances. `AutomaticVisualDuplicateReview` makes optional
+comparisons from verified cached images in the final shortlist.
+`AutomaticVisionCancellation` and `VisionComputeSupport` keep request
+cancellation and compute fallback in the recognition code. `FrameSelection`
+uses the recorded evidence and owns ranking, coverage and diversity decisions.
+
+The Settings panel stores one frame recognition level for the next generation
+or retry. Standard keeps the full recovery budget. Fast omits the second
+optional recovery round when the sheet already has a verified frame for
+every slot. Long Video uses bounded uniform sampling for videos at least ten
+minutes long and retries with Standard if the result cannot fill the grid.
+Vision Enhanced adds a final similarity check on macOS 14 and later, using
+the Standard recovery budget. The prior boolean
+preference selects Vision Enhanced until a level is explicitly saved.
+
+### Scheduling and final render
+
+Discovery and recovery reuse a per-video image generator. After the initial
+scan it switches to zero tolerance, and size upgrades use a separate generator.
 A 64 MiB analysis-image cache bounds retained bitmaps; compact JPEGs are used
 only when needed for previews or cache eviction. A resident original CGImage at
-the audited PTS and sufficient requested size can enter the same final verifier
-without another seek. A compressed preview is not treated as the original.
+the audited PTS can enter the same final verifier without another seek when its
+requested size suffices or the video track establishes that it already covers
+the unscaled frame. A compressed preview does not qualify for this reuse.
 `FrameQualityAnalyzer` uses
-Accelerate/vImage and vDSP for small grayscale planes; Vision retains automatic
-system device selection. There is no bundled ML model or mandatory new OS API.
+Accelerate/vImage and vDSP for grayscale convolution, gradient magnitudes and
+focus sums; Vision retains automatic system device selection. There is no bundled ML model or mandatory new OS API.
+Face, body and text checks within a shortlist can run concurrently, up to four
+frames per video and capped at half the active processor count on smaller
+machines. Each frame owns its Vision requests. The next ranking pass waits for the shortlist's evidence,
+and video jobs still complete in queue order.
 The pipeline reduces repeated decoding and reuses audited image evidence only
 at matching timestamps and sufficient resolution. These changes do not imply a
 guaranteed hardware-inference speedup. First-use system OCR model compilation
@@ -229,6 +296,15 @@ Views use semantic status values so switching language updates existing results
 without restarting or discarding the queue. Help and the separate manual-editor
 window receive the chosen locale explicitly. Timeline order is unchanged.
 
+## Repeated generation
+
+The current queue can reuse recently verified automatic frames when the source
+file identity, modification and change times, grid, output width and frame
+recognition level match. It keeps up to 24 results and 32 MiB of encoded frames in session
+memory, favouring longer videos on eviction. Rendering, timecodes, export
+format and saving still run with current settings. Clearing the queue releases
+these frames. The cache never includes manual adjustments.
+
 ## Concurrency and compatibility
 
 Generation, frame analysis, manual sampling, and bitmap composition run outside
@@ -272,7 +348,7 @@ consistent. A stale or cancelled load cannot replace a newer successful result.
   scene separation, duplicate rejection, and fallback behavior.
 - Keep exported images at or above 1920 px wide and test all grid sizes from
   3 x 3 to 8 x 8.
-- Keep batch processing sequential. Parallel video decoding can make the UI less
-  responsive and increases memory pressure without helping a single video finish.
+- Keep the file queue sequential. Limit overlapping seeks to independent
+  ranges within the active video and bound the buffered images.
 - If privacy-relevant behavior changes, update both this document and
   [PRIVACY.md](../PRIVACY.md) in the same change.

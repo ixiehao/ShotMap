@@ -1,25 +1,6 @@
 import Foundation
 
 enum FrameSelection {
-    static func histogramDistance(_ lhs: [Float], _ rhs: [Float]) -> Float {
-        guard lhs.count == rhs.count, !lhs.isEmpty else { return 1 }
-        return zip(lhs, rhs).reduce(0) { $0 + abs($1.0 - $1.1) } / 2
-    }
-
-    static func hammingDistance(_ lhs: UInt64, _ rhs: UInt64) -> Int {
-        (lhs ^ rhs).nonzeroBitCount
-    }
-
-    /// How different two frames look: colour distribution plus coarse
-    /// structure. A global histogram alone calls a dark hallway a repeat of an
-    /// unrelated dark title card, so the fingerprint carries the layout
-    /// difference that separates two genuinely different shots.
-    static func lookDistance(_ lhs: FrameDescriptor, _ rhs: FrameDescriptor) -> Float {
-        let histogram = histogramDistance(lhs.histogram, rhs.histogram)
-        let structure = Float(hammingDistance(lhs.fingerprint, rhs.fingerprint)) / 64
-        return min(1, histogram * 1.8 + structure * 0.45)
-    }
-
     static func sceneRanges(in frames: [FrameDescriptor], threshold: Float = 0.22) -> [Range<Int>] {
         guard !frames.isEmpty else { return [] }
         var ranges: [Range<Int>] = []
@@ -28,7 +9,7 @@ enum FrameSelection {
         for index in 1..<frames.count {
             let previous = frames[index - 1]
             let current = frames[index]
-            let changedEnough = histogramDistance(previous.histogram, current.histogram) >= threshold
+            let changedEnough = FrameVisualSimilarity.histogramDistance(previous.histogram, current.histogram) >= threshold
             let hasRoom = current.time - frames[start].time >= 0.7
             if changedEnough && hasRoom {
                 ranges.append(start..<index)
@@ -41,7 +22,10 @@ enum FrameSelection {
 
     static func chooseFrames(
         from frames: [FrameDescriptor], count: Int,
-        onDiversityReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil
+        onDiversityReplacement: ((FrameDescriptor, FrameDescriptor, FrameDescriptor) -> Void)? = nil,
+        // The final automatic sheet explicitly opts in. Other callers use
+        // the earlier ranking for sampling plans or manual suggestions.
+        spreadCrowdedMoments: Bool = false
     ) -> [FrameDescriptor] {
         guard count > 0, !frames.isEmpty else { return [] }
         let usablePool = frames.filter(\.isUsable)
@@ -55,9 +39,8 @@ enum FrameSelection {
         // and action beats available while still removing real covers/warnings.
         // Quality exclusions are irreversible for this candidate. In particular,
         // an all-title clip must not restore its rejected pool just to fill tiles.
-        // A frame with zero measured quality (for example the near-black
-        // background of a fade or title run) has nothing to show. Keep it only
-        // when the clip contains no positive-quality frame at all.
+        // The score ranks frames that already passed the quality gate.
+        // Prefer positive scores, but keep usable dark frames in reserve.
         let positiveQuality = usablePool.filter { $0.qualityScore > 0 }
         let pool = positiveQuality.isEmpty ? usablePool : positiveQuality
         let ranges = sceneRanges(in: pool)
@@ -100,16 +83,79 @@ enum FrameSelection {
             count: count,
             sceneIndexByID: sceneIndexByID
         )
+        let spread = spreadCrowdedMoments
+            ? spreadingRepeatedMoments(coverageAdjusted, pool: pool, count: count)
+            : coverageAdjusted
         // A very static clip can legitimately have few visually distinct frames.
         // Complete the requested grid without reintroducing unusable/title frames.
-        let filled = coverageAdjusted.count < count
-            ? coverageAdjusted + relaxedBucketFill(from: pool, current: coverageAdjusted, count: count)
-            : coverageAdjusted
+        var filled = spread.count < count
+            ? spread + relaxedBucketFill(from: pool, current: spread, count: count)
+            : spread
+        if filled.count < count && usablePool.count > pool.count {
+            filled += relaxedBucketFill(from: usablePool, current: filled, count: count)
+        }
         var ids = Set<Int>()
         let distinctTimestamps = filled.filter { ids.insert($0.id).inserted }
-        return improveVisualDiversity(Array(distinctTimestamps.prefix(count)), pool: pool, count: count,
+        let diverse = improveVisualDiversity(Array(distinctTimestamps.prefix(count)), pool: pool, count: count,
             onReplacement: onDiversityReplacement)
+        let chronological = preservingSubjectReveal(in: diverse, pool: pool, sceneIndexByID: sceneIndexByID)
             .sorted { $0.time < $1.time }
+        if ranges.count == 1 {
+            return coveringSingleShotEnd(chronological, pool: pool)
+        }
+        return chronological
+    }
+
+    /// A single shot can show different actions without crossing a scene cut.
+    /// A tightly grouped closing pair can give one slot to a later clear pose.
+    private static func coveringSingleShotEnd(_ selection: [FrameDescriptor], pool: [FrameDescriptor]) -> [FrameDescriptor] {
+        guard selection.count >= 3, let first = pool.first, let tail = pool.last,
+              let last = selection.last else { return selection }
+        let prior = selection[selection.count - 2]
+        let interval = (tail.time - first.time) / Double(selection.count)
+        guard last.time - prior.time < interval * 0.5, tail.time - last.time >= interval * 0.8,
+              tail.qualityScore >= last.qualityScore * 0.92,
+              (observedReadability(tail) ?? 0) >= max(0.50, (observedReadability(last) ?? 0) * 0.90)
+        else { return selection }
+        return Array(selection.dropLast()) + [tail]
+    }
+
+    /// A clear object and the subsequent face reveal can both tell the story
+    /// even when their colour distribution stays similar. Give the earlier
+    /// beat a slot only when another shot already has a second representative.
+    private static func preservingSubjectReveal(
+        in selection: [FrameDescriptor], pool: [FrameDescriptor], sceneIndexByID: [Int: Int]
+    ) -> [FrameDescriptor] {
+        let groups = Dictionary(grouping: selection.indices.compactMap { index in
+            sceneIndexByID[selection[index].id].map { (scene: $0, index: index) }
+        }, by: \.scene)
+        let spareIndices = groups.values.compactMap { group in
+            group.count > 1 ? group.min { selection[$0.index].qualityScore < selection[$1.index].qualityScore }?.index : nil
+        }
+        guard let spare = spareIndices.min(by: {
+            let left = selection[$0], right = selection[$1]
+            if left.qualityScore != right.qualityScore { return left.qualityScore < right.qualityScore }
+            return left.time > right.time
+        }) else { return selection }
+        let kept = selection.enumerated().filter { $0.offset != spare }.map(\.element)
+        for reveal in kept where reveal.faceScore >= 0.50 && (reveal.qualityEvidence?.subjectDetailScore ?? 0) >= 0.25 {
+            guard let scene = sceneIndexByID[reveal.id],
+                  kept.filter({ sceneIndexByID[$0.id] == scene }).count == 1 else { continue }
+            let earlier = pool.filter { frame in
+                let gap = reveal.time - frame.time
+                return sceneIndexByID[frame.id] == scene && gap >= 0.7 && gap <= 4
+                    && frame.personObservationState == .observed && frame.faceScore < 0.08
+                    && (frame.qualityEvidence?.focusScore ?? 0) >= 0.42
+                    && FrameVisualSimilarity.lookDistance(frame, reveal) >= 0.10
+                    && !kept.contains(where: { isVisualDuplicate(frame, $0, strict: true) })
+            }.max { $0.qualityScore < $1.qualityScore }
+            if let earlier {
+                var improved = selection
+                improved[spare] = earlier
+                return improved
+            }
+        }
+        return selection
     }
 
     static func evenlySpaced(_ frames: [FrameDescriptor], count: Int) -> [FrameDescriptor] {
@@ -126,10 +172,10 @@ enum FrameSelection {
 
     private static func isVisualDuplicate(_ lhs: FrameDescriptor, _ rhs: FrameDescriptor, strict: Bool) -> Bool {
         if abs(lhs.time - rhs.time) < (strict ? 0.35 : 0.08) { return true }
-        let hamming = hammingDistance(lhs.fingerprint, rhs.fingerprint)
+        let hamming = FrameVisualSimilarity.hammingDistance(lhs.fingerprint, rhs.fingerprint)
         if hamming < (strict ? 7 : 3) { return true }
         guard hamming < (strict ? 18 : 8) else { return false }
-        let histDistance = histogramDistance(lhs.histogram, rhs.histogram)
+        let histDistance = FrameVisualSimilarity.histogramDistance(lhs.histogram, rhs.histogram)
         // Average hashes alone can miss same-stage frames with small motion. Combine
         // them with histogram distance for a less brittle near-duplicate signal.
         return histDistance < (strict ? 0.035 : 0.012)
@@ -254,6 +300,162 @@ enum FrameSelection {
         return min(1, max(0, evidence.subjectDetailScore ?? evidence.focusScore))
     }
 
+    /// Spread the final sheet across the verified samples from a long video.
+    /// Prefer readable frames without rewarding extreme quality scores.
+    static func chooseLongVideoFrames(
+        from verified: [FrameDescriptor], duration: Double, count: Int
+    ) -> [FrameDescriptor]? {
+        guard count > 0, verified.count >= count else { return nil }
+        let qualityScores = verified.map(\.qualityScore).sorted()
+        let upperQuality = max(0.001, qualityScores[qualityScores.count * 3 / 4])
+        let slot = duration / Double(count)
+        var remaining = verified.sorted { $0.time < $1.time }
+        var selected: [FrameDescriptor] = []
+
+        func score(_ frame: FrameDescriptor) -> Float {
+            let detail = frame.qualityEvidence?.subjectDetailScore ?? frame.qualityEvidence?.focusScore ?? 0
+            let quality = 0.5 * min(1, max(0, frame.qualityScore) / upperQuality) + 0.5 * min(1, max(0, detail))
+            guard !selected.isEmpty else { return quality }
+            let gap = selected.map { abs($0.time - frame.time) }.min() ?? 0
+            let novelty = selected.map { FrameVisualSimilarity.lookDistance($0, frame) }.min() ?? 0
+            return 0.48 * quality + 0.40 * Float(min(1, gap / slot)) + 0.12 * novelty
+        }
+
+        while selected.count < count {
+            let eligible = remaining.indices.filter { index in
+                let frame = remaining[index]
+                return selected.allSatisfy {
+                    abs($0.time - frame.time) >= slot * 0.22
+                        && (FrameVisualSimilarity.histogramDistance($0.histogram, frame.histogram) >= 0.035
+                            || FrameVisualSimilarity.hammingDistance($0.fingerprint, frame.fingerprint) >= 7)
+                }
+            }
+            let options = eligible.isEmpty ? Array(remaining.indices) : eligible
+            guard let winner = options.map({ (index: $0, score: score(remaining[$0])) }).max(by: {
+                if $0.score != $1.score { return $0.score < $1.score }
+                return $0.index > $1.index
+            }) else { return nil }
+            selected.append(remaining.remove(at: winner.index))
+        }
+        return selected.sorted { $0.time < $1.time }
+    }
+
+    /// A distant shot can share a coarse fingerprint with a kept frame even
+    /// when their tone distributions disagree. Spend at most one tightly
+    /// clustered slot on such a shot. The caller supplies export-ready images.
+    static func longVideoCoverageReplacement(
+        in selection: [FrameDescriptor], from pool: [FrameDescriptor], duration: Double
+    ) -> (index: Int, frame: FrameDescriptor)? {
+        guard duration >= 600, selection.count > 3, !pool.isEmpty else { return nil }
+        let slot = duration / Double(selection.count)
+        let crowded = selection.indices.filter { index in
+            selection.indices.contains { other in
+                other != index && abs(selection[other].time - selection[index].time) < slot * 0.20
+            }
+        }
+        guard let index = crowded.min(by: { selection[$0].qualityScore < selection[$1].qualityScore }),
+              let readability = observedReadability(selection[index]) else { return nil }
+        let kept = selection.enumerated().filter { $0.offset != index }.map(\.element)
+        let occupied = Set(selection.map(\.id))
+        let quality = selection.map(\.qualityScore).sorted()
+        let floor = max(selection[index].qualityScore * 0.70, quality[quality.count / 2] * 0.55)
+        let readabilityFloor = max(0.40, readability * 0.85)
+        var best: (frame: FrameDescriptor, rank: (Float, Float, Double, Double))?
+        for candidate in pool where !occupied.contains(candidate.id)
+            && candidate.isUsable && candidate.qualityScore >= floor {
+            guard let detail = observedReadability(candidate), detail >= readabilityFloor,
+                  let gap = kept.map({ abs($0.time - candidate.time) }).min(),
+                  gap >= slot * 0.20 else { continue }
+            let matches = kept.filter { isVisualDuplicate(candidate, $0, strict: true) }
+            guard !matches.isEmpty, matches.allSatisfy({
+                abs($0.time - candidate.time) >= slot
+                    && FrameVisualSimilarity.hammingDistance($0.fingerprint, candidate.fingerprint) >= 3
+                    && FrameVisualSimilarity.histogramDistance($0.histogram, candidate.histogram) >= 0.10
+            }) else { continue }
+            let rank = (detail, candidate.qualityScore, gap, -candidate.time)
+            if best.map({ rank > $0.rank }) ?? true { best = (candidate, rank) }
+        }
+        return best.map { (index, $0.frame) }
+    }
+
+    /// One slot describes one moment, so two slots on nearly the same instant
+    /// waste one of them however different those frames look. Sparse sampling
+    /// also makes detected scene cuts land about a second apart inside a single
+    /// continuous action, which is why the scene guards above cannot repair such
+    /// a pair: the redundant frame is often the only member of its "scene".
+    /// This pass therefore spends a genuinely repeated moment on good frames
+    /// from an uncovered stretch of the clip, and stops as soon as the sheet no
+    /// longer repeats itself. It never removes a moment the sheet still needs:
+    /// the removed frame already sits within a third of a slot of a kept one.
+    static func spreadingRepeatedMoments(
+        _ selection: [FrameDescriptor],
+        pool: [FrameDescriptor],
+        count: Int
+    ) -> [FrameDescriptor] {
+        guard count > 3, selection.count == count, pool.count > selection.count else { return selection }
+        let first = pool.map(\.time).min() ?? 0
+        let last = pool.map(\.time).max() ?? first
+        let desiredGap = max(0.001, (last - first) / Double(count))
+        // A single unusually bright or text-heavy frame sets the sheet maximum
+        // far above every ordinary frame, and a bar taken from that outlier is
+        // never met. The median describes what this clip actually looks like, so
+        // the newcomer is judged against it and against the frame it displaces.
+        let sortedQuality = selection.map(\.qualityScore).sorted()
+        let medianQuality = max(0.001, sortedQuality[sortedQuality.count / 2])
+        var output = selection
+
+        func nearestGaps() -> [Double] {
+            output.indices.map { index in
+                let time = output[index].time
+                return output.enumerated().filter { $0.offset != index }
+                    .map { abs(time - $0.element.time) }.min() ?? .infinity
+            }
+        }
+
+        // One repair is enough for a small sheet: every slot already carries a
+        // moment there, so a second swap mostly trades one moment for another.
+        // A large sheet describes a long runtime, where several sections can be
+        // missing at once.
+        let repairLimit = count <= 9 ? 1 : max(1, count / 4)
+        for _ in 0..<repairLimit {
+            let gaps = nearestGaps()
+            // Among equally repeated moments, the weaker frame is the one whose
+            // slot is worth spending elsewhere.
+            guard let victimIndex = gaps.indices.min(by: { lhs, rhs in
+                    if gaps[lhs] != gaps[rhs] { return gaps[lhs] < gaps[rhs] }
+                    return output[lhs].qualityScore < output[rhs].qualityScore
+                  }),
+                  gaps[victimIndex] < desiredGap * 0.35 else { break }
+            let victimGap = gaps[victimIndex]
+            let kept = output.enumerated().filter { $0.offset != victimIndex }.map(\.element)
+            let occupied = Set(output.map(\.id))
+            // A frame almost on top of another is worth replacing with a merely
+            // adequate one; a slot that is only mildly crowded is not.
+            let floor = max(output[victimIndex].qualityScore * 0.70,
+                medianQuality * (victimGap < desiredGap * 0.2 ? 0.55 : 0.70))
+            // The swap has to buy real coverage instead of shuffling two
+            // crowded slots, so the newcomer must clear both bars.
+            let requiredDistance = max(victimGap * 1.5, desiredGap * 0.5)
+            var best: (frame: FrameDescriptor, score: Float)?
+            for candidate in pool where !occupied.contains(candidate.id)
+                && candidate.isUsable && candidate.qualityScore >= floor {
+                let distance = kept.map { abs(candidate.time - $0.time) }.min() ?? .infinity
+                guard distance >= requiredDistance else { continue }
+                let novelty = kept.map { FrameVisualSimilarity.lookDistance(candidate, $0) }.min() ?? 1
+                let score = Float(min(1, distance / desiredGap)) * 0.55
+                    + min(1, candidate.qualityScore / max(0.001, output[victimIndex].qualityScore)) * 0.30
+                    + novelty * 0.15
+                if best == nil || score > best!.score
+                    || (score == best!.score && candidate.time < best!.frame.time) {
+                    best = (candidate, score)
+                }
+            }
+            guard let best else { break }
+            output[victimIndex] = best.frame
+        }
+        return output.sorted { $0.time < $1.time }
+    }
+
     /// A bright flash/pan can change its histogram while retaining the same
     /// composition. This is a soft, local duplicate signal, never an eligibility
     /// gate. It is applied only when an audited replacement actually exists.
@@ -261,8 +463,8 @@ enum FrameSelection {
         if isVisualDuplicate(lhs, rhs, strict: true) { return true }
         guard lhs.qualityEvidence?.state == .observed, rhs.qualityEvidence?.state == .observed,
               abs(lhs.time - rhs.time) <= 2 else { return false }
-        return hammingDistance(lhs.fingerprint, rhs.fingerprint) <= 10
-            && histogramDistance(lhs.histogram, rhs.histogram) <= 0.30
+        return FrameVisualSimilarity.hammingDistance(lhs.fingerprint, rhs.fingerprint) <= 10
+            && FrameVisualSimilarity.histogramDistance(lhs.histogram, rhs.histogram) <= 0.30
     }
 
     static func improveVisualDiversity(
@@ -354,7 +556,7 @@ enum FrameSelection {
             guard selected.count < count else { break }
             for index in remaining.indices {
                 let frame = remaining[index].frame
-                remaining[index].novelty = min(remaining[index].novelty, lookDistance(frame, winner))
+                remaining[index].novelty = min(remaining[index].novelty, FrameVisualSimilarity.lookDistance(frame, winner))
             }
         }
         return selected

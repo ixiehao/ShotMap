@@ -97,6 +97,32 @@ final class AutomaticVisionCancellationTests: XCTestCase {
         }) { error in XCTAssertTrue(error is CancellationError) }
     }
 
+    func testCancellingMultipleActiveAuditsRejectsEveryResult() {
+        let cancellation = AutomaticVisionCancellation()
+        let entered = DispatchSemaphore(value: 0)
+        let cancelled = DispatchSemaphore(value: 0)
+        let finished = expectation(description: "Both active audits report cancellation")
+        finished.expectedFulfillmentCount = 2
+        for _ in 0..<2 {
+            DispatchQueue.global().async {
+                defer { finished.fulfill() }
+                do {
+                    try cancellation.withActiveRequests([VNDetectFaceRectanglesRequest()]) {
+                        entered.signal()
+                        XCTAssertEqual(cancelled.wait(timeout: .now() + 5), .success)
+                    }
+                    XCTFail("A cancelled audit must not publish a result")
+                } catch {
+                    XCTAssertTrue(error is CancellationError)
+                }
+            }
+        }
+        for _ in 0..<2 { XCTAssertEqual(entered.wait(timeout: .now() + 3), .success) }
+        cancellation.cancel()
+        for _ in 0..<2 { cancelled.signal() }
+        wait(for: [finished], timeout: 5)
+    }
+
     func testOrdinaryInferenceFailureIsNotMisreportedAsCancellation() {
         enum FixtureError: Error { case invalidImage }
         let cancellation = AutomaticVisionCancellation()

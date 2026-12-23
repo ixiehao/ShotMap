@@ -1,4 +1,5 @@
 import AVFoundation
+import CryptoKit
 import XCTest
 @testable import ShotMapApp
 
@@ -23,10 +24,22 @@ final class VisionDuplicateABTests: XCTestCase {
             return copy
         }
 
-        let model = StoryboardViewModel()
+        let useVisionDuplicateReview = environment["SHOTMAP_EXPERIMENT_VISION_DEDUP"] == "1"
+        let preferenceDomain = "ShotMap.vision-ab.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: preferenceDomain))
+        defer { defaults.removePersistentDomain(forName: preferenceDomain) }
+        defaults.set(useVisionDuplicateReview, forKey: AppPreferenceKey.visionDuplicateReview)
+        if let code = environment["SHOTMAP_QA_RECOGNITION_LEVEL"] {
+            let level = try XCTUnwrap(FrameRecognitionLevel(rawValue: code))
+            defaults.set(level.rawValue, forKey: AppPreferenceKey.frameRecognitionLevel)
+            XCTAssertEqual(FrameRecognitionLevel.current(in: defaults), level)
+        }
+        print("FRAME_RECOGNITION_LEVEL \(FrameRecognitionLevel.current(in: defaults).rawValue)")
+        let model = StoryboardViewModel(defaults: defaults)
         defer { model.cancelGeneration(); model.clearVideos() }
         model.language = .english
-        model.gridSide = 3
+        let side = StoryboardGrid.boundedSide(environment["SHOTMAP_QA_GRID"].flatMap(Int.init) ?? 3)
+        model.gridSide = side
         model.width = 1920
         model.format = .jpeg
         model.showTimestamps = true
@@ -44,13 +57,15 @@ final class VisionDuplicateABTests: XCTestCase {
         XCTAssertTrue(model.failedJobs.isEmpty)
         XCTAssertEqual(model.completedPreviews.map { $0.sourceURL.lastPathComponent }, jobs.map(\.lastPathComponent))
         for preview in model.completedPreviews {
-            XCTAssertEqual(preview.frameCount, 9)
+            XCTAssertEqual(preview.frameCount, side * side)
             XCTAssertTrue(preview.settings.showTimestamps)
             let saved = try XCTUnwrap(preview.savedURL)
-            let image = try XCTUnwrap(ImageCodec.cgImage(from: Data(contentsOf: saved)))
+            let data = try Data(contentsOf: saved)
+            let image = try XCTUnwrap(ImageCodec.cgImage(from: data))
             XCTAssertEqual(image.width, 1920)
+            print("VISION_AB_EXPORT \(preview.sourceURL.lastPathComponent) \(SHA256.hash(data: data))")
         }
-        let arm = environment["SHOTMAP_EXPERIMENT_VISION_DEDUP"] == "1" ? "B" : "A"
+        let arm = useVisionDuplicateReview ? "B" : "A"
         print("VISION_AB_BATCH arm=\(arm) completed=\(model.completedPreviews.count) seconds=\(elapsed)")
     }
 
@@ -72,7 +87,9 @@ final class VisionDuplicateABTests: XCTestCase {
         }
         let pool = try (0..<3).map { try XCTUnwrap(state.records[$0]).descriptor }
         XCTAssertTrue(state.records.values.allSatisfy(\.isExportVerified))
-        let review = AutomaticVisualDuplicateReview(state: state)
+        let review = AutomaticVisualDuplicateReview(
+            imageForFrame: state.originalVerifiedImage(for:), cancellation: state.cancellation, performance: state.performance
+        )
         XCTAssertTrue(review.confirmsDuplicate(pool[0], pool[1]))
         XCTAssertFalse(review.confirmsDuplicate(pool[1], pool[2]))
 

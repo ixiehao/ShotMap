@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "この Mac では動画形式を読み込めません。H.264 または H.265 の MP4 / MOV に変換してください。";
 "error.previewStorage" = "空き容量不足、または保存先を利用できないため、処理を停止しました。「別名で保存」で現在の画像を別のフォルダに保存してください。";
 "error.noUsableFrames" = "十分に鮮明で明るいコマが見つかりませんでした。";
+"error.analysisTimedOut" = "フレーム解析が応答しませんでした。この動画を再試行できます。";
 "error.noExportData" = "書き出し画像を作成できません。";
 "about.menu" = "ShotMap について";
 "about.developer" = "開発者";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "変換が必要";
 "failureReport.showSources" = "Finder に表示";
 "failureReport.transcodingGuide" = "変換方法を見る";
-"app.appearance" = "表示モード";
+"app.theme" = "テーマ";
+"app.settings" = "設定";
+"settings.automaticUpdates" = "自動でアップデートを確認";
+"settings.general" = "一般";
+"settings.recognition.title" = "フレーム認識";
+"settings.recognition.level" = "認識レベル";
+"settings.recognition.fast" = "高速";
+"settings.recognition.fast.detail" = "画質チェックは維持します。全枠に確認済みのフレームが揃った場合は、追加の探索を1回省きます。見落とす場面が増える場合があります。";
+"settings.recognition.standard" = "標準";
+"settings.recognition.standard.detail" = "候補を最後まで探索し、場面の網羅性、鮮明さ、処理時間のバランスを取ります。";
+"settings.recognition.vision" = "Vision 強化";
+"settings.recognition.vision.detail" = "時間が近く見た目も似たフレームをこのMac上で追加比較します。生成に時間がかかる場合があります。";
+"settings.recognition.scope" = "どのレベルでも、このMac上で画質を確認し、人物と文字を検出します。変更は次のバッチから適用されます。";
+"settings.recognition.visionUnavailable" = "Vision 強化には macOS 14 以降が必要です。";
 "appearance.system" = "システムに従う";
 "appearance.light" = "ライト";
 "appearance.dark" = "ダーク";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "候補を更新";
 "editor.apply.short" = "保存";
 "language.followSystem" = "システムに従う";
+"settings.recognition.longVideo" = "長尺優先";
+"settings.recognition.longVideo.detail" = "10分以上の動画の自動フレーム選択を高速化します。短い動画では標準の処理を使います。";

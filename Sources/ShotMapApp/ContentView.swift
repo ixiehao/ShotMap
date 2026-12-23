@@ -10,6 +10,7 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("appLanguage") private var languageCode = AppLanguage.followSystem
     @AppStorage("appAppearance") private var appearanceCode = AppAppearance.system.rawValue
+    @AppStorage(AppPreferenceKey.automaticUpdateChecks) private var automaticUpdateChecks = true
     @State private var showsQueue = true
     @State private var showsInspector = true
     @State private var panelsBeforeFocus: (queue: Bool, inspector: Bool)?
@@ -48,7 +49,6 @@ struct ContentView: View {
     private var stageFill: Color { workspacePalette.canvas }
     private var workspaceDivider: Color { workspacePalette.divider }
     private var studioAccent: Color { workspacePalette.accent }
-    private var inlineControlFill: Color { workspacePalette.control }
 
     private func t(_ key: String, _ arguments: CVarArg...) -> String {
         language.text(key, arguments: arguments)
@@ -133,7 +133,8 @@ struct ContentView: View {
         .onAppear {
             model.language = language
         }
-        .task {
+        .task(id: automaticUpdateChecks) {
+            guard automaticUpdateChecks else { return }
             while !Task.isCancelled {
                 await updateChecker.checkForUpdate()
                 do { try await Task.sleep(nanoseconds: 60_000_000_000) }
@@ -141,7 +142,9 @@ struct ContentView: View {
             }
         }
         .onChange(of: scenePhase) { phase in
-            if phase == .active { Task { await updateChecker.checkForUpdate() } }
+            if phase == .active, automaticUpdateChecks {
+                Task { await updateChecker.checkForUpdate() }
+            }
         }
         .onChange(of: languageCode) { newValue in
             model.language = AppLanguage.resolve(newValue)
@@ -348,20 +351,7 @@ struct ContentView: View {
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: 0)
-                HStack(spacing: 5) {
-                    Spacer(minLength: 0)
-                    Text(model.layoutAspect.label(in: language))
-                        .font(.system(size: 11, weight: .medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .allowsTightening(true)
-                    ProjectIcon(symbol: .selector, size: 11)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 9)
-                .frame(width: inspectorValueColumnWidth, height: StudioLayout.controlHeight)
-                .background(inlineControlFill, in: RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous))
-                .overlay { RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous).strokeBorder(workspaceDivider) }
+                StudioValueControl(value: Text(model.layoutAspect.label(in: language)), width: inspectorValueColumnWidth)
             }
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity)
@@ -419,21 +409,8 @@ struct ContentView: View {
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)
                 Spacer(minLength: 0)
-                HStack(spacing: 5) {
-                    Spacer(minLength: 0)
-                    Text(t("export.width.value", model.width))
-                        .font(.system(size: 11, weight: .medium))
-                        .monospacedDigit()
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .allowsTightening(true)
-                    ProjectIcon(symbol: .selector, size: 11)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 9)
-                .frame(width: inspectorValueColumnWidth, height: StudioLayout.controlHeight)
-                .background(inlineControlFill, in: RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous))
-                .overlay { RoundedRectangle(cornerRadius: StudioLayout.controlCornerRadius, style: .continuous).strokeBorder(workspaceDivider) }
+                StudioValueControl(value: Text(t("export.width.value", model.width)).monospacedDigit(),
+                                   width: inspectorValueColumnWidth)
             }
             .foregroundStyle(.primary)
             .frame(maxWidth: .infinity)
@@ -768,18 +745,8 @@ struct ContentView: View {
     }
 
     private func inlineToggle(_ title: String, isOn: Binding<Bool>) -> some View {
-        HStack(spacing: 8) {
-            inspectorFieldLabel(title)
-                .lineLimit(2)
-            Spacer(minLength: 0)
-            Toggle("", isOn: isOn)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .tint(SelectionPalette.active)
-                .controlSize(.small)
-        }
-        .frame(maxWidth: .infinity, minHeight: 30)
-        .disabled(model.isSettingsLocked)
+        StudioSwitchRow(title: title, isOn: isOn)
+            .disabled(model.isSettingsLocked)
     }
 
     private var batchStatusBar: some View {

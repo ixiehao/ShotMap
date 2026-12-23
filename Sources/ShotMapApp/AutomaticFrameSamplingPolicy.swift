@@ -6,6 +6,13 @@ import Foundation
 struct AutomaticFrameSamplingPolicy: Sendable {
     let duration: Double
     let targetCount: Int
+    let usesLongVideoSampling: Bool
+
+    init(duration: Double, targetCount: Int, recognitionLevel: FrameRecognitionLevel = .standard) {
+        self.duration = duration
+        self.targetCount = targetCount
+        usesLongVideoSampling = recognitionLevel.usesLongVideoSampling(duration: duration)
+    }
 
     var initialCount: Int {
         let base = min(96, max(48, Int(ceil(Double(targetCount) * 1.5))))
@@ -13,7 +20,10 @@ struct AutomaticFrameSamplingPolicy: Sendable {
     }
 
     var additionalRequestLimit: Int { max(48, targetCount * 3) }
-    var semanticRequestLimit: Int { max(48, targetCount * 4) }
+    var semanticRequestLimit: Int {
+        if usesLongVideoSampling { return targetCount * (targetCount <= 9 ? 4 : 3) }
+        return max(48, targetCount * 4)
+    }
     var finalReplacementLimit: Int { min(targetCount, 8) }
     var detailedTextRequestLimit: Int {
         if targetCount <= 9 { return 2 }
@@ -29,7 +39,8 @@ struct AutomaticFrameSamplingPolicy: Sendable {
 
     var initialTimes: [Double] {
         guard duration.isFinite, duration > 0 else { return [] }
-        return (0..<initialCount).map { (Double($0) + 0.5) * duration / Double(initialCount) }
+        let samples = usesLongVideoSampling ? 125 : initialCount
+        return (0..<samples).map { (Double($0) + 0.5) * duration / Double(samples) }
     }
 
     /// Equal-looking samples can hide a cut that returns to the same shot.
@@ -52,8 +63,8 @@ struct AutomaticFrameSamplingPolicy: Sendable {
             let gap = right.time - left.time
             let midpoint = gap >= 0.20 && left.isUsable && right.isUsable ? left.time + gap / 2 : nil
             if let midpoint,
-               FrameSelection.hammingDistance(left.fingerprint, right.fingerprint) <= 5,
-               FrameSelection.histogramDistance(left.histogram, right.histogram) <= 0.08 {
+               FrameVisualSimilarity.hammingDistance(left.fingerprint, right.fingerprint) <= 5,
+               FrameVisualSimilarity.histogramDistance(left.histogram, right.histogram) <= 0.08 {
                 midpoints.append(midpoint)
             } else {
                 finishRun(at: midpoint)

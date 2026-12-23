@@ -154,6 +154,7 @@ enum MainWindowStartupLayout {
 final class ShotMapAppDelegate: NSObject, NSApplicationDelegate {
     private var helpWindow: NSWindow?
     private var aboutPanel: AboutPanel?
+    private var settingsWindow: NSWindow?
     private weak var mainWindow: NSWindow?
     private var mainWindowCloseObserver: NSObjectProtocol?
     private var openMainWindow: (() -> Void)?
@@ -260,6 +261,37 @@ final class ShotMapAppDelegate: NSObject, NSApplicationDelegate {
         panel.title = language.text("about.menu")
         NSApplication.shared.activate(ignoringOtherApps: true)
         panel.makeKeyAndOrderFront(nil)
+    }
+
+    @MainActor
+    func showSettingsPanel(language: AppLanguage) {
+        if let settingsWindow {
+            settingsWindow.title = language.text("app.settings")
+            restore(settingsWindow, in: NSApplication.shared)
+            return
+        }
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 520, height: 330),
+            styleMask: [.titled, .closable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = language.text("app.settings")
+        window.identifier = NSUserInterfaceItemIdentifier("shotmap-settings")
+        window.contentMinSize = NSSize(width: 440, height: 325)
+        window.isReleasedWhenClosed = false
+        window.isRestorable = false
+        window.contentView = NSHostingView(rootView: AppSettingsPanel { [weak window] title, appearance in
+            window?.title = title
+            switch appearance {
+            case .system: window?.appearance = nil
+            case .light: window?.appearance = NSAppearance(named: .aqua)
+            case .dark: window?.appearance = NSAppearance(named: .darkAqua)
+            }
+        })
+        window.center()
+        settingsWindow = window
+        restore(window, in: NSApplication.shared)
     }
 
     @MainActor
@@ -372,6 +404,13 @@ struct ShotMapApp: App {
         .defaultSize(width: MainWindowStartupLayout.contentSize.width, height: MainWindowStartupLayout.contentSize.height)
         .commands {
             AppPreferencesCommands()
+
+            CommandGroup(replacing: .appSettings) {
+                Button(language.text("app.settings") + "…") {
+                    appDelegate.showSettingsPanel(language: language)
+                }
+                .keyboardShortcut(",", modifiers: .command)
+            }
 
             CommandGroup(replacing: .appInfo) {
                 Button(language.text("about.menu")) {

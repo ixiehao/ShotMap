@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "Ce Mac ne peut pas lire ce format vidéo. Convertissez la vidéo en MP4 ou MOV avec le codec H.264 ou H.265.";
 "error.previewStorage" = "Le stockage est plein ou indisponible. Le traitement s’est arrêté. Enregistrez l’image actuelle dans un autre dossier.";
 "error.noUsableFrames" = "Aucune image assez nette et lumineuse n’a été trouvée.";
+"error.analysisTimedOut" = "L’analyse des images ne répond plus. Vous pouvez réessayer avec cette vidéo.";
 "error.noExportData" = "Impossible de créer l’image à exporter.";
 "about.menu" = "À propos de ShotMap";
 "about.developer" = "Développeur";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "Conversion requise";
 "failureReport.showSources" = "Afficher dans le Finder";
 "failureReport.transcodingGuide" = "Aide à la conversion";
-"app.appearance" = "Apparence";
+"app.theme" = "Thème";
+"app.settings" = "Réglages";
+"settings.automaticUpdates" = "Rechercher automatiquement les mises à jour";
+"settings.general" = "Général";
+"settings.recognition.title" = "Reconnaissance des images";
+"settings.recognition.level" = "Niveau";
+"settings.recognition.fast" = "Rapide";
+"settings.recognition.fast.detail" = "Conserve les contrôles de qualité et évite une recherche supplémentaire si chaque case contient déjà une image vérifiée. Certaines scènes peuvent être manquées.";
+"settings.recognition.standard" = "Standard";
+"settings.recognition.standard.detail" = "Utilise la recherche complète pour équilibrer la couverture des scènes, la netteté et le temps de traitement.";
+"settings.recognition.vision" = "Vision amélioré";
+"settings.recognition.vision.detail" = "Compare sur ce Mac les images proches dans le temps qui se ressemblent. Le traitement peut prendre plus de temps.";
+"settings.recognition.scope" = "Tous les niveaux contrôlent la qualité et détectent les personnes et le texte sur ce Mac. Les changements s’appliquent au prochain lot.";
+"settings.recognition.visionUnavailable" = "Le niveau Vision amélioré nécessite macOS 14 ou ultérieur.";
 "appearance.system" = "Système";
 "appearance.light" = "Clair";
 "appearance.dark" = "Sombre";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "Actualiser";
 "editor.apply.short" = "Enregistrer";
 "language.followSystem" = "Suivre le système";
+"settings.recognition.longVideo" = "Vidéo longue";
+"settings.recognition.longVideo.detail" = "Accélère la sélection automatique pour les vidéos de 10 minutes ou plus. Les vidéos plus courtes utilisent le mode Standard.";

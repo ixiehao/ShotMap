@@ -574,7 +574,7 @@ final class FrameSelectionTests: XCTestCase {
     }
 
     func testHistogramDistanceIsZeroForSameFrame() {
-        XCTAssertEqual(FrameSelection.histogramDistance([0.5, 0.5], [0.5, 0.5]), 0, accuracy: 0.0001)
+        XCTAssertEqual(FrameVisualSimilarity.histogramDistance([0.5, 0.5], [0.5, 0.5]), 0, accuracy: 0.0001)
     }
 
     func testSceneDetectionSeparatesLargeHistogramChange() {

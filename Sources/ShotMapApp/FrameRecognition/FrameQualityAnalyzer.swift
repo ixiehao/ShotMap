@@ -25,6 +25,10 @@ struct FrameQualityEvidence: Sendable {
     /// Curvature relative to edge energy separates a sharp sparse contour from
     /// broad, washed-out edge ramps. This is not a semantic or aesthetic score.
     var edgeAcuity: Float = 0
+    /// Upper quartile and peak tile detail separate a sharp focal plane from
+    /// detail loss spread across the image.
+    var regionalDetail: Float = 0
+    var peakDetail: Float = 0
     /// A language-independent layout warning, never a title-card rejection.
     /// Small repeated glyph rows can disappear in low-resolution Vision input.
     var denseTextLayout: Bool = false
@@ -51,11 +55,40 @@ struct FrameQualityEvidence: Sendable {
         } else {
             return self
         }
-        guard referenceFocus >= 0.40, candidateFocus < 0.12,
-              candidateFocus < referenceFocus * 0.18 else { return self }
-        var rejected = self
-        rejected.rejection = .severelyBlurred
-        return rejected
+        let severeFocusLoss = referenceFocus >= 0.40 && candidateFocus < 0.12
+            && candidateFocus < referenceFocus * 0.18
+        // In a matched scene without a detected subject, broad edge softening
+        // can corroborate camera shake even when some fine texture survives.
+        let broadEdgeLoss = subjectFocusScore == nil && reference.subjectFocusScore == nil
+            && informationFraction >= 0.75 && reference.informationFraction >= 0.75
+            && referenceFocus >= 0.22 && candidateFocus < 0.19 && candidateFocus < referenceFocus * 0.75
+            && edgeAcuity > 0 && edgeAcuity < reference.edgeAcuity * 0.93
+        guard severeFocusLoss || broadEdgeLoss else { return self }
+        return rejectedForBlur
+    }
+
+    func rejectingDistributedBlur(comparedWith reference: FrameQualityEvidence, aligned: Bool) -> FrameQualityEvidence {
+        guard state == .observed, reference.state == .observed,
+              rejection == nil, reference.rejection == nil,
+              subjectFocusScore == nil, reference.subjectFocusScore == nil,
+              informationFraction >= 0.75, reference.informationFraction >= 0.75,
+              focusScore < 0.42, peakDetail < 0.075 else { return self }
+        let diffuseLoss = aligned && edgeAcuity < 0.55 && focusScore < reference.focusScore * 0.80
+            && regionalDetail < reference.regionalDetail * 0.68
+            && peakDetail < reference.peakDetail * 0.72
+        // During a fast camera swing the two compositions can differ. Require
+        // a much larger loss across the frame and in its sharpest region.
+        let motionLoss = peakDetail < 0.065 && focusScore < reference.focusScore * 0.72
+            && edgeAcuity < reference.edgeAcuity * 0.83
+            && regionalDetail < reference.regionalDetail * 0.58
+            && peakDetail < reference.peakDetail * 0.62
+        return diffuseLoss || motionLoss ? rejectedForBlur : self
+    }
+
+    private var rejectedForBlur: FrameQualityEvidence {
+        var result = self
+        result.rejection = .severelyBlurred
+        return result
     }
 }
 
@@ -115,6 +148,8 @@ enum FrameQualityAnalyzer {
             edgeCoverage: metrics.edgeCoverage, informationFraction: metrics.information,
             isSparseGraphic: metrics.dominantRatio > 0.86 && metrics.information < 0.30)
         evidence.edgeAcuity = principal.edgeAcuity
+        evidence.regionalDetail = metrics.regionalDetail
+        evidence.peakDetail = metrics.peakDetail
         evidence.denseTextLayoutScore = denseTextLayoutRisk(in: content)
         evidence.denseTextLayout = evidence.denseTextLayoutScore >= 0.60
         let subjectDetails = subjectRegions.prefix(4).compactMap { region -> (score: Float, pixels: Int)? in
@@ -129,7 +164,7 @@ enum FrameQualityAnalyzer {
             guard rectangle.width >= 24, rectangle.height >= 24,
                   let crop = image.cropping(to: rectangle),
                   let subject = grayPlane(image: crop, maximumEdge: 160) else { return nil }
-            return (measurements(in: subject).focus, subject.width * subject.height)
+            return (focus(in: subject), subject.width * subject.height)
         }
         if let subject = subjectDetails.max(by: { $0.score < $1.score }) {
             evidence.subjectDetailScore = subject.score
@@ -146,13 +181,15 @@ enum FrameQualityAnalyzer {
         let left = max(1, plane.width / 10), right = min(plane.width - 1, plane.width * 95 / 100)
         let lastRow = min(plane.height - 2, plane.height * 78 / 100)
         guard right > left + 16, lastRow > 8 else { return 0 }
-        var rowEnergy = [Float](repeating: 0, count: plane.height)
-        var spans = [Float](repeating: 0, count: plane.height)
-        for y in 0..<plane.height {
+        // The peak scan reads one row beyond its upper bound.
+        var rowEnergy = [Float](repeating: 0, count: lastRow + 1)
+        var spans = [Float](repeating: 0, count: lastRow + 1)
+        for y in 1...lastRow {
             var total: Float = 0
             var first: Int?, last = 0
+            let offset = y * plane.width
             for x in left..<right {
-                let delta = abs(plane.values[y * plane.width + x] - plane.values[y * plane.width + x - 1])
+                let delta = abs(plane.values[offset + x] - plane.values[offset + x - 1])
                 total += delta
                 if delta > 0.08 {
                     if first == nil { first = x }
@@ -196,6 +233,7 @@ enum FrameQualityAnalyzer {
             let y = max(0, min(height - 1, Int(rectangle.minY)))
             let right = max(x + 1, min(width, Int(rectangle.maxX)))
             let bottom = max(y + 1, min(height, Int(rectangle.maxY)))
+            if x == 0, y == 0, right == width, bottom == height { return self }
             var output: [Float] = []
             output.reserveCapacity((right - x) * (bottom - y))
             for row in y..<bottom { output.append(contentsOf: values[(row * width + x)..<(row * width + right)]) }
@@ -225,17 +263,21 @@ enum FrameQualityAnalyzer {
     private static func activeArea(in plane: GrayPlane) -> CGRect {
         let width = plane.width, height = plane.height
         guard width >= 32, height >= 32 else { return CGRect(x: 0, y: 0, width: width, height: height) }
-        func dark(_ values: [Float]) -> Bool {
-            guard let maximum = values.max(), let minimum = values.min() else { return false }
-            return maximum <= 0.025 && maximum - minimum <= 0.012
+        func darkLine(start: Int, step: Int, count: Int) -> Bool {
+            var low: Float = 1, high: Float = 0
+            for offset in 0..<count {
+                let value = plane.values[start + offset * step]
+                low = min(low, value)
+                high = max(high, value)
+                if high > 0.025 || high - low > 0.012 { return false }
+            }
+            return true
         }
         let maxRows = height / 5, maxColumns = width / 5
-        func row(_ y: Int) -> [Float] { Array(plane.values[(y * width)..<((y + 1) * width)]) }
-        func column(_ x: Int) -> [Float] { (0..<height).map { plane.values[$0 * width + x] } }
-        let top = (0..<maxRows).prefix(while: { dark(row($0)) }).count
-        let bottom = (0..<maxRows).prefix(while: { dark(row(height - 1 - $0)) }).count
-        let left = (0..<maxColumns).prefix(while: { dark(column($0)) }).count
-        let right = (0..<maxColumns).prefix(while: { dark(column(width - 1 - $0)) }).count
+        let top = (0..<maxRows).prefix { darkLine(start: $0 * width, step: 1, count: width) }.count
+        let bottom = (0..<maxRows).prefix { darkLine(start: (height - 1 - $0) * width, step: 1, count: width) }.count
+        let left = (0..<maxColumns).prefix { darkLine(start: $0, step: width, count: height) }.count
+        let right = (0..<maxColumns).prefix { darkLine(start: width - 1 - $0, step: width, count: height) }.count
         let vertical = top >= 2 && bottom >= 2 && abs(top - bottom) <= max(2, height / 30)
         let horizontal = left >= 2 && right >= 2 && abs(left - right) <= max(2, width / 30)
         let x = horizontal ? left : 0, y = vertical ? top : 0
@@ -253,6 +295,8 @@ enum FrameQualityAnalyzer {
         let strongEdgeFraction: Float
         let meanGradient: Float
         let gradientBalance: Float
+        let regionalDetail: Float
+        let peakDetail: Float
     }
 
     private static func measurements(in plane: GrayPlane) -> Measurements {
@@ -276,37 +320,89 @@ enum FrameQualityAnalyzer {
         // otherwise a broad blurred ramp can appear to have sharp micro-steps.
         let edgePlane = GrayPlane(width: plane.width, height: plane.height,
             values: convolved(plane, kernel: [1, 2, 1, 2, 4, 2, 1, 2, 1].map { Float($0) / 16 }))
-        let gradients = convolved(edgePlane, kernel: [-1, 0, 1, -2, 0, 2, -1, 0, 1].map { Float($0) / 8 })
-        let vertical = convolved(edgePlane, kernel: [-1, -2, -1, 0, 0, 0, 1, 2, 1].map { Float($0) / 8 })
-        let laplacian = convolved(plane, kernel: [0, -1, 0, -1, 4, -1, 0, -1, 0])
-        let edgeLaplacian = convolved(edgePlane, kernel: [0, -1, 0, -1, 4, -1, 0, -1, 0])
-        var edges = 0, strongEdges = 0, detail: Float = 0, curvature: Float = 0, gradientEnergy: Float = 0
+        var magnitudes = convolved(edgePlane, kernel: [-1, 0, 1, -2, 0, 2, -1, 0, 1].map { Float($0) / 8 })
+        var vertical = convolved(edgePlane, kernel: [-1, -2, -1, 0, 0, 0, 1, 2, 1].map { Float($0) / 8 })
+        var laplacian = convolved(plane, kernel: laplacianKernel)
+        let edgeLaplacian = convolved(edgePlane, kernel: laplacianKernel)
+        let length = vDSP_Length(values.count)
+        var detail: Float = 0, curvature: Float = 0, gradientEnergy: Float = 0
         var horizontalEnergy: Float = 0, verticalEnergy: Float = 0
-        for index in values.indices {
-            let magnitude = abs(gradients[index]) + abs(vertical[index])
+        // Reuse the convolution buffers for the absolute derivatives and
+        // preclip the focus values before accumulating their tile statistics.
+        magnitudes.withUnsafeMutableBufferPointer { horizontal in
+            vertical.withUnsafeMutableBufferPointer { vertical in
+                let horizontalBase = horizontal.baseAddress!
+                let verticalBase = vertical.baseAddress!
+                vDSP_vabs(horizontalBase, 1, horizontalBase, 1, length)
+                vDSP_vabs(verticalBase, 1, verticalBase, 1, length)
+                vDSP_sve(horizontalBase, 1, &horizontalEnergy, length)
+                vDSP_sve(verticalBase, 1, &verticalEnergy, length)
+                vDSP_vadd(horizontalBase, 1, verticalBase, 1, horizontalBase, 1, length)
+                vDSP_sve(horizontalBase, 1, &gradientEnergy, length)
+            }
+        }
+        vDSP_svemg(edgeLaplacian, 1, &curvature, length)
+        laplacian.withUnsafeMutableBufferPointer { buffer in
+            let base = buffer.baseAddress!
+            var low: Float = 0, high: Float = 0.5
+            vDSP_vabs(base, 1, base, 1, length)
+            vDSP_vclip(base, 1, &low, &high, base, 1, length)
+            vDSP_sve(base, 1, &detail, length)
+        }
+        var edges = 0, strongEdges = 0
+        for magnitude in magnitudes {
             if magnitude >= 0.035 { edges += 1 }
             if magnitude >= 0.10 { strongEdges += 1 }
-            gradientEnergy += magnitude
-            horizontalEnergy += abs(gradients[index])
-            verticalEnergy += abs(vertical[index])
-            curvature += abs(edgeLaplacian[index])
-            detail += min(0.5, abs(laplacian[index]))
         }
         let edgeCoverage = Float(edges) / Float(max(1, values.count))
         // Require information across spatial cells, not a single sharp subtitle.
         var informative = 0, cellCount = 0
         let columns = min(8, plane.width), rows = min(8, plane.height)
+        var detailTiles = [Float](repeating: 0, count: 16)
+        var detailSamples = [Int](repeating: 0, count: 16)
         for row in 0..<rows {
             for column in 0..<columns {
                 let x0 = column * plane.width / columns, x1 = (column + 1) * plane.width / columns
                 let y0 = row * plane.height / rows, y1 = (row + 1) * plane.height / rows
                 var low: Float = 1, high: Float = 0
-                for y in y0..<y1 { for x in x0..<x1 { let value = values[y * plane.width + x]; low = min(low, value); high = max(high, value) } }
+                var localDetail: Float = 0
+                for y in y0..<y1 {
+                    let start = y * plane.width + x0
+                    let end = y * plane.width + x1
+                    for index in start..<end {
+                        low = min(low, values[index])
+                        high = max(high, values[index])
+                        localDetail += laplacian[index]
+                    }
+                }
                 if high - low >= 0.045 { informative += 1 }
+                let tile = (row * 4 / rows) * 4 + column * 4 / columns
+                detailTiles[tile] += localDetail
+                detailSamples[tile] += (y1 - y0) * (x1 - x0)
                 cellCount += 1
             }
         }
         let information = Float(informative) / Float(max(1, cellCount))
+        let focus = focus(in: plane, fineDetail: detail)
+        let sortedDetail = zip(detailTiles, detailSamples).compactMap { sum, count in
+            count > 0 ? sum / Float(count) : nil
+        }.sorted()
+        let regionalDetail = sortedDetail[sortedDetail.count * 3 / 4]
+        return Measurements(contrast: contrast, dynamicRange: percentile(0.95) - percentile(0.05),
+            edgeCoverage: edgeCoverage, information: information,
+            dominantRatio: Float(histogram.max() ?? values.count) / Float(max(1, values.count)), focus: focus,
+            edgeAcuity: curvature / max(0.0001, gradientEnergy), strongEdgeFraction: Float(strongEdges) / Float(max(1, edges)),
+            meanGradient: gradientEnergy / Float(max(1, values.count)),
+            gradientBalance: min(horizontalEnergy, verticalEnergy) / max(0.0001, max(horizontalEnergy, verticalEnergy)),
+            regionalDetail: regionalDetail, peakDetail: sortedDetail.last ?? 0)
+    }
+
+    private static let laplacianKernel: [Float] = [0, -1, 0, -1, 4, -1, 0, -1, 0]
+
+    private static func focus(in plane: GrayPlane, fineDetail: Float? = nil) -> Float {
+        let values = plane.values
+        let detail = fineDetail ?? convolved(plane, kernel: laplacianKernel)
+            .reduce(Float(0)) { $0 + min(0.5, abs($1)) }
         let halfWidth = max(1, plane.width / 2), halfHeight = max(1, plane.height / 2)
         var coarseValues = [Float](repeating: 0, count: halfWidth * halfHeight)
         for y in 0..<halfHeight { for x in 0..<halfWidth {
@@ -316,15 +412,9 @@ enum FrameQualityAnalyzer {
                 + values[y1 * plane.width + x0] + values[y1 * plane.width + x1]) * 0.25
         } }
         let coarse = GrayPlane(width: halfWidth, height: halfHeight, values: coarseValues)
-        let coarseLaplacian = convolved(coarse, kernel: [0, -1, 0, -1, 4, -1, 0, -1, 0])
+        let coarseLaplacian = convolved(coarse, kernel: laplacianKernel)
         let coarseDetail = coarseLaplacian.reduce(Float(0)) { $0 + min(0.5, abs($1)) } / Float(max(1, coarseValues.count))
-        let focus = min(1, (detail / Float(max(1, values.count)) * 0.75 + coarseDetail * 0.25) / 0.10)
-        return Measurements(contrast: contrast, dynamicRange: percentile(0.95) - percentile(0.05),
-            edgeCoverage: edgeCoverage, information: information,
-            dominantRatio: Float(histogram.max() ?? values.count) / Float(max(1, values.count)), focus: focus,
-            edgeAcuity: curvature / max(0.0001, gradientEnergy), strongEdgeFraction: Float(strongEdges) / Float(max(1, edges)),
-            meanGradient: gradientEnergy / Float(max(1, values.count)),
-            gradientBalance: min(horizontalEnergy, verticalEnergy) / max(0.0001, max(horizontalEnergy, verticalEnergy)))
+        return min(1, (detail / Float(plane.values.count) * 0.75 + coarseDetail * 0.25) / 0.10)
     }
 
     private static func convolved(_ plane: GrayPlane, kernel: [Float]) -> [Float] {

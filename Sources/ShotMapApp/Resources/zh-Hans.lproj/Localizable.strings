@@ -109,6 +109,7 @@
 "error.unsupportedCodec" = "这台 Mac 无法读取此视频格式。请转为使用 H.264 或 H.265 编码的 MP4 或 MOV。";
 "error.previewStorage" = "存储空间不足或无法写入，已停止处理。请用“另存为”将当前图片保存到其他文件夹。";
 "error.noUsableFrames" = "没有找到足够清晰、明亮的画面。";
+"error.analysisTimedOut" = "选帧长时间没有进展，可以重试这个视频。";
 "error.noExportData" = "无法生成导出图片。";
 "about.menu" = "关于 ShotMap";
 "about.developer" = "开发者";
@@ -184,7 +185,20 @@
 "failureReport.transcoding.badge" = "需要转码";
 "failureReport.showSources" = "在 Finder 中显示";
 "failureReport.transcodingGuide" = "转码说明";
-"app.appearance" = "外观";
+"app.theme" = "主题";
+"app.settings" = "设置";
+"settings.automaticUpdates" = "自动检查更新";
+"settings.general" = "通用";
+"settings.recognition.title" = "帧识别";
+"settings.recognition.level" = "识别等级";
+"settings.recognition.fast" = "快速";
+"settings.recognition.fast.detail" = "保留画质检查。每格都有已核验的画面时，省去一轮补查。部分场景可能漏选。";
+"settings.recognition.standard" = "标准";
+"settings.recognition.standard.detail" = "使用完整的候选搜索流程，兼顾场景覆盖、清晰度与处理时间。";
+"settings.recognition.vision" = "Vision 增强";
+"settings.recognition.vision.detail" = "额外比较时间接近、画面相似的候选帧，帮助减少重复，可能延长生成时间。";
+"settings.recognition.scope" = "各等级都在本机检查画质并识别人物和文字。更改从下一批生成开始生效。";
+"settings.recognition.visionUnavailable" = "Vision 增强需要 macOS 14 或更新版本。";
 "appearance.system" = "跟随设备";
 "appearance.light" = "浅色";
 "appearance.dark" = "深色";
@@ -208,3 +222,5 @@
 "editor.regenerate.short" = "换一批";
 "editor.apply.short" = "保存";
 "language.followSystem" = "跟随系统";
+"settings.recognition.longVideo" = "长片优化";
+"settings.recognition.longVideo.detail" = "加快 10 分钟及以上视频的自动选帧。较短的视频沿用标准选帧。";

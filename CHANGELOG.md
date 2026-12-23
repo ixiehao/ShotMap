@@ -3,6 +3,52 @@
 All notable user-facing changes are recorded here. Stable releases remain
 available on the [GitHub Releases page](https://github.com/ixiehao/ShotMap/releases).
 
+## v0.2.26 — 2026-12-23
+
+### English
+
+Choose a recognition level in **ShotMap → Settings**.
+
+- **Fast** skips an extra search when every slot already has a verified frame.
+- **Standard** is the default and uses the full search to balance coverage, sharpness, and speed.
+- **Long Video** speeds up selection for videos of 10 minutes or longer. It falls back to Standard if it cannot fill the grid.
+- **Vision Enhanced** compares nearby, similar-looking frames to reduce duplicates. It can take longer and requires macOS 14 or later.
+
+Separate Apple Silicon and Intel DMGs for macOS 13 or later. Ad-hoc signed, not notarized.
+
+### 中文
+
+在 **ShotMap → 设置** 中选择帧识别等级。
+
+- **快速**适合快速浏览。每格已有核验画面时，省去一轮补查。
+- **标准（默认）**使用完整搜索，兼顾场景覆盖、清晰度和耗时。
+- **长片优化**加快 10 分钟及以上视频的选帧。画面不足以填满网格时，自动回退到标准档。
+- **Vision 增强**额外比较时间接近、画面相似的帧以减少重复。可能更耗时，需要 macOS 14 或更新版本。
+
+Apple Silicon 和 Intel 独立安装包支持 macOS 13 或更新版本，采用 ad-hoc 签名，未公证。
+
+### 日本語
+
+**ShotMap → 設定**で認識レベルを選べます。
+
+- **高速**では、すべての枠に確認済みのフレームがあれば追加の検索を省きます。
+- **標準（既定）**では全段階の検索を使い、場面の網羅性、鮮明さ、処理時間のバランスを取ります。
+- **長尺優先**では10分以上の動画の選択を高速化し、必要な枚数がそろわなければ標準に切り替えます。
+- **Vision 強化**では時間が近く似たフレームを追加比較し、重複を減らします。処理に時間がかかる場合があり、macOS 14以降が必要です。
+
+macOS 13以降向けのApple Silicon版とIntel版を個別に提供。ad-hoc署名済み、公証なし。
+
+### 한국어
+
+**ShotMap → 설정**에서 인식 수준을 선택할 수 있습니다.
+
+- **빠르게**는 모든 칸에 검증한 프레임이 있으면 추가 검색을 생략합니다.
+- **표준(기본값)**은 전체 검색을 실행해 장면 범위, 선명도, 처리 시간의 균형을 맞춥니다.
+- **긴 영상**은 10분 이상 영상의 프레임 선택을 가속합니다. 필요한 프레임이 부족하면 표준으로 다시 선택합니다.
+- **Vision 향상**은 시간상 가깝고 비슷한 프레임을 추가로 비교해 중복을 줄입니다. 더 오래 걸릴 수 있으며 macOS 14 이상이 필요합니다.
+
+macOS 13 이상용 Apple Silicon 및 Intel DMG를 각각 제공합니다. ad-hoc 서명으로 배포되며 공증은 받지 않았습니다.
+
 ## v0.2.21 — 2026-12-18
 
 ### English

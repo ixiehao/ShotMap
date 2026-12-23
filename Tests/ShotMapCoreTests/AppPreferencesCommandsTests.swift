@@ -3,6 +3,24 @@ import XCTest
 @testable import ShotMapApp
 
 final class AppPreferencesCommandsTests: XCTestCase {
+    func testRecognitionLevelsReadLegacyPreferenceAndRespectAvailability() throws {
+        let suite = "ShotMap.recognition-tests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertEqual(FrameRecognitionLevel.current(in: defaults), .standard)
+        defaults.set(true, forKey: AppPreferenceKey.visionDuplicateReview)
+        XCTAssertEqual(FrameRecognitionLevel.current(in: defaults),
+                       FrameRecognitionLevel.supportsVisionReview ? .vision : .standard)
+        XCTAssertNil(defaults.string(forKey: AppPreferenceKey.frameRecognitionLevel))
+        defaults.set(FrameRecognitionLevel.fast.rawValue, forKey: AppPreferenceKey.frameRecognitionLevel)
+        XCTAssertEqual(FrameRecognitionLevel.current(in: defaults), .fast)
+        XCTAssertEqual(FrameRecognitionLevel.resolve("vision", legacyVisionEnabled: false, supportsVision: false), .standard)
+        XCTAssertEqual(FrameRecognitionLevel.resolve("future", legacyVisionEnabled: true, supportsVision: true), .standard)
+        XCTAssertEqual(FrameRecognitionLevel.fast.optionalRecoveryRounds, 1)
+        XCTAssertEqual(FrameRecognitionLevel.standard.optionalRecoveryRounds, 2)
+        XCTAssertEqual(FrameRecognitionLevel.vision.optionalRecoveryRounds, 2)
+    }
+
     @MainActor
     func testMenuBindingsPreserveExistingPreferencesAndPersistSelections() throws {
         let suite = "ShotMap.menu-tests.\(UUID().uuidString)"
