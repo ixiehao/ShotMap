@@ -819,9 +819,7 @@ final class AutomaticFramePipelineTests: XCTestCase {
         let worker = Task.detached(priority: .userInitiated) {
             defer { signal.finish() }
             try await withTaskCancellationHandler {
-                let request = VNRecognizeTextRequest()
-                request.recognitionLevel = .accurate
-                request.usesLanguageCorrection = false
+                let request = Self.cancellationProbeRequest()
                 request.progressHandler = { _, progress, _ in
                     guard progress > 0 && progress < 1 else { return }
                     signal.yield(ProcessInfo.processInfo.systemUptime)
@@ -836,7 +834,25 @@ final class AutomaticFramePipelineTests: XCTestCase {
         var cancelledAt: Double?
         for await event in started { cancelledAt = event; break }
         guard let cancelledAt else {
-            try await worker.value
+            do {
+                try await worker.value
+            } catch {
+                let failure = error as NSError
+                // Verify the same failure without a progress callback or cancellation bridge.
+                let baselineFailure = await Task.detached(priority: .userInitiated) { () -> NSError? in
+                    do {
+                        let handler = VNImageRequestHandler(cgImage: image, options: [:])
+                        try handler.perform([Self.cancellationProbeRequest()])
+                        return nil
+                    } catch {
+                        return error as NSError
+                    }
+                }.value
+                guard let baselineFailure,
+                      baselineFailure.domain == failure.domain,
+                      baselineFailure.code == failure.code else { throw error }
+                throw XCTSkip("Uncancelled Vision OCR also failed before progress (\(failure.domain), code \(failure.code))")
+            }
             throw XCTSkip("This Vision revision completed without observable intermediate recognition progress")
         }
         do { try await worker.value; XCTFail("Expected cancellation during native recognition") }
@@ -844,6 +860,13 @@ final class AutomaticFramePipelineTests: XCTestCase {
         catch { XCTFail("Expected CancellationError, got \(error)") }
         XCTAssertLessThan(ProcessInfo.processInfo.systemUptime - cancelledAt, 3,
             "Cancellation should not wait through a complete OCR page")
+    }
+
+    private static func cancellationProbeRequest() -> VNRecognizeTextRequest {
+        let request = VNRecognizeTextRequest()
+        request.recognitionLevel = .accurate
+        request.usesLanguageCorrection = false
+        return request
     }
 
     private func detailedTextFailureFixture() throws -> (AutomaticFrameAnalysisState, CGImage) {
