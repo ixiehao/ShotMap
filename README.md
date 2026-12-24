@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-en.png" width="820" alt="ShotMap — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
+
 **macOS app interface in 7 languages:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Included in both installers.
 
 **Which clip should you open?** ShotMap is a free, open-source video contact sheet maker for Mac. Let it suggest representative frames, then use the timeline to choose and keep the highlights you want.

@@ -50,7 +50,7 @@ export function tutorialPages(stylesheet) {
     const imageStem = assets + stem + "-" + language;
     const image = imageStem + ".webp";
     const preview = imageStem + "-1280.webp";
-    const shareAlt = escape(translations[language].overviewAlt);
+    const shareAlt = escape(translations[language].shareAlt);
     const alternates = [...languages.map(id => [htmlLanguage(id), siteURL + route(id, key)]),
       ["x-default", siteURL + route("en", key)]];
     const localeLinks = languages.map(id => `<a href="${root + route(id, key)}" lang="${htmlLanguage(id)}" hreflang="${htmlLanguage(id)}"${id === language ? ' aria-current="page"' : ""}>${languageNames[id]}</a>`).join("\n          ");
@@ -75,8 +75,8 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
     <meta property="og:description" content="${escape(guide.summary)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:locale" content="${{ en: "en_US", zh: "zh_CN", ja: "ja_JP" }[language]}" />
-    <meta property="og:image" content="${websiteShareImage}" />
-    <meta property="og:image:secure_url" content="${websiteShareImage}" />
+    <meta property="og:image" content="${websiteShareImage(language)}" />
+    <meta property="og:image:secure_url" content="${websiteShareImage(language)}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -84,7 +84,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escape(guide.title)}" />
     <meta name="twitter:description" content="${escape(guide.summary)}" />
-    <meta name="twitter:image" content="${websiteShareImage}" />
+    <meta name="twitter:image" content="${websiteShareImage(language)}" />
     <meta name="twitter:image:alt" content="${shareAlt}" />
     <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="${root + stylesheet}" />

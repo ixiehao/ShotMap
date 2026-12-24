@@ -32,6 +32,7 @@ export default {
   "stepThreeTitle": "Export your image",
   "stepThreeText": "Export PNG, JPG or WebP beside the video. Show its filename and timecodes for a quick way back.",
   "overviewAlt": "A ShotMap storyboard generated from Tears of Steel",
+  "shareAlt": "ShotMap — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes.",
   "overviewCaption": "View full size · Nine frames from Tears of Steel with timecodes",
   "precisionEyebrow": "YOU ARE IN CONTROL",
   "precisionTitle": "Keep the exact frames you want.",

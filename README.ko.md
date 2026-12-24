@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-ko.png" width="820" alt="ShotMap — 하이라이트로 영상 찾기, 타임코드가 포함된 9개 프레임의 스토리보드." />
+
 **macOS 앱은 7개 언어를 지원합니다:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. 하나의 설치 파일에 모두 포함되어 있습니다.
 
 **영상이 이렇게 많은데 어떤 파일을 열어야 할까요?** ShotMap은 영상의 프레임을 한 장에 모으는 무료 오픈 소스 Mac 앱입니다. 자동으로 제안된 프레임을 살펴보고 타임라인에서 남길 하이라이트를 직접 고르세요.

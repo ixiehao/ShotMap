@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-fr.png" width="820" alt="ShotMap — Retrouvez vos vidéos par leurs temps forts, sur une planche de neuf images avec codes temporels." />
+
 **L’application macOS est disponible en 7 langues :** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Toutes sont incluses dans un seul téléchargement.
 
 **Quel fichier ouvrir parmi tous ces rushes ?** ShotMap est un outil Mac gratuit et open source qui crée des planches d’images à partir de vos vidéos. Laissez l’application proposer des images représentatives, puis choisissez les meilleurs moments sur la chronologie.

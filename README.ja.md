@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-ja.png" width="820" alt="ShotMap — 見どころから動画を探す。選んだ9コマの一覧画像にタイムコードを表示。" />
+
 **macOS 版は7言語に対応：** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。ひとつのダウンロードにすべて含まれています。
 
 **動画がたくさんあるとき、どれを開けばいい？** ShotMap は、動画のコマを一枚に並べる無料・オープンソースの Mac アプリです。自動で選ばれた候補から始め、タイムラインで残したい見どころのコマを選びます。

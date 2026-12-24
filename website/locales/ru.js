@@ -34,6 +34,7 @@ export default {
   stepThreeTitle: "Сохраните изображение",
   stepThreeText: "Сохраните PNG, JPG или WebP рядом с исходным видео. Добавьте имя файла и таймкоды, чтобы быстро найти нужное место.",
   overviewAlt: "Раскадровка фильма Tears of Steel, созданная в ShotMap",
+  shareAlt: "ShotMap — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами.",
   overviewCaption: "Полный размер · Девять кадров из Tears of Steel с таймкодами",
   precisionEyebrow: "ВЫБОР ЗА ВАМИ",
   precisionTitle: "Оставьте именно те кадры, которые нужны.",

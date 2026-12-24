@@ -122,11 +122,11 @@ function makeStaticPage(language) {
   html = setMeta(html, 'property="og:locale"', copy.locale);
   html = setMeta(html, 'name="twitter:title"', copy.ogTitle);
   html = setMeta(html, 'name="twitter:description"', copy.ogDescription);
-  html = setMeta(html, 'property="og:image"', websiteShareImage);
-  html = setMeta(html, 'property="og:image:secure_url"', websiteShareImage);
-  html = setMeta(html, 'name="twitter:image"', websiteShareImage);
-  html = setMeta(html, 'id="og-image-alt" property="og:image:alt"', copy.overviewAlt);
-  html = setMeta(html, 'id="twitter-image-alt" name="twitter:image:alt"', copy.overviewAlt);
+  html = setMeta(html, 'property="og:image"', websiteShareImage(language));
+  html = setMeta(html, 'property="og:image:secure_url"', websiteShareImage(language));
+  html = setMeta(html, 'name="twitter:image"', websiteShareImage(language));
+  html = setMeta(html, 'id="og-image-alt" property="og:image:alt"', copy.shareAlt);
+  html = setMeta(html, 'id="twitter-image-alt" name="twitter:image:alt"', copy.shareAlt);
   html = html.replace(/(<img[^>]*class="responsive-contact-sheet"[^>]*srcset=")[^"]*(")/,
     "$1" + responsiveWebP("assets/contact-sheet", [480, 720, 1280], prefix) + "$2");
   html = setLink(html, 'id="canonical-url" rel="canonical"', localeURLs[language]);

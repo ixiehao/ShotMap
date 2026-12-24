@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-zh.png" width="820" alt="ShotMap — 通过精华帧快速找到视频，九格分镜图附带时间码。" />
+
 **macOS 应用界面支持七种语言：**English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。一个安装包，全部包含。
 
 **视频太多，该打开哪一段？** ShotMap 是免费开源的 Mac 视频分镜图工具。先自动挑出一组代表画面，再在时间轴上手动选定并保留你认定的精华帧。
