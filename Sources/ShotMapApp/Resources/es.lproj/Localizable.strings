@@ -151,6 +151,7 @@
 "editor.detail" = "Elige fotogramas de la galería o añade uno desde la línea de tiempo. Completa todas las casillas y después aplica y guarda.";
 "editor.preview" = "Vista previa del fotograma";
 "editor.timelineHint" = "Arrastra hasta un momento y suelta para cargar el fotograma";
+"editor.previewWheelHint" = "Desplázate sobre la vista previa para avanzar o retroceder. Mantén pulsada Opción para ajustar con mayor precisión.";
 "editor.loading" = "Leyendo fotograma…";
 "editor.noPreview" = "Elige un momento en la línea de tiempo";
 "editor.apply" = "Aplicar y guardar";

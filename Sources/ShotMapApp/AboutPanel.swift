@@ -31,6 +31,7 @@ struct AboutVersion {
 
 enum AboutLicense: String, CaseIterable, Identifiable {
     case shotMap = "MIT-LICENSE.txt"
+    case mediaPlayback = "MediaPlayback-LICENSE.txt"
     case libwebp = "libwebp-COPYING.txt"
     case libwebpPatents = "libwebp-PATENTS.txt"
     case noto = "NotoSansCJK-OFL-1.1.txt"
@@ -42,6 +43,7 @@ enum AboutLicense: String, CaseIterable, Identifiable {
     func title(in language: AppLanguage) -> String {
         switch self {
         case .shotMap: "ShotMap · MIT"
+        case .mediaPlayback: "MediaPlayback · MIT"
         case .libwebp: "libwebp · BSD"
         case .libwebpPatents: language.text("about.libwebpPatents")
         case .noto: "Noto Sans CJK SC · SIL OFL 1.1"

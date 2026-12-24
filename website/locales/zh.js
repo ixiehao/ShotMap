@@ -35,7 +35,7 @@ export default {
   "overviewCaption": "查看大图 · 《Tears of Steel》的 9 帧画面与时间码",
   "precisionEyebrow": "画面由你决定",
   "precisionTitle": "自动挑选，也能自己选。",
-  "precisionText": "用时间轴和逐帧按钮找到想要的瞬间。智能补选会保留你已选中的画面，再补齐其余帧。",
+  "precisionText": "在手动选帧中，把指针放在视频预览或时间轴缩略图条上，用鼠标滚轮或触控板前进、后退。按住 Option 可细调，画面、播放头和时间码同步更新。",
   "precisionPointOne": "在视频时间轴上查看候选画面",
   "precisionPointTwo": "每次前后移动 1 帧或 5 帧",
   "precisionPointThree": "已选画面按视频时间顺序排列",

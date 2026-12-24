@@ -151,6 +151,7 @@
 "editor.detail" = "候補からコマを選ぶか、タイムラインから追加します。必要な枚数を選んだら、適用して保存します。";
 "editor.preview" = "コマのプレビュー";
 "editor.timelineHint" = "タイムラインを動かし、離すとコマを読み込みます";
+"editor.previewWheelHint" = "プレビュー上でスクロールすると前後に移動します。Option キーを押すと細かく調整できます。";
 "editor.loading" = "コマを読み込み中…";
 "editor.noPreview" = "タイムラインで位置を選んでください";
 "editor.apply" = "適用して保存";

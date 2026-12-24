@@ -151,6 +151,7 @@
 "editor.detail" = "从待选区选择画面，也可通过时间轴添加。选满所需张数后，应用并保存。";
 "editor.preview" = "画面预览";
 "editor.timelineHint" = "拖动时间轴，松开后读取画面";
+"editor.previewWheelHint" = "在预览上滚动可前进或后退。按住 Option 可细调。";
 "editor.loading" = "正在读取画面…";
 "editor.noPreview" = "在时间轴上选择一个位置";
 "editor.apply" = "应用并保存";

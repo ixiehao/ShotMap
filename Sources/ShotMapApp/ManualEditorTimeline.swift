@@ -1,4 +1,5 @@
 import Foundation
+import MediaPlayback
 
 /// One position drives the player, filmstrip, frame nudges and editable field.
 /// Update the numeric value before publishing its text so the field's change
@@ -9,8 +10,7 @@ struct ManualEditorTimeline {
 
     @discardableResult
     mutating func seek(to requestedTime: Double, duration: Double) -> Double {
-        let upperBound = duration.isFinite ? max(0, duration) : 0
-        time = requestedTime.isFinite ? min(max(0, requestedTime), upperBound) : 0
+        time = PlaybackTime.bounded(requestedTime, duration: duration)
         editableText = TimestampFormatter.editableString(for: time)
         return time
     }

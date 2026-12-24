@@ -23,7 +23,7 @@ export default {
   stepThreeTitle: "Exporta el mosaico", stepThreeText: "Exporta un PNG, JPG o WebP junto al vídeo original.",
   overviewAlt: "Mosaico creado con ShotMap a partir de Tears of Steel", overviewCaption: "Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo",
   precisionEyebrow: "TÚ ELIGES LAS IMÁGENES", precisionTitle: "Selección automática. La última palabra es tuya.",
-  precisionText: "Encuentra el momento en la línea de tiempo y ajusta fotograma a fotograma. La selección automática conserva tus elecciones y completa los espacios restantes.",
+  precisionText: "Desplázate sobre la vista previa o la tira de miniaturas para encontrar un fotograma. Mantén pulsada Opción para ajustar con más precisión. La vista previa, el cabezal y el código de tiempo se mantienen sincronizados.",
   precisionPointOne: "Consulta los fotogramas en la línea de tiempo", precisionPointTwo: "Avanza o retrocede 1 o 5 fotogramas", precisionPointThree: "Los fotogramas elegidos siguen el orden del vídeo",
   manualCaption: "Selección manual de fotogramas",
   capabilitiesEyebrow: "UN MOSAICO A TU MEDIDA", capabilitiesTitle: "Los ajustes que necesitas, sin complicaciones.",

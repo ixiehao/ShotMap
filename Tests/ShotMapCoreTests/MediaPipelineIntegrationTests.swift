@@ -354,6 +354,17 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         XCTAssertFalse(playback.isPlaying)
         XCTAssertEqual(playback.currentTime, pausedAt, accuracy: 0.01)
 
+        let target = duration - 0.8
+        playback.play(from: 0.25, duration: duration)
+        playback.seek(to: target, tolerance: 0.16)
+        playback.seek(to: target)
+        let seekDeadline = ContinuousClock.now + .seconds(5)
+        while !(abs(playback.player.currentTime().seconds - target) <= 0.01), ContinuousClock.now < seekDeadline {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTAssertEqual(playback.player.currentTime().seconds, target, accuracy: 0.01)
+        XCTAssertEqual(playback.player.rate, 0, "The superseded request to play must not restart the preview")
+
         playback.play(from: duration - 0.3, duration: duration)
         let endDeadline = ContinuousClock.now + .seconds(5)
         while playback.endCount == 0, ContinuousClock.now < endDeadline {

@@ -3,6 +3,26 @@
 All notable user-facing changes are recorded here. Stable releases remain
 available on the [GitHub Releases page](https://github.com/ixiehao/ShotMap/releases).
 
+## v0.2.27 — 2026-12-24
+
+### English
+
+- Use the mouse wheel or trackpad over the video preview or timeline filmstrip to seek. Hold Option for finer control. The video preview, playhead and timecode stay in sync.
+
+### 中文
+
+- 在视频预览或时间轴缩略图条上，用鼠标滚轮或触控板前进、后退，按住 Option 可细调。画面、播放头和时间码同步更新。
+
+### 日本語
+
+- 動画プレビューやタイムラインのサムネイル列をマウスホイールやトラックパッドでスクロールして移動できます。Option キーを押すと細かく調整でき、映像・再生ヘッド・タイムコードが連動します。
+
+### 한국어
+
+- 동영상 미리보기나 타임라인 썸네일 위에서 마우스 휠 또는 트랙패드로 앞뒤로 이동합니다. Option 키를 누르면 미세 조정할 수 있으며, 영상과 재생 헤드, 타임코드가 함께 바뀝니다.
+
+macOS 13 or later. Separate Apple Silicon and Intel DMGs. Ad-hoc signed, not notarized.
+
 ## v0.2.26 — 2026-12-23
 
 ### English

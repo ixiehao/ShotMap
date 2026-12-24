@@ -35,7 +35,7 @@ export default {
   "overviewCaption": "View full size · Nine frames from Tears of Steel with timecodes",
   "precisionEyebrow": "YOU ARE IN CONTROL",
   "precisionTitle": "Start with automatic picks. Keep the final say.",
-  "precisionText": "Use the timeline and frame steps to find the moment you want. Smart Select keeps the frames you have selected and fills the remaining slots.",
+  "precisionText": "In the Manual Frame Editor, scroll over the video preview or timeline filmstrip to find a frame. Hold Option to move more precisely. The video preview, playhead and timecode stay in sync.",
   "precisionPointOne": "See candidates on a video timeline",
   "precisionPointTwo": "Move by 1 or 5 frames at a time",
   "precisionPointThree": "Selected frames follow the video’s timeline",

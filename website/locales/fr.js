@@ -23,7 +23,7 @@ export default {
   stepThreeTitle: "Exportez la planche", stepThreeText: "Exportez un PNG, JPG ou WebP dans le dossier de la vidéo.",
   overviewAlt: "Planche d’images créée par ShotMap à partir de Tears of Steel", overviewCaption: "Voir en taille réelle · Neuf images de Tears of Steel avec leurs timecodes",
   precisionEyebrow: "À VOUS DE CHOISIR", precisionTitle: "La sélection est automatique. Le choix reste le vôtre.",
-  precisionText: "Trouvez le bon moment avec la chronologie et le déplacement image par image. La sélection automatique conserve vos choix et complète les emplacements restants.",
+  precisionText: "Faites défiler l’aperçu vidéo ou la bande de vignettes pour trouver une image. Maintenez Option pour affiner le déplacement. L’aperçu, la tête de lecture et le timecode restent synchronisés.",
   precisionPointOne: "Repérez les images sur la chronologie", precisionPointTwo: "Avancez ou reculez de 1 ou 5 images", precisionPointThree: "Les images choisies suivent l’ordre de la vidéo",
   manualCaption: "Choix manuel des images",
   capabilitiesEyebrow: "UNE PLANCHE À VOTRE GOÛT", capabilitiesTitle: "Les réglages utiles, tout simplement.",

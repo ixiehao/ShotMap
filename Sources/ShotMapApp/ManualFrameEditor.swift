@@ -1,5 +1,6 @@
 import AppKit
 @preconcurrency import AVFoundation
+import MediaPlayback
 import SwiftUI
 
 /// A hosted editor window does not automatically receive the parent SwiftUI
@@ -22,6 +23,17 @@ struct ManualFrameEditor: View {
         let frameID: Int
         let token = UUID()
     }
+
+    private enum PreviewScrubSource: Equatable {
+        case timeline
+        case wheel(PreviewWheelSurface)
+    }
+
+    private enum PreviewWheelSurface {
+        case video
+        case filmstrip
+    }
+
     @Environment(\.displayScale) private var displayScale
     @ObservedObject var model: StoryboardViewModel
     let sourceURL: URL
@@ -55,7 +67,7 @@ struct ManualFrameEditor: View {
     @State private var selectedFrameRefinementToken: UUID?
     @State private var operationError = ""
     @StateObject private var playback = ManualVideoPlayback()
-    @State private var isScrubbingPreview = false
+    @State private var previewScrubSource: PreviewScrubSource?
     @State private var nextManualFrameID = 1_000_000
     @State private var previewFrameStep = 1.0 / 30.0
 
@@ -128,8 +140,13 @@ struct ManualFrameEditor: View {
             // batch was paused may require a larger pool once it finishes.
             if !processing { updateCandidateCapacityForCurrentGrid() }
         }
+        .onChange(of: isApplyingSelection) { applying in
+            if applying, let source = previewScrubSource, case .wheel = source {
+                finishPreviewScrub(source)
+            }
+        }
         .onChange(of: playback.currentTime) { time in
-            guard playback.isPlaying, !isScrubbingPreview else { return }
+            guard playback.isPlaying, previewScrubSource == nil else { return }
             timeline.seek(to: time, duration: safeDuration)
         }
         .onChange(of: playback.endCount) { _ in
@@ -379,7 +396,7 @@ struct ManualFrameEditor: View {
     private var previewMonitor: some View {
         ZStack {
             ManualVideoPlayerView(player: playback.player, fillColor: NSColor(mediaWell))
-            if let previewFrame, !isScrubbingPreview, !playback.isPlaying {
+            if let previewFrame, previewScrubSource == nil, !isLoadingPreviewFrame, !playback.isPlaying {
                 FrameThumbnailImage(frame: previewFrame, maximumPixelSize: 1_100)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(mediaWell)
@@ -395,6 +412,12 @@ struct ManualFrameEditor: View {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .strokeBorder(editorDivider, lineWidth: hairline)
         }
+        .playbackWheelSeek(
+            isEnabled: canScrubPreviewByWheel,
+            onMove: { scrubPreviewByWheel($0, over: .video) },
+            onEnd: { finishPreviewScrub(.wheel(.video)) }
+        )
+        .help(t("editor.previewWheelHint"))
     }
 
     private var timelineControlDeck: some View {
@@ -499,7 +522,8 @@ struct ManualFrameEditor: View {
                 .padding(.horizontal, 12)
         }
         .buttonStyle(ManualFrameEditorActionButtonStyle(role: .toolbarPrimary))
-        .disabled((!playback.isPlaying && (previewFrame == nil || isLoadingPreviewFrame)) || isRefiningCurrentFrame || isApplyingSelection)
+        .disabled(previewScrubSource != nil || (!playback.isPlaying && (previewFrame == nil || isLoadingPreviewFrame))
+            || isRefiningCurrentFrame || isApplyingSelection)
         .help(t("editor.addCurrentFrame"))
         .accessibilityLabel(t("editor.addCurrentFrame"))
         .accessibilityIdentifier("manual-frame-add-current")
@@ -578,6 +602,12 @@ struct ManualFrameEditor: View {
         }
         .frame(minHeight: 62)
         .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+        .playbackWheelSeek(
+            isEnabled: canScrubPreviewByWheel,
+            onMove: { scrubPreviewByWheel($0, over: .filmstrip) },
+            onEnd: { finishPreviewScrub(.wheel(.filmstrip)) }
+        )
+        .help(t("editor.previewWheelHint"))
     }
 
     /// A custom scrubber shares its exact coordinate system with the blue
@@ -612,7 +642,7 @@ struct ManualFrameEditor: View {
                         updateTimelineScrub(location: value.location.x, width: proxy.size.width)
                     }
                     .onEnded { _ in
-                        finishTimelineScrub()
+                        finishPreviewScrub(.timeline)
                     }
             )
         }
@@ -640,18 +670,19 @@ struct ManualFrameEditor: View {
     private func updateTimelineScrub(location: CGFloat, width: CGFloat) {
         guard width > 0 else { return }
         let target = ManualTimelineGeometry.time(at: location, duration: safeDuration, width: width)
-        if !isScrubbingPreview {
-            isScrubbingPreview = true
-            previewCaptureTask?.cancel()
-        }
-        timeline.seek(to: target, duration: safeDuration)
-        scrubVideoPreview(to: target)
+        scrubVideoPreview(to: target, source: .timeline)
     }
 
-    private func finishTimelineScrub() {
-        guard isScrubbingPreview else { return }
-        isScrubbingPreview = false
-        seekVideoPreview(to: timeline.time)
+    private var canScrubPreviewByWheel: Bool {
+        playback.hasObservers && !isApplyingSelection && previewScrubSource != .timeline
+    }
+
+    private func scrubPreviewByWheel(_ offset: TimeInterval, over surface: PreviewWheelSurface) {
+        guard canScrubPreviewByWheel else { return }
+        let anchor = playback.isPlaying ? playback.positionForSeek : timeline.time
+        let target = PlaybackTime.bounded(anchor + offset, duration: safeDuration)
+        guard target != anchor else { return }
+        scrubVideoPreview(to: target, source: .wheel(surface))
     }
 
     /// Candidate ordering can change when a user manually adds a frame. The
@@ -726,7 +757,7 @@ struct ManualFrameEditor: View {
             previewCaptureTask?.cancel()
             isLoadingPreviewFrame = false
             previewFrame = nil
-            isScrubbingPreview = false
+            previewScrubSource = nil
             let time = playback.play(from: timeline.time, duration: safeDuration)
             timeline.seek(to: time, duration: safeDuration)
         }
@@ -746,38 +777,31 @@ struct ManualFrameEditor: View {
     }
 
     private func nudgePreview(by offset: Double) {
-        let target = min(max(0, timeline.time + offset), safeDuration)
+        let target = PlaybackTime.bounded(timeline.time + offset, duration: safeDuration)
         if abs(target - timeline.time) < 0.000_01 { return }
         seekVideoPreview(to: target)
     }
 
     private func seekVideoPreview(to time: Double) {
         let clampedTime = timeline.seek(to: time, duration: safeDuration)
-        isScrubbingPreview = false
+        previewScrubSource = nil
         playback.seek(to: clampedTime)
         requestPreviewFrame(at: clampedTime)
     }
 
-    /// While the thumb moves, let AVFoundation use a nearby decodable frame.
-    /// The expensive exact still-image decode is deferred until release.
-    private func scrubVideoPreview(to time: Double) {
-        let clampedTime = min(max(0, time), safeDuration)
-        timeline.editableText = TimestampFormatter.editableString(for: clampedTime)
+    /// During drag or scroll, use a nearby decodable frame. Capture an exact
+    /// still only after the gesture settles.
+    private func scrubVideoPreview(to time: Double, source: PreviewScrubSource) {
+        previewScrubSource = source
+        let clampedTime = timeline.seek(to: time, duration: safeDuration)
         previewCaptureTask?.cancel()
         isLoadingPreviewFrame = false
         playback.seek(to: clampedTime, tolerance: 0.16)
     }
 
-    private func finishPreviewScrub(_ isEditing: Bool) {
-        if isEditing {
-            isScrubbingPreview = true
-            previewCaptureTask?.cancel()
-        } else {
-            guard isScrubbingPreview else { return }
-            isScrubbingPreview = false
-            // One exact seek and one still decode after the drag—not dozens.
-            seekVideoPreview(to: timeline.time)
-        }
+    private func finishPreviewScrub(_ source: PreviewScrubSource) {
+        guard previewScrubSource == source else { return }
+        seekVideoPreview(to: timeline.time)
     }
 
     private func applyEditablePreviewTime() {
@@ -785,8 +809,7 @@ struct ManualFrameEditor: View {
             timeline.editableText = TimestampFormatter.editableString(for: timeline.time)
             return
         }
-        let clampedTime = min(max(0, requestedTime), safeDuration)
-        seekVideoPreview(to: clampedTime)
+        seekVideoPreview(to: requestedTime)
     }
 
     private func updateTimelineFromCompleteTimeText(_ text: String) {
@@ -795,7 +818,7 @@ struct ManualFrameEditor: View {
         guard text != TimestampFormatter.editableString(for: timeline.time),
               let requestedTime = TimestampFormatter.editableSeconds(from: text),
               isCompleteTimestamp(text) else { return }
-        seekVideoPreview(to: min(max(0, requestedTime), safeDuration))
+        seekVideoPreview(to: requestedTime)
     }
 
     private func isCompleteTimestamp(_ text: String) -> Bool {
@@ -831,7 +854,7 @@ struct ManualFrameEditor: View {
     }
 
     private func addCurrentFrame() {
-        guard !isRefiningCurrentFrame, !isApplyingSelection else { return }
+        guard previewScrubSource == nil, !isRefiningCurrentFrame, !isApplyingSelection else { return }
         if playback.isPlaying {
             timeline.seek(to: playback.pause(), duration: safeDuration)
             requestPreviewFrame(at: timeline.time, addAfterCapture: true)
@@ -1027,6 +1050,7 @@ struct ManualFrameEditor: View {
     }
 
     private func cancelBackgroundWork() {
+        previewScrubSource = nil
         captureToken = UUID()
         candidateSamplingTask?.cancel()
         candidatePresentationTask?.cancel()

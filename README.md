@@ -41,7 +41,7 @@ Compare the contact sheets from a batch of clips to decide which files to open. 
 ## Choose the frames and layout that work for you
 
 - **Automatic selection to get you started:** prioritises clear, varied frames while aiming to reduce black, blurry, and near-duplicate shots.
-- **The final choice is yours:** use the player, timeline, and frame steps to find a moment. Smart Select keeps your selected frames and fills the remaining slots.
+- **The final choice is yours:** scroll over the video preview or timeline filmstrip with your mouse or trackpad to find a frame. Hold Option for finer movements. Smart Select keeps your selected frames and fills the remaining slots.
 - **Organise several videos at once:** batch processing, progress previews, and a pause after the current video help you work through a collection.
 - **Images you can open and share:** export PNG, JPG, or WebP, with optional filenames and timecodes to help you return to the source.
 - **A layout that fits your footage:** choose 3 × 3 to 8 × 8 grids, aspect ratio, image width, and background colour.

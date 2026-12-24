@@ -151,6 +151,7 @@
 "editor.detail" = "Choisissez des images dans la galerie ou ajoutez-en depuis la chronologie. Remplissez toutes les cases, puis appliquez et enregistrez.";
 "editor.preview" = "Aperçu de l’image";
 "editor.timelineHint" = "Déplacez le curseur, puis relâchez pour afficher l’image";
+"editor.previewWheelHint" = "Faites défiler sur l’aperçu pour avancer ou reculer. Maintenez Option pour affiner le déplacement.";
 "editor.loading" = "Lecture de l’image…";
 "editor.noPreview" = "Choisissez un instant sur la chronologie";
 "editor.apply" = "Appliquer et enregistrer";

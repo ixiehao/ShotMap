@@ -22,7 +22,7 @@ export default {
   stepThreeTitle: "이미지 저장", stepThreeText: "원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요.",
   overviewAlt: "ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드", overviewCaption: "원본 크기로 보기 · 타임코드가 표시된 Tears of Steel의 아홉 장면",
   precisionEyebrow: "원하는 장면을 직접 선택", precisionTitle: "자동으로 고르고, 마지막은 직접 결정하세요.",
-  precisionText: "타임라인과 프레임 이동 버튼으로 원하는 순간을 찾으세요. 자동 선택은 이미 고른 프레임을 유지하고 나머지 자리를 채웁니다.",
+  precisionText: "동영상 미리보기나 타임라인 썸네일에서 스크롤해 원하는 프레임을 찾으세요. Option 키를 누르면 미세 조정할 수 있고, 영상과 재생 헤드, 타임코드가 함께 바뀝니다.",
   precisionPointOne: "타임라인에서 후보 프레임 확인", precisionPointTwo: "1프레임 또는 5프레임씩 앞뒤로 이동", precisionPointThree: "선택한 프레임을 동영상 시간순으로 표시", manualCaption: "프레임 직접 선택",
   capabilitiesEyebrow: "필요한 대로 꾸미세요", capabilitiesTitle: "자주 쓰는 설정을 간편하게.",
   featureOneTitle: "격자 크기", featureOneText: "담고 싶은 장면 수에 맞춰 3 × 3부터 8 × 8까지 선택하세요.",

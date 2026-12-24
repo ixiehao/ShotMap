@@ -22,7 +22,7 @@ export default {
   stepThreeTitle: "画像に保存", stepThreeText: "元動画と同じフォルダにPNG・JPG・WebPで保存します。",
   overviewAlt: "ShotMapでTears of Steelの場面を一枚にまとめた画像", overviewCaption: "原寸で見る · Tears of Steel の9コマとタイムコード",
   precisionEyebrow: "好きな場面を選べます", precisionTitle: "自動で選んで、最後は自分で決める。",
-  precisionText: "タイムラインとコマ送りで好みの瞬間を探せます。自動選択で追加するときも、すでに選んだコマは残したまま、残りを補います。",
+  precisionText: "動画プレビューやタイムラインのサムネイル列をスクロールして、好みのコマを探せます。Option キーで細かく調整でき、映像・再生ヘッド・タイムコードが連動します。",
   precisionPointOne: "タイムラインで候補のコマを確認", precisionPointTwo: "1コマまたは5コマずつ前後に移動", precisionPointThree: "選んだコマを動画の時間順に表示", manualCaption: "手動コマ選択",
   capabilitiesEyebrow: "用途に合わせて調整", capabilitiesTitle: "よく使う設定を、シンプルに。",
   featureOneTitle: "グリッドサイズ", featureOneText: "載せたい場面の数に合わせて、3 × 3から8 × 8を選べます。",

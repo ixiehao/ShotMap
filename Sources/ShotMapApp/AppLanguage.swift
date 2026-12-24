@@ -84,7 +84,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
         "update.menu.check", "update.check.failed.title", "update.check.failed.detail", "update.check.current.title", "update.check.current.detail", "button.downloadUpdate", "editor.title", "editor.detail", "editor.preview", "editor.timelineHint", "editor.loading",
         "editor.noPreview", "editor.apply", "editor.timeline", "editor.addCurrentFrame.short", "editor.smartSelect.short", "editor.regenerate.short", "editor.apply.short",
         "editor.cancel", "editor.selectionCount", "editor.smartSelect", "editor.regenerate", "editor.videoPreview",
-        "editor.videoPreviewDetail", "editor.playPreview", "editor.pausePreview", "editor.addCurrentFrame", "editor.candidates",
+        "editor.videoPreviewDetail", "editor.previewWheelHint", "editor.playPreview", "editor.pausePreview", "editor.addCurrentFrame", "editor.candidates",
         "editor.timeField", "editor.backTenFrames", "editor.previousFrame", "editor.nextFrame", "editor.forwardTenFrames",
         "editor.backFiveFrames", "editor.backOneFrame", "editor.forwardOneFrame", "editor.forwardFiveFrames", "editor.frameUnit.short",
         "editor.selectedFrameMarker", "editor.selectedFrameMarkers",
