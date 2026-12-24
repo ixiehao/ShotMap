@@ -1,12 +1,12 @@
 # ShotMap — Mosaicos de vídeo para Mac
 
-> Reúne las escenas de un vídeo en una imagen en tu Mac. Selección automática, ajuste manual, procesamiento por lotes y exportación local PNG, JPG o WebP. Gratis y de código abierto.
+> Encuentra el vídeo adecuado a partir de sus mejores momentos. Elige los fotogramas y exporta un mosaico por vídeo, con nombre de archivo y códigos de tiempo opcionales.
 
 <https://ixiehao.github.io/ShotMap/es/>
 
-## Las escenas de tu vídeo, en una sola imagen.
+## ¿Demasiados vídeos? Mira sus mejores momentos.
 
-Selección automática, ajuste manual y procesamiento por lotes. Revisa con más facilidad grabaciones familiares, viajes y material de edición.
+Empieza con la selección automática, elige los fotogramas que quieres conservar y guarda un mosaico por vídeo para saber de un vistazo cuál abrir.
 
 [Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
@@ -38,13 +38,13 @@ Cambia de idioma en la app sin reiniciarla.
 
 Las imágenes de demostración usan [Tears of Steel](https://mango.blender.org/) (2012), de Blender Foundation / Blender Institute, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-### ¿Mucho material de edición? Mira los mosaicos antes de abrir un clip.
+### Del fotograma elegido al vídeo original.
 
 1. #### Añade tus vídeos Arrastra varios clips para crear un mosaico por vídeo.
 
-2. #### Revisa las imágenes Empieza con la selección automática y después sustituye o ajusta cualquier fotograma.
+2. #### Elige los mejores momentos Empieza con la selección automática y usa la línea de tiempo para conservar o cambiar cada fotograma.
 
-3. #### Exporta el mosaico Exporta un PNG, JPG o WebP junto al vídeo original.
+3. #### Exporta el mosaico Exporta PNG, JPG o WebP junto al vídeo. Añade el nombre y los códigos de tiempo para volver al momento original.
 
 [ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp)
 
@@ -52,7 +52,7 @@ Espacio de trabajo de ShotMap
 
 TÚ ELIGES LAS IMÁGENES
 
-### Selección automática. La última palabra es tuya.
+### Conserva el fotograma exacto que quieres.
 
 Desplázate sobre la vista previa o la tira de miniaturas para encontrar un fotograma. Mantén pulsada Opción para ajustar con más precisión. La vista previa, el cabezal y el código de tiempo se mantienen sincronizados.
 
@@ -119,5 +119,7 @@ Por defecto, en la carpeta del vídeo original. Usa Guardar como para elegir otr
 Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete idiomas.
 
 [Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Ver en GitHub](https://github.com/ixiehao/ShotMap)
+
+Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versiones](https://github.com/ixiehao/ShotMap/releases) [Comentarios](https://github.com/ixiehao/ShotMap/issues/new/choose)

@@ -1,12 +1,12 @@
 # ShotMap｜Mac 视频截图拼图工具
 
-> 从视频自动选取画面，拼成一张带时间码的截图网格。支持时间轴手动换帧、批量处理和 PNG、JPG、WebP 导出。免费开源，在 Mac 本机运行。
+> 先看精华帧，再找原视频。自动选帧后可在时间轴手动标记想保留的画面，导出可带文件名与时间码的分镜图。免费开源，适用于 Mac。
 
 <https://ixiehao.github.io/ShotMap/zh/>
 
-## 视频截图， 拼成一张图。
+## 视频太多？ 先看精华帧。
 
-拖入视频，自动挑选画面并排成网格。可在时间轴上手动换帧，也能批量把拼图存到原视频旁。
+先自动选出代表画面，再手动标记你想保留的精华帧。每段视频做成一张分镜图，翻一眼就知道该打开哪段。
 
 [由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
@@ -38,13 +38,13 @@ macOS 版内置七种语言。
 
 演示图片使用 [《Tears of Steel》](https://mango.blender.org/)（2012），由 Blender Foundation / Blender Institute 制作，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。
 
-### 一堆剪辑素材，先看截图拼图再决定打开哪段
+### 从选定精华帧到找回原视频。
 
 1. #### 添加视频 一次拖入多段素材，每段视频生成一张截图拼图。
 
-2. #### 查看并微调 先自动选出一组画面，再按需替换、逐帧微调。
+2. #### 选定精华帧 先自动取帧，再在时间轴上替换画面，留下想保留的精华瞬间。
 
-3. #### 导出分镜图 导出 PNG、JPG 或 WebP，默认保存在原视频旁。
+3. #### 导出分镜图 导出 PNG、JPG 或 WebP 到原片旁，可加文件名和时间码，方便找回原视频的位置。
 
 [ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp)
 
@@ -52,7 +52,7 @@ ShotMap 中文工作区
 
 画面由你决定
 
-### 自动挑选，也能自己选。
+### 哪一帧最重要，由你选。
 
 在手动选帧中，把指针放在视频预览或时间轴缩略图条上，用鼠标滚轮或触控板前进、后退。按住 Option 可细调，画面、播放头和时间码同步更新。
 
@@ -129,5 +129,7 @@ ShotMap 中文工作区
 从第一张分镜图开始整理视频。免费开源，内置七种语言。
 
 [下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [在 GitHub 查看](https://github.com/ixiehao/ShotMap)
+
+想给原视频里的片段加标签，之后按标签或画面查找？用 [Video Locator](https://ixiehao.github.io/VideoLocator/zh/) 管理私人素材库。
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [版本发布](https://github.com/ixiehao/ShotMap/releases) [反馈](https://github.com/ixiehao/ShotMap/issues/new/choose)

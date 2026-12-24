@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source." />
+    <meta name="description" content="Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac." />
     <meta name="author" content="ixiehao" />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="theme-color" content="#f7f9fc" />
@@ -26,8 +26,8 @@
     <meta property="og:locale:alternate" content="es_ES" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="ko_KR" />
-    <meta property="og:title" content="ShotMap — Video Contact Sheet Maker for Mac" />
-    <meta property="og:description" content="Turn each video into a grid of screenshots. Pick frames automatically, refine them on a timeline, and export a PNG, JPG or WebP on your Mac." />
+    <meta property="og:title" content="ShotMap — Too many clips? Scan the highlights." />
+    <meta property="og:description" content="Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac." />
     <meta property="og:image" content="https://ixiehao.github.io/ShotMap/assets/shotmap-share.png" />
     <meta property="og:image:secure_url" content="https://ixiehao.github.io/ShotMap/assets/shotmap-share.png" />
     <meta property="og:image:type" content="image/png" />
@@ -35,8 +35,8 @@
     <meta property="og:image:height" content="630" />
     <meta id="og-image-alt" property="og:image:alt" content="A ShotMap storyboard generated from Tears of Steel" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ShotMap — Video Contact Sheet Maker for Mac" />
-    <meta name="twitter:description" content="Turn each video into a grid of screenshots. Pick frames automatically, refine them on a timeline, and export a PNG, JPG or WebP on your Mac." />
+    <meta name="twitter:title" content="ShotMap — Too many clips? Scan the highlights." />
+    <meta name="twitter:description" content="Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac." />
     <meta name="twitter:image" content="https://ixiehao.github.io/ShotMap/assets/shotmap-share.png" />
     <meta id="twitter-image-alt" name="twitter:image:alt" content="A ShotMap storyboard generated from Tears of Steel" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261101-release017" />
@@ -45,7 +45,7 @@
     <link rel="apple-touch-icon" href="assets/app-icon.png?v=20261101-release017" />
     <link rel="stylesheet" href="styles.css?v=3ed7e1bd1065" />
     <script id="software-schema" type="application/ld+json">
-      {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.27","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/","description":"Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-en-1280.webp","featureList":"Batch video storyboards; automatic frame selection; manual frame control; PNG, JPG and WebP export; optional filenames and timecodes; local processing; seven interface languages","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
+      {"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://ixiehao.github.io/ShotMap/#software","name":"ShotMap","softwareVersion":"0.2.27","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13 or later","url":"https://ixiehao.github.io/ShotMap/","description":"Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac.","downloadUrl":"https://github.com/ixiehao/ShotMap/releases/latest","screenshot":"https://ixiehao.github.io/ShotMap/assets/workspace-en-1280.webp","featureList":"Batch video storyboards; automatic frame selection; manual frame control; PNG, JPG and WebP export; optional filenames and timecodes; local processing; seven interface languages","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"ixiehao","url":"https://github.com/ixiehao"},"codeRepository":"https://github.com/ixiehao/ShotMap","license":"https://opensource.org/license/mit","inLanguage":["en","zh-Hans","fr","ru","es","ja","ko"]}
     </script>
     <script id="faq-schema" type="application/ld+json">
       {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an account to use ShotMap?","acceptedAnswer":{"@type":"Answer","text":"No. Download the app and start making storyboards on your Mac."}},{"@type":"Question","name":"Which Macs are supported?","acceptedAnswer":{"@type":"Answer","text":"ShotMap supports macOS 13 or later. Choose the Apple Silicon (M-series) or Intel installer on the release page."}},{"@type":"Question","name":"Can I replace a frame myself?","acceptedAnswer":{"@type":"Answer","text":"Yes. Smart Select is a starting point; the Manual Frame Editor lets you choose the final frames."}},{"@type":"Question","name":"Where are storyboard images saved?","acceptedAnswer":{"@type":"Answer","text":"By default, beside the source video. Use Save As to choose another location."}}]}
@@ -90,8 +90,8 @@
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title" data-i18n-html="heroTitle">Video Contact Sheet<br />Maker for Mac</h1>
-          <p class="hero-summary" data-i18n="heroSummary">Turn each clip into one grid of screenshots. Choose frames automatically or swap them on the timeline, then save each grid beside its video.</p>
+          <h1 id="hero-title" data-i18n-html="heroTitle">Too many clips?<br />Scan the highlights.</h1>
+          <p class="hero-summary" data-i18n="heroSummary">Start with automatically selected frames, then choose the highlights you want to keep. Save a contact sheet for each video and spot the clip you need at a glance.</p>
         </div>
         <figure class="product-shot hero-shot">
           <a class="shot-link" href="assets/tears-of-steel-storyboard.webp"><img class="responsive-contact-sheet" src="assets/contact-sheet-1280.webp" srcset="assets/contact-sheet-480.webp 480w, assets/contact-sheet-720.webp 720w, assets/contact-sheet-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 880px) calc(100vw - 80px), (max-width: 980px) 800px, (max-width: 1040px) 520px, (max-width: 1264px) calc(57.5vw - 78px), 650px" width="1280" height="576" fetchpriority="high" decoding="async" alt="A ShotMap storyboard generated from Tears of Steel" data-i18n-alt="overviewAlt" /></a>
@@ -117,13 +117,13 @@
 
       <section id="how-it-works" class="section shell workflow" aria-labelledby="workflow-title">
         <div class="section-heading">
-          <h2 id="workflow-title" data-i18n="workflowTitle">Lots of footage? Preview the contact sheets before opening a clip.</h2>
+          <h2 id="workflow-title" data-i18n="workflowTitle">From selected frames to a video you can find again.</h2>
         </div>
         <div class="workflow-layout">
           <ol class="steps">
             <li><h3 data-i18n="stepOneTitle">Add your videos</h3><p data-i18n="stepOneText">Drop in a batch of clips to make one contact sheet per video.</p></li>
-            <li><h3 data-i18n="stepTwoTitle">Review the storyboard</h3><p data-i18n="stepTwoText">Start with automatic selection, then replace or fine-tune any frame.</p></li>
-            <li><h3 data-i18n="stepThreeTitle">Export your image</h3><p data-i18n="stepThreeText">Export a PNG, JPG or WebP beside the source video.</p></li>
+            <li><h3 data-i18n="stepTwoTitle">Pick your highlights</h3><p data-i18n="stepTwoText">Start with automatic picks. Use the timeline to swap a frame or keep the moment you chose.</p></li>
+            <li><h3 data-i18n="stepThreeTitle">Export your image</h3><p data-i18n="stepThreeText">Export PNG, JPG or WebP beside the video. Show its filename and timecodes for a quick way back.</p></li>
           </ol>
           <figure class="product-shot overview-shot">
             <a class="shot-link" data-visual="localized-product" href="assets/workspace-en.webp"><img class="localized-product" src="assets/workspace-en-1280.webp" srcset="assets/workspace-en-720.webp 720w, assets/workspace-en-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1264px) calc(100vw - 80px), 1184px" width="1280" height="804" loading="lazy" decoding="async" alt="ShotMap workspace showing the video queue, storyboard preview, and settings panel" /></a>
@@ -135,7 +135,7 @@
       <section class="section shell precision" aria-labelledby="precision-title">
         <div class="precision-copy">
           <p class="eyebrow" data-i18n="precisionEyebrow">YOU ARE IN CONTROL</p>
-          <h2 id="precision-title" data-i18n="precisionTitle">Start with automatic picks. Keep the final say.</h2>
+          <h2 id="precision-title" data-i18n="precisionTitle">Keep the exact frames you want.</h2>
           <p data-i18n="precisionText">In the Manual Frame Editor, scroll over the video preview or timeline filmstrip to find a frame. Hold Option to move more precisely. The video preview, playhead and timecode stay in sync.</p>
           <ul class="check-list">
             <li><svg class="check-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg><span data-i18n="precisionPointOne">See candidates on a video timeline</span></li>
@@ -201,6 +201,7 @@
           <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2" data-download="windows-preview" data-i18n="windowsPreview">Windows preview</a>
           <a class="button button-secondary" href="https://github.com/ixiehao/ShotMap"><span data-i18n="ctaGithub">View on GitHub</span><svg class="link-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="assets/tabler-icons.svg?v=20261026-seven-locales#brand-github"></use></svg></a>
         </div>
+        <p class="related-tool" data-i18n-html="companion">Want to tag scenes in the original videos and search them later? Try <a href="https://ixiehao.github.io/VideoLocator/">Video Locator</a> for your private video library.</p>
       </section>
     </main>
 

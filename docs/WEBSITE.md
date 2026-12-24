@@ -18,7 +18,7 @@
 
 ## Copy and localization
 
-Use “Video Contact Sheet Maker for Mac” as the English headline and “视频截图，拼成一张图” in Simplified Chinese. Show the real 3 × 3 export of Tears of Steel beside the introduction. Explain how editors can compare one contact sheet per clip before opening the footage. Show automatic selection, timeline edits, batch processing, and PNG/JPG/WebP export.
+Lead with the problem of finding the right video among many clips. Show the real 3 × 3 export of Tears of Steel beside the introduction. Explain how users can choose highlight frames on the timeline and browse one contact sheet per video, with filenames and timecodes to help them return to the original footage. Show automatic frame selection, batch processing, and PNG/JPG/WebP export. Link to Video Locator for users who want to tag and search scenes in their private video library.
 
 Keep claims within the released Mac app's capabilities. Smart Select can preserve the user's selected frames while filling the remaining slots; it does not guarantee the best expression or identify a personally meaningful event. Do not advertise the proposed iPhone app, semantic search, blink/smile detection, full-resolution individual-photo export, or measured speed advantages as shipped features. Avoid obscure metaphors, keyword stuffing, and literal translations that sound unnatural. Keep product facts and user control consistent across locales; localize sentence structure naturally.
 

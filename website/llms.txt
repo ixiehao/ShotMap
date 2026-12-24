@@ -1,6 +1,6 @@
 # ShotMap
 
-> Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.
+> Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac.
 
 ## Pages
 

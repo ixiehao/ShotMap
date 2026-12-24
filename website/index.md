@@ -1,12 +1,12 @@
 # ShotMap — Video Contact Sheet Maker for Mac
 
-> Make a contact sheet from a video on your Mac. Pick frames automatically, replace any shot on the timeline, and save a PNG, JPG or WebP grid. Free and open source.
+> Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac.
 
 <https://ixiehao.github.io/ShotMap/>
 
-## Video Contact Sheet Maker for Mac
+## Too many clips? Scan the highlights.
 
-Turn each clip into one grid of screenshots. Choose frames automatically or swap them on the timeline, then save each grid beside its video.
+Start with automatically selected frames, then choose the highlights you want to keep. Save a contact sheet for each video and spot the clip you need at a glance.
 
 [A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
@@ -38,13 +38,13 @@ Switch languages in the app without restarting.
 
 Demo images use [Tears of Steel](https://mango.blender.org/) (2012) by Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
-### Lots of footage? Preview the contact sheets before opening a clip.
+### From selected frames to a video you can find again.
 
 1. #### Add your videos Drop in a batch of clips to make one contact sheet per video.
 
-2. #### Review the storyboard Start with automatic selection, then replace or fine-tune any frame.
+2. #### Pick your highlights Start with automatic picks. Use the timeline to swap a frame or keep the moment you chose.
 
-3. #### Export your image Export a PNG, JPG or WebP beside the source video.
+3. #### Export your image Export PNG, JPG or WebP beside the video. Show its filename and timecodes for a quick way back.
 
 [ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp)
 
@@ -52,7 +52,7 @@ ShotMap workspace
 
 YOU ARE IN CONTROL
 
-### Start with automatic picks. Keep the final say.
+### Keep the exact frames you want.
 
 In the Manual Frame Editor, scroll over the video preview or timeline filmstrip to find a frame. Hold Option to move more precisely. The video preview, playhead and timecode stay in sync.
 
@@ -129,5 +129,7 @@ READY TO FIND THAT CLIP?
 Make your first storyboard on your Mac. Free, open source, and available in seven languages.
 
 [Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [View on GitHub](https://github.com/ixiehao/ShotMap)
+
+Want to tag scenes in the original videos and search them later? Try [Video Locator](https://ixiehao.github.io/VideoLocator/) for your private video library.
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Releases](https://github.com/ixiehao/ShotMap/releases) [Feedback](https://github.com/ixiehao/ShotMap/issues/new/choose)

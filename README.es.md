@@ -11,9 +11,11 @@
 
 **La app para macOS está disponible en 7 idiomas:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Todos incluidos en una sola descarga.
 
-**ShotMap** es una app gratuita y de código abierto para Mac que reúne las escenas de un vídeo en un mosaico de imágenes. Revisa grabaciones familiares, viajes o material de edición sin abrir y recorrer cada archivo uno por uno.
+**¿Qué archivo abrir cuando tienes tantos vídeos?** ShotMap es una herramienta gratuita y de código abierto para Mac que crea mosaicos de fotogramas. Empieza con las sugerencias automáticas y elige en la línea de tiempo los momentos destacados que quieres conservar.
 
-Empieza con la selección automática y después sustituye o ajusta cualquier fotograma en la línea de tiempo. Añade varios vídeos para procesarlos por lotes y exporta imágenes PNG, JPG o WebP junto a los originales. Todo se procesa en tu Mac, sin cuenta ni subida de vídeos.
+Guarda un mosaico por vídeo. Activa los nombres de archivo y los códigos de tiempo para localizar el original y su posición exacta. Exporta en PNG, JPG o WebP, de uno en uno o por lotes. Todo se procesa en tu Mac.
+
+Si quieres etiquetar momentos en los vídeos originales y buscar por etiqueta o escena en tu videoteca, prueba [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
 > **Empieza aquí:** [Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) · DMG para Apple Silicon / Intel · macOS 13 o posterior · Apple Silicon e Intel
 

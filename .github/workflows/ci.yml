@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     name: Swift tests
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -25,13 +25,14 @@ jobs:
 
   native-release:
     name: Release / ${{ matrix.arch }}
+    needs: test
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: arm64
-            runner: macos-15
+            runner: macos-26
           - arch: x86_64
             runner: macos-26-intel
     steps:

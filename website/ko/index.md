@@ -1,12 +1,12 @@
 # ShotMap — Mac 동영상 스토리보드 만들기
 
-> 동영상 속 장면을 한 장의 이미지로 모으세요. 자동 프레임 선택, 정밀한 수동 조정, 일괄 처리와 Mac 내 PNG/JPG/WebP 저장을 지원하는 무료 오픈 소스 앱. 7개 언어 지원.
+> 주요 장면을 보고 원하는 동영상을 찾으세요. 프레임을 자동으로 고른 뒤 타임라인에서 조정하고, 파일명과 타임코드를 넣은 스토리보드를 동영상마다 한 장씩 내보낼 수 있습니다.
 
 <https://ixiehao.github.io/ShotMap/ko/>
 
-## 동영상 속 장면을 한 장의 이미지로.
+## 영상이 너무 많다면? 하이라이트부터 보세요.
 
-자동으로 고르고, 한 프레임씩 조정하고, 여러 영상을 한 번에 처리하세요. 가족 영상, 여행 기록, 편집용 클립을 살펴보기 편해집니다.
+자동으로 고른 후보에서 남길 장면을 직접 선택하세요. 영상마다 스토리보드를 한 장씩 저장하면 열어 볼 영상을 한눈에 찾을 수 있습니다.
 
 [ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
 
@@ -38,13 +38,13 @@ macOS 앱은 7개 언어를 지원합니다.
 
 데모 이미지는 Blender Foundation / Blender Institute의 [Tears of Steel](https://mango.blender.org/)(2012)을 사용했습니다. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 라이선스에 따라 사용합니다.
 
-### 편집할 영상이 많다면, 한 장에 모은 화면을 보고 열 영상을 고르세요.
+### 고른 프레임에서 원본 영상까지.
 
 1. #### 동영상 추가 여러 클립을 한꺼번에 끌어다 놓으면 영상마다 한 장의 이미지가 만들어집니다.
 
-2. #### 장면 확인 자동 선택으로 시작한 뒤 원하는 프레임으로 바꾸거나 한 프레임씩 조정하세요.
+2. #### 하이라이트를 고르세요 자동 선택으로 시작한 뒤 타임라인에서 원하는 장면을 남기거나 바꾸세요.
 
-3. #### 이미지 저장 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요.
+3. #### 이미지 저장 원본 옆에 PNG, JPG, WebP로 저장하세요. 파일명과 타임코드를 표시하면 원하는 시점으로 돌아가기 쉽습니다.
 
 [동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면](https://ixiehao.github.io/ShotMap/assets/workspace-ko.webp)
 
@@ -52,7 +52,7 @@ ShotMap 한국어 작업 화면
 
 원하는 장면을 직접 선택
 
-### 자동으로 고르고, 마지막은 직접 결정하세요.
+### 남길 프레임을 직접 고르세요.
 
 동영상 미리보기나 타임라인 썸네일에서 스크롤해 원하는 프레임을 찾으세요. Option 키를 누르면 미세 조정할 수 있고, 영상과 재생 헤드, 타임코드가 함께 바뀝니다.
 
@@ -119,5 +119,7 @@ macOS 13 이상을 지원합니다. 릴리스 페이지에서 Apple Silicon(M �
 첫 스토리보드를 Mac에서 만들어 보세요. 무료 오픈 소스 앱이며 7개 언어를 지원합니다.
 
 [macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [GitHub에서 보기](https://github.com/ixiehao/ShotMap)
+
+원본 영상에 태그를 달고 태그나 장면으로 검색하고 싶다면 [Video Locator](https://ixiehao.github.io/VideoLocator/)로 개인 영상 라이브러리를 관리하세요.
 
 © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [릴리스](https://github.com/ixiehao/ShotMap/releases) [의견 보내기](https://github.com/ixiehao/ShotMap/issues/new/choose)
