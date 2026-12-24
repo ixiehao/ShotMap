@@ -26,7 +26,7 @@ Use real app screenshots and describe what they show. The seven homepages and RE
 
 The homepage sample ships as 480, 720 and 1280 px WebP. The workspace, editor and tutorial views use 720 and 1280 px WebP. The responsive views of photographic screenshots use high-quality WebP to keep transfer sizes down. Their existing full-resolution captures are linked for reading interface details. Each README uses a 1280 px preview and links to the animation for readers who want to see the full interaction. Keep the original image and animation URLs for existing links. In narrow viewports the homepage introduces the app, shows the sample and then presents download options. Explanations precede workspace and editor images, and the tutorial image follows the steps it illustrates.
 
-All website share metadata uses the same text-independent sRGB 1200 × 630 PNG with localized alternative text. To regenerate, run `swift scripts/create_social_preview.swift website/assets/tears-of-steel-storyboard.webp --website /tmp/shotmap-share.png` and use a lossless PNG optimizer before replacing `website/assets/shotmap-share.png`. Keep the GitHub repository's 1280 × 640 JPEG and the old website sharing URL for their existing uses.
+Each homepage and tutorial uses its language’s `assets/share-highlights-<language>.png` (sRGB, 1200 × 630), which is shared with the matching README. The card highlights finding footage through chosen key frames and a contact sheet with timecodes, using the existing Tears of Steel export with its attribution. Keep the older GitHub and website preview assets available for existing external links.
 
 ## Tutorials
 

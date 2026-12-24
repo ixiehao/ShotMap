@@ -32,6 +32,7 @@ export default {
   "stepThreeTitle": "导出分镜图",
   "stepThreeText": "导出 PNG、JPG 或 WebP 到原片旁，可加文件名和时间码，方便找回原视频的位置。",
   "overviewAlt": "由 ShotMap 为《Tears of Steel》生成的视频分镜图",
+  "shareAlt": "ShotMap — 通过精华帧快速找到视频，九格分镜图附带时间码。",
   "overviewCaption": "查看大图 · 《Tears of Steel》的 9 帧画面与时间码",
   "precisionEyebrow": "画面由你决定",
   "precisionTitle": "哪一帧最重要，由你选。",

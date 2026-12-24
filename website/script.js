@@ -15,8 +15,8 @@ export const languageNames = { en: "English", zh: "简体中文", fr: "Français
 export const localeURLs = Object.fromEntries(Object.keys(translations).map(language => [language, siteURL + (language === "en" ? "" : language + "/")]));
 export const htmlLanguage = language => language === "zh" ? "zh-CN" : language;
 
-// Every page uses a complete, real application capture in its own language.
-export const websiteShareImage = siteURL + "assets/shotmap-share.png";
+// The website and README use the same localized overview card.
+export const websiteShareImage = language => siteURL + `assets/share-highlights-${language}.png`;
 export const responsiveWebP = (stem, widths, prefix = "") =>
   widths.map(width => `${prefix}${stem}-${width}.webp ${width}w`).join(", ");
 

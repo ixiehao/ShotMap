@@ -9,6 +9,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
+<img src="website/assets/share-highlights-es.png" width="820" alt="ShotMap — Encuentra vídeos por sus mejores tomas y reúne nueve fotogramas con códigos de tiempo." />
+
 **La app para macOS está disponible en 7 idiomas:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Todos incluidos en una sola descarga.
 
 **¿Qué archivo abrir cuando tienes tantos vídeos?** ShotMap es una herramienta gratuita y de código abierto para Mac que crea mosaicos de fotogramas. Empieza con las sugerencias automáticas y elige en la línea de tiempo los momentos destacados que quieres conservar.
