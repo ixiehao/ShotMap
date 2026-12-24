@@ -170,6 +170,7 @@ iconutil --convert icns --output "$iconset_build_dir/AppIcon.icns" "$iconset_bui
 test -f "$iconset_build_dir/AppIcon.icns"
 ditto "$iconset_build_dir/AppIcon.icns" "$app_path/Contents/Resources/AppIcon.icns"
 ditto "LICENSE" "$app_path/Contents/Resources/Licenses/MIT-LICENSE.txt"
+ditto "Vendor/MediaPlayback/LICENSE" "$app_path/Contents/Resources/Licenses/MediaPlayback-LICENSE.txt"
 ditto "NOTICE.md" "$app_path/Contents/Resources/Licenses/NOTICE.md"
 ditto "ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt" "$app_path/Contents/Resources/Licenses/NotoSansCJK-OFL-1.1.txt"
 ditto "ThirdPartyLicenses/TablerIcons-MIT.txt" "$app_path/Contents/Resources/Licenses/TablerIcons-MIT.txt"

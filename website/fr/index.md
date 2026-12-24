@@ -54,7 +54,7 @@ Espace de travail ShotMap
 
 ### La sélection est automatique. Le choix reste le vôtre.
 
-Trouvez le bon moment avec la chronologie et le déplacement image par image. La sélection automatique conserve vos choix et complète les emplacements restants.
+Faites défiler l’aperçu vidéo ou la bande de vignettes pour trouver une image. Maintenez Option pour affiner le déplacement. L’aperçu, la tête de lecture et le timecode restent synchronisés.
 
 - Repérez les images sur la chronologie
 

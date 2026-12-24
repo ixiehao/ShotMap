@@ -1,6 +1,7 @@
 @preconcurrency import AVFoundation
 import Combine
 import Foundation
+import MediaPlayback
 
 /// Owns the editor's transport and observation lifetime. Time callbacks are
 /// bounded to 10 Hz; exact frame extraction happens only after pausing/seeking.
@@ -13,10 +14,12 @@ final class ManualVideoPlayback: ObservableObject {
     private var observations: ManualPlaybackObservations?
     private var observationID = UUID()
     private var transportID = UUID()
+    private var seekTask: Task<Void, Never>?
     private var isSeeking = false
     private var expectedDuration = 0.0
 
     var hasObservers: Bool { observations != nil }
+    var positionForSeek: Double { isSeeking ? currentTime : finitePlayerTime() }
 
     func prepare(url: URL) {
         stopAndRelease()
@@ -45,9 +48,9 @@ final class ManualVideoPlayback: ObservableObject {
 
     @discardableResult
     func play(from time: Double, duration: Double) -> Double {
-        let upperBound = duration.isFinite ? max(0, duration) : 0
+        let upperBound = PlaybackTime.bounded(duration, duration: duration)
         expectedDuration = upperBound
-        let position = time.isFinite ? min(max(0, time), upperBound) : 0
+        let position = PlaybackTime.bounded(time, duration: upperBound)
         // Clicking Play at the end should replay the video, not stay paused.
         let start = position >= max(0, upperBound - 0.001) ? 0 : position
         player.pause()
@@ -59,9 +62,11 @@ final class ManualVideoPlayback: ObservableObject {
 
     @discardableResult
     func pause() -> Double {
-        let position = isSeeking ? currentTime : finitePlayerTime()
+        let position = positionForSeek
         transportID = UUID()
         isSeeking = false
+        seekTask?.cancel()
+        seekTask = nil
         player.pause()
         player.currentItem?.cancelPendingSeeks()
         isPlaying = false
@@ -72,7 +77,8 @@ final class ManualVideoPlayback: ObservableObject {
     func seek(to time: Double, tolerance: Double = 0) {
         player.pause()
         isPlaying = false
-        currentTime = time.isFinite ? max(0, time) : 0
+        let upperBound = expectedDuration > 0 ? expectedDuration : Double.greatestFiniteMagnitude
+        currentTime = PlaybackTime.bounded(time, duration: upperBound)
         requestSeek(to: currentTime, tolerance: tolerance, resumeAfterSeek: false)
     }
 
@@ -80,17 +86,16 @@ final class ManualVideoPlayback: ObservableObject {
         let id = UUID()
         transportID = id
         isSeeking = true
+        seekTask?.cancel()
         player.currentItem?.cancelPendingSeeks()
-        let safeTolerance = tolerance.isFinite ? max(0, tolerance) : 0
-        let toleranceTime = CMTime(seconds: safeTolerance, preferredTimescale: 60_000)
-        player.seek(to: CMTime(seconds: time, preferredTimescale: 60_000),
-                    toleranceBefore: toleranceTime, toleranceAfter: toleranceTime) { [weak self] finished in
-            Task { @MainActor [weak self] in
-                guard let self, self.transportID == id else { return }
-                self.isSeeking = false
-                if resumeAfterSeek, self.isPlaying {
-                    if finished { self.player.play() } else { self.isPlaying = false }
-                }
+        let safeTolerance = tolerance.isFinite ? tolerance : 0
+        seekTask = Task { [weak self, player] in
+            let finished = await PlaybackSeek.to(player, seconds: time, tolerance: safeTolerance)
+            guard let self, !Task.isCancelled, self.transportID == id else { return }
+            self.isSeeking = false
+            self.seekTask = nil
+            if resumeAfterSeek, self.isPlaying {
+                if finished { player.play() } else { self.isPlaying = false }
             }
         }
     }
@@ -99,6 +104,8 @@ final class ManualVideoPlayback: ObservableObject {
         observationID = UUID()
         transportID = UUID()
         isSeeking = false
+        seekTask?.cancel()
+        seekTask = nil
         expectedDuration = 0
         isPlaying = false
         player.pause()

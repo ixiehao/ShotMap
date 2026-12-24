@@ -1,5 +1,6 @@
 import AVFoundation
 import Foundation
+import MediaPlayback
 
 enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
     case png = "PNG"
@@ -176,18 +177,11 @@ enum TimestampFormatter {
     /// A stable, editable representation for manual timeline positioning.
     /// Keep this separate from the short timestamp burned into thumbnails.
     static func editableString(for seconds: Double) -> String {
-        guard seconds.isFinite else { return "00:00:00.000" }
-        let milliseconds = boundedInteger((seconds * 1_000).rounded())
-        let hours = milliseconds / 3_600_000
-        let minutes = (milliseconds % 3_600_000) / 60_000
-        let remainderSeconds = (milliseconds % 60_000) / 1_000
-        let remainderMilliseconds = milliseconds % 1_000
-        return String(format: "%02lld:%02d:%02d.%03d", hours, minutes, remainderSeconds, remainderMilliseconds)
+        PlaybackTime.timecode(seconds)
     }
 
     private static func boundedInteger(_ value: Double) -> Int {
-        // Finite media metadata or a pasted time can still exceed Int's range;
-        // multiplying a finite number by 1,000 can also produce infinity.
+        // Finite media metadata or a pasted time can still exceed Int's range.
         if value >= Double(Int.max) { return Int.max }
         if value <= 0 { return 0 }
         return Int(value)

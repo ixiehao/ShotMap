@@ -41,7 +41,7 @@ Compara los mosaicos de tus clips para decidir qué archivos abrir. Muestra los 
 ## Elige las imágenes y su presentación
 
 - **Una primera selección automática:** da prioridad a imágenes nítidas y variadas, intentando reducir los fotogramas negros, borrosos o casi repetidos.
-- **Tú decides qué conservar:** usa el reproductor, la línea de tiempo y el avance fotograma a fotograma. La selección automática conserva tus elecciones y completa los espacios restantes.
+- **Tú decides qué conservar:** usa la rueda del ratón o el trackpad sobre la vista previa o la tira de miniaturas. Mantén pulsada Opción para ajustar con más precisión. La selección automática conserva tus elecciones y completa los espacios restantes.
 - **Varios vídeos de una vez:** procesa un lote, ve cómo se completa la vista previa y pausa al terminar el vídeo actual.
 - **Imágenes fáciles de ver y compartir:** exporta PNG, JPG o WebP, con nombres de archivo y códigos de tiempo opcionales para volver al vídeo original.
 - **Un diseño a tu medida:** elige cuadrículas de 3 × 3 a 8 × 8, proporciones, anchura de imagen y color de fondo.

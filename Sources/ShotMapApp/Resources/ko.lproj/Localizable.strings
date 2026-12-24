@@ -151,6 +151,7 @@
 "editor.detail" = "후보에서 프레임을 선택하거나 타임라인에서 추가하세요. 필요한 수만큼 선택한 뒤 적용하여 저장하세요.";
 "editor.preview" = "프레임 미리보기";
 "editor.timelineHint" = "타임라인을 드래그한 뒤 놓으면 프레임을 불러옵니다";
+"editor.previewWheelHint" = "미리보기에서 스크롤하면 앞뒤로 이동합니다. Option 키를 누르면 더 정밀하게 이동합니다.";
 "editor.loading" = "프레임 불러오는 중…";
 "editor.noPreview" = "타임라인에서 원하는 위치를 선택하세요";
 "editor.apply" = "적용 후 저장";

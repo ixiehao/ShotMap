@@ -9,6 +9,7 @@ let package = Package(
         .executable(name: "ShotMap", targets: ["ShotMapApp"])
     ],
     targets: [
+        .target(name: "MediaPlayback", path: "Vendor/MediaPlayback/Sources"),
         .target(
             name: "CWebP",
             path: "Sources/CWebP",
@@ -18,7 +19,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "ShotMapApp",
-            dependencies: ["CWebP"],
+            dependencies: ["CWebP", "MediaPlayback"],
             path: "Sources/ShotMapApp",
             resources: [.process("Resources")]
         ),

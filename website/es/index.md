@@ -54,7 +54,7 @@ TÚ ELIGES LAS IMÁGENES
 
 ### Selección automática. La última palabra es tuya.
 
-Encuentra el momento en la línea de tiempo y ajusta fotograma a fotograma. La selección automática conserva tus elecciones y completa los espacios restantes.
+Desplázate sobre la vista previa o la tira de miniaturas para encontrar un fotograma. Mantén pulsada Opción para ajustar con más precisión. La vista previa, el cabezal y el código de tiempo se mantienen sincronizados.
 
 - Consulta los fotogramas en la línea de tiempo
 

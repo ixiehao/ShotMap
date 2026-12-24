@@ -89,6 +89,11 @@ position before starting exact capture.
 
 The manual editor uses a theme-aware neutral AVPlayerLayer surface. Playback
 moves to the timeline toolbar, leaving the full monitor height for the video.
+The MediaPlayback module handles native seeks and mouse-wheel or trackpad input
+over the video preview and the timeline filmstrip. Hold Option for finer
+movements. Both surfaces use the same playhead and video preview. The editor
+shows nearby decoded images during the gesture and captures one exact still when
+the gesture settles.
 Portrait candidate galleries use five columns at the 1000 pt minimum window
 width and six at the normal 1280 pt width. Cancel and Apply share the top toolbar;
 there is no gallery title row or bottom action bar. Selected cards use a 36 pt

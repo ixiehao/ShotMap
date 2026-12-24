@@ -151,6 +151,7 @@
 "editor.detail" = "Choose frames from the gallery, or add a frame from the timeline. Fill all slots, then apply and save.";
 "editor.preview" = "Frame preview";
 "editor.timelineHint" = "Drag to a moment, release to load the frame";
+"editor.previewWheelHint" = "Scroll over the preview to move through the video. Hold Option for finer movement.";
 "editor.loading" = "Reading frame…";
 "editor.noPreview" = "Choose a moment on the timeline";
 "editor.apply" = "Apply and save";

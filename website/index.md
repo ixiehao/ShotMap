@@ -54,7 +54,7 @@ YOU ARE IN CONTROL
 
 ### Start with automatic picks. Keep the final say.
 
-Use the timeline and frame steps to find the moment you want. Smart Select keeps the frames you have selected and fills the remaining slots.
+In the Manual Frame Editor, scroll over the video preview or timeline filmstrip to find a frame. Hold Option to move more precisely. The video preview, playhead and timecode stay in sync.
 
 - See candidates on a video timeline
 

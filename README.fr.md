@@ -41,7 +41,7 @@ Comparez les planches de vos rushes pour choisir les fichiers à ouvrir. Affiche
 ## Choisissez vos images et leur présentation
 
 - **Une première sélection automatique :** privilégie les images nettes et variées, en cherchant à limiter les écrans noirs, le flou et les images presque identiques.
-- **Vous gardez le dernier mot :** utilisez le lecteur, la chronologie et le déplacement image par image. La sélection automatique conserve vos choix et complète les emplacements restants.
+- **Vous gardez le dernier mot :** faites défiler l’aperçu vidéo ou la bande de vignettes avec la molette ou le trackpad. Maintenez Option pour affiner le déplacement. La sélection automatique conserve vos choix et complète les emplacements restants.
 - **Plusieurs vidéos à la suite :** traitez un lot, voyez l’aperçu se remplir et faites une pause après la vidéo en cours.
 - **Des images faciles à consulter et à partager :** exportez en PNG, JPG ou WebP, avec le nom du fichier et les timecodes si vous souhaitez retrouver le passage dans la vidéo.
 - **Une présentation adaptée :** choisissez une grille de 3 × 3 à 8 × 8, les proportions, la largeur de l’image et la couleur du fond.
