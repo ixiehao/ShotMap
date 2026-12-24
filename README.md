@@ -11,9 +11,11 @@
 
 **macOS app interface in 7 languages:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Included in both installers.
 
-**ShotMap** turns a video into a single grid of screenshots, also called a video contact sheet. It’s free and open source. Browse family recordings, travel clips, or editing footage without opening every file and scrubbing through it.
+**Which clip should you open?** ShotMap is a free, open-source video contact sheet maker for Mac. Let it suggest representative frames, then use the timeline to choose and keep the highlights you want.
 
-Start with automatic frame selection, then replace or fine-tune any frame on the timeline. Add several videos to process in a batch and export PNG, JPG, or WebP images beside the originals. Processing stays on your Mac, with no account or video upload.
+Save one contact sheet per video and enable filenames and timecodes to find the source clip and return to a moment. Export PNG, JPG or WebP beside the originals and process multiple clips in a batch. Everything runs on your Mac.
+
+Want to tag moments in your original videos and search a personal library by tag or scene? Try [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
 > **Start here:** [Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) · Apple Silicon / Intel DMGs · macOS 13 or later · Apple Silicon and Intel
 

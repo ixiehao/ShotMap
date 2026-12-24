@@ -11,9 +11,11 @@
 
 **L’application macOS est disponible en 7 langues :** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Toutes sont incluses dans un seul téléchargement.
 
-**ShotMap** est une application Mac gratuite et open source qui rassemble les scènes d’une vidéo sur une planche d’images. Parcourez vos souvenirs de famille, vos voyages ou vos rushes sans ouvrir chaque fichier ni parcourir sa barre de lecture.
+**Quel fichier ouvrir parmi tous ces rushes ?** ShotMap est un outil Mac gratuit et open source qui crée des planches d’images à partir de vos vidéos. Laissez l’application proposer des images représentatives, puis choisissez les meilleurs moments sur la chronologie.
 
-Commencez par la sélection automatique, puis remplacez ou ajustez chaque image dans la chronologie. Ajoutez plusieurs vidéos pour les traiter par lot et exportez des PNG, JPG ou WebP dans le dossier des originaux. Tout se fait sur votre Mac, sans compte ni envoi de vidéos en ligne.
+Enregistrez une planche par vidéo et affichez le nom du fichier et les codes temporels pour retrouver l’original et le bon passage. Exportez en PNG, JPG ou WebP, individuellement ou par lot. Tout se fait sur votre Mac.
+
+Pour ajouter des tags aux vidéos d’origine et retrouver une scène dans votre vidéothèque, essayez [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
 > **Pour commencer :** [Télécharger pour macOS](https://github.com/ixiehao/ShotMap/releases/latest) · DMG Apple Silicon / Intel · macOS 13 ou ultérieur · Apple Silicon et Intel
 
