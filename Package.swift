@@ -1,5 +1,14 @@
 // swift-tools-version: 5.9
 import PackageDescription
+import Foundation
+
+// Optional local integration. An ordinary ShotMap checkout has no dependency
+// on the player project or any remote package.
+let playerPath = ProcessInfo.processInfo.environment["SHOTMAP_NEXTFRAMEPLAYER_PATH"].flatMap { $0.isEmpty ? nil : $0 }
+let playerDependencies: [Package.Dependency] = playerPath.map { [.package(path: $0)] } ?? []
+let playerTargets: [Target.Dependency] = playerPath.map {
+    [.product(name: "NextFramePlayerKit", package: URL(fileURLWithPath: $0).standardizedFileURL.lastPathComponent)]
+} ?? []
 
 let package = Package(
     name: "ShotMap",
@@ -8,6 +17,7 @@ let package = Package(
     products: [
         .executable(name: "ShotMap", targets: ["ShotMapApp"])
     ],
+    dependencies: playerDependencies,
     targets: [
         .target(name: "MediaPlayback", path: "Vendor/MediaPlayback/Sources"),
         .target(
@@ -19,7 +29,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "ShotMapApp",
-            dependencies: ["CWebP", "MediaPlayback"],
+            dependencies: ["CWebP", "MediaPlayback"] + playerTargets,
             path: "Sources/ShotMapApp",
             resources: [.process("Resources")]
         ),

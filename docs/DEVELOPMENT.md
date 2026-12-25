@@ -53,6 +53,20 @@ paths. Also check a real large list in the app: complete row ordinals, first and
 last entries, scrolling, duplicate import, clear, and window reset. Sample the
 Release app's memory separately from the compiler and XCTest process.
 
+## Optional shared player integration (local preview)
+
+The default checkout uses ShotMap's existing native player and has no external package dependency. To test the shared player transport with an authorized local NextFramePlayer checkout, set `SHOTMAP_NEXTFRAMEPLAYER_PATH` to its absolute path. The existing Manual Frame Editor automatically uses `NextFramePlayerKit.PlaybackSession` for a playable source when this build is enabled. The original native player remains the fallback for failed or unavailable media; the editor owns all candidate extraction, intelligent selection, source timeline and output. The original theme-aware monitor and seven localized controls remain unchanged.
+
+Use separate build directories for the two configurations:
+
+```sh
+swift test --disable-sandbox --scratch-path .build/legacy-tests
+SHOTMAP_NEXTFRAMEPLAYER_PATH=/absolute/path/NextFramePlayer \
+  swift test --disable-sandbox --scratch-path .build/nextframe-tests
+```
+
+To create a local, private preview installer with the Kit linked, set the same environment variable before invoking `scripts/package_dmg.sh` with a new `--output-dir`. The script copies the Kit resource bundle and records the dependency source commit in `build-info.json`. For a Git archive of a known source commit, additionally set `SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT` to the exact archive commit. Only locally authorized copies are distributed; the public release workflow remains the normal standalone build.
+
 ## Packaging and assets
 
 [RELEASING.md](RELEASING.md) is the release entry point. Keep the matching source commit, tag, version, DMG and checksum together. Preserve [demo asset provenance](assets/README_DEMO_ASSET.md); use real application outputs rather than fabricated UI screenshots.

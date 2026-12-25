@@ -6,7 +6,7 @@ import MediaPlayback
 /// Owns the editor's transport and observation lifetime. Time callbacks are
 /// bounded to 10 Hz; exact frame extraction happens only after pausing/seeking.
 @MainActor
-final class ManualVideoPlayback: ObservableObject {
+final class LegacyManualVideoPlayback: ObservableObject {
     let player = AVPlayer()
     @Published private(set) var isPlaying = false
     @Published private(set) var currentTime = 0.0
@@ -164,3 +164,7 @@ private final class ManualPlaybackObservations: @unchecked Sendable {
 
     deinit { invalidate() }
 }
+
+#if !canImport(NextFramePlayerKit)
+typealias ManualVideoPlayback = LegacyManualVideoPlayback
+#endif

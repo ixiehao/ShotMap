@@ -343,6 +343,9 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         let playback = ManualVideoPlayback()
         defer { playback.stopAndRelease() }
         playback.prepare(url: source)
+#if canImport(NextFramePlayerKit)
+        XCTAssertTrue(playback.usesNextFramePlayerKit, "A normal playable source must use the integrated backend")
+#endif
         playback.play(from: 0, duration: duration)
         let playingDeadline = ContinuousClock.now + .seconds(5)
         while playback.currentTime < 0.15, ContinuousClock.now < playingDeadline {
@@ -377,6 +380,82 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         XCTAssertFalse(playback.hasObservers)
         XCTAssertNil(playback.player.currentItem)
     }
+
+#if canImport(NextFramePlayerKit)
+    @MainActor
+    func testSharedPlayerQueuesLatestIntentAndRetainsExactShotMapCapture() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotMap-shared-intent-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("first.mov")
+        let second = directory.appendingPathComponent("second.mov")
+        let timestamps = try await writeFixture(at: source, codec: .h264, variableRate: false, portrait: false)
+        try FileManager.default.copyItem(at: source, to: second)
+        let duration = try await AVURLAsset(url: source).load(.duration).seconds
+        let playback = ManualVideoPlayback()
+        defer { playback.stopAndRelease() }
+        playback.prepare(url: source)
+        XCTAssertTrue(playback.usesNextFramePlayerKit)
+        let oldPlayer = playback.player
+        // Both commands arrive before the async open finishes. The seek must
+        // supersede play, including the request queued before replacing media.
+        playback.play(from: timestamps[5], duration: duration)
+        playback.prepare(url: second)
+        XCTAssertTrue(playback.usesNextFramePlayerKit)
+        XCTAssertFalse(playback.player === oldPlayer)
+        playback.play(from: timestamps[7], duration: duration)
+        let target = timestamps[18]
+        playback.seek(to: target, tolerance: 0.16)
+        playback.seek(to: target)
+        try await waitForSharedPlayback { abs(playback.player.currentTime().seconds - target) < 0.01 }
+        XCTAssertEqual(playback.player.rate, 0)
+        XCTAssertFalse(playback.isPlaying)
+        XCTAssertNil(oldPlayer.currentItem)
+        let frame = try await ManualFrameExtractor.captureFrame(from: second, at: target, identifier: 1_000_001)
+        XCTAssertEqual(frame.time, target, accuracy: 0.001)
+        XCTAssertEqual(frame.id, 1_000_001)
+        XCTAssertNotNil(ImageCodec.cgImage(from: frame.jpegData))
+        let retainedPlayer = playback.player
+        playback.stopAndRelease()
+        XCTAssertNil(retainedPlayer.currentItem)
+        XCTAssertFalse(playback.hasObservers)
+    }
+
+    @MainActor
+    func testSharedPlayerFallsBackOnUnsupportedSourceAndReleasesOnOwnerDestruction() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotMap-shared-fallback-\(UUID())")
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = directory.appendingPathComponent("valid.mov")
+        _ = try await writeFixture(at: source, codec: .h264, variableRate: false, portrait: false)
+        let invalid = directory.appendingPathComponent("invalid.mov")
+        try Data([1, 2, 3]).write(to: invalid)
+        var playback: ManualVideoPlayback? = ManualVideoPlayback()
+        playback?.prepare(url: invalid)
+        let failedKitPlayer = try XCTUnwrap(playback?.player)
+        try await waitForSharedPlayback { playback?.usesNextFramePlayerKit == false }
+        XCTAssertTrue(playback?.hasObservers == true)
+        XCTAssertNil(failedKitPlayer.currentItem)
+        XCTAssertNotNil(playback?.player.currentItem)
+        playback?.prepare(url: source)
+        let actualKitPlayer = try XCTUnwrap(playback?.player)
+        let duration = try await AVURLAsset(url: source).load(.duration).seconds
+        playback?.play(from: 0, duration: duration)
+        try await waitForSharedPlayback { actualKitPlayer.rate > 0 }
+        playback = nil
+        XCTAssertNil(actualKitPlayer.currentItem, "Main-actor owner destruction must release the retained native player immediately")
+        XCTAssertEqual(actualKitPlayer.rate, 0)
+    }
+
+    @MainActor
+    private func waitForSharedPlayback(_ predicate: () -> Bool) async throws {
+        let deadline = ContinuousClock.now + .seconds(5)
+        while !predicate(), ContinuousClock.now < deadline {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTAssertTrue(predicate())
+    }
+#endif
 
     private func writeFixture(at url: URL, codec: AVVideoCodecType, variableRate: Bool, portrait: Bool) async throws -> [Double] {
         let width = portrait ? 540 : 960

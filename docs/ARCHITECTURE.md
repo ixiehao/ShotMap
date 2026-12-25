@@ -94,6 +94,14 @@ over the video preview and the timeline filmstrip. Hold Option for finer
 movements. Both surfaces use the same playhead and video preview. The editor
 shows nearby decoded images during the gesture and captures one exact still when
 the gesture settles.
+An opt-in local NextFramePlayer build uses `PlaybackSession` behind the existing
+`ManualVideoPlayback` contract. Loading queues the latest seek or play intent;
+failed native loading returns to the original player. The shared session drives
+native playback and coalesced scrubbing, while ShotMap's own timeline and exact
+`ManualFrameExtractor` remain the source of candidate timestamps and images.
+The Kit's standalone interface, history, and catalog are not part of this path.
+Automatic external subtitle matching is disabled for this transport so the
+existing native preview keeps its original subtitle behavior.
 Portrait candidate galleries use five columns at the 1000 pt minimum window
 width and six at the normal 1280 pt width. Cancel and Apply share the top toolbar;
 there is no gallery title row or bottom action bar. Selected cards use a 36 pt

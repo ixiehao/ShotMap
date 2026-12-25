@@ -143,6 +143,14 @@ xcrun dsymutil "$app_path/Contents/MacOS/$executable_name" -o "$symbols_path"
 xcrun strip -S -x "$app_path/Contents/MacOS/$executable_name"
 verify_binary "$app_path/Contents/MacOS/$executable_name"
 ditto "$binary_dir/$bundle_name" "$app_path/Contents/Resources/$bundle_name"
+if [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" ]]; then
+  kit_bundle="NextFramePlayer_NextFramePlayerKit.bundle"
+  ditto "$binary_dir/$kit_bundle" "$app_path/Contents/Resources/$kit_bundle"
+  # Both embedded copies of MediaPlayback are MIT-licensed. The Kit bundle
+  # also carries the original Tabler icon resources and their MIT text.
+  ditto "$SHOTMAP_NEXTFRAMEPLAYER_PATH/Vendor/MediaPlayback/LICENSE" \
+    "$app_path/Contents/Resources/Licenses/NextFramePlayer-MediaPlayback-LICENSE.txt"
+fi
 ditto "Packaging/Info.plist" "$app_path/Contents/Info.plist"
 
 # A classic ICNS preserves the source image's transparent canvas. Icon
@@ -236,14 +244,40 @@ validation_device=""
 
 # Record the actual toolchain/source state, not a claim of future OS testing.
 python3 - "$stage/build-info.json" "$architecture" "$version" <<'BUILD_INFO'
-import json, platform, subprocess, sys
+import json, os, platform, re, subprocess, sys
+from pathlib import Path
 from datetime import datetime, timezone
 
 def output(*args):
     return subprocess.check_output(args, text=True).strip()
 
+def player_dependency():
+    path = os.environ.get("SHOTMAP_NEXTFRAMEPLAYER_PATH")
+    if not path:
+        return None
+    dependency_root = Path(path).resolve()
+    revision = os.environ.get("SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT")
+    try:
+        top = subprocess.check_output(
+            ["git", "-C", str(dependency_root), "rev-parse", "--show-toplevel"],
+            text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except subprocess.CalledProcessError:
+        top = None
+    if top and Path(top).resolve() == dependency_root:
+        actual = output("git", "-C", str(dependency_root), "rev-parse", "HEAD")
+        if revision and revision != actual:
+            raise ValueError("NextFramePlayer source commit differs from its checkout")
+        revision = actual
+        dirty = bool(output("git", "-C", str(dependency_root), "status", "--porcelain"))
+    else:
+        if not revision or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
+            raise ValueError("Set SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT for a source archive")
+        dirty = None
+    return {"source_commit": revision, "source_dirty": dirty}
+
 with open(sys.argv[1], "w") as file:
-    json.dump({
+    info = {
         "version": sys.argv[3], "architecture": sys.argv[2], "minimum_macos": "13.0",
         "source_commit": output("git", "rev-parse", "HEAD"),
         "source_dirty": bool(output("git", "status", "--porcelain")),
@@ -251,7 +285,11 @@ with open(sys.argv[1], "w") as file:
         "host_architecture": platform.machine(), "host_macos": platform.mac_ver()[0],
         "xcode": output("xcodebuild", "-version"), "swift": output("swift", "--version"),
         "signing": "ad-hoc", "notarized": False,
-    }, file, indent=2)
+    }
+    dependency = player_dependency()
+    if dependency is not None:
+        info["nextframeplayer"] = dependency
+    json.dump(info, file, indent=2)
     file.write("\n")
 BUILD_INFO
 rm -rf "$iconset_build_dir"
