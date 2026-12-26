@@ -23,7 +23,7 @@ the same application. The installer background states the required processor.
 All seven languages, fonts, icons and license texts are present in both builds.
 The distribution remains ad-hoc signed, without notarization.
 
-For a local Kit-enabled preview, follow the [shared player integration instructions](DEVELOPMENT.md#optional-shared-player-integration-local-preview). The installer includes the Kit bundle and its Tabler license, the NextFramePlayer project MIT license and the Kit's MediaPlayback license. Source archives without the project license require the authorized license path documented there. `build-info.json` records the dependency source commit and dirty state for that configuration.
+To build a Kit-enabled package, follow the [shared player integration instructions](DEVELOPMENT.md#shared-player-integration). Official releases from 0.2.28 enable the frozen Kit revision recorded in the host lock. The installer includes the Kit bundle and its Tabler license, the NextFramePlayer project MIT license and the Kit's MediaPlayback license. Source archives without the project license require the authorized license path documented there. `build-info.json` records the dependency source commit and dirty state for that configuration.
 
 Existing output directories, files and symlinks are never overwritten or merged.
 Use a new `--output-dir PATH` for a rebuild of the same version. The script
