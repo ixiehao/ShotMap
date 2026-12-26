@@ -10,13 +10,15 @@ import NextFramePlayerKit
 /// its exact still-frame extraction, candidate selections and source timeline.
 @MainActor
 final class ManualVideoPlayback: ObservableObject {
+    typealias StateDelivery = @MainActor (@escaping @MainActor () -> Void) -> Void
     @Published private(set) var player: AVPlayer
     @Published private(set) var isPlaying = false
     @Published private(set) var currentTime = 0.0
     @Published private(set) var endCount = 0
 
     private let legacy = LegacyManualVideoPlayback()
-    private var session: PlaybackSession?
+    private let deliverState: StateDelivery
+    private(set) var session: PlaybackSession?
     private var legacyObservers: Set<AnyCancellable> = []
     private var sessionObservers: Set<AnyCancellable> = []
     private var expectedDuration = 0.0
@@ -28,7 +30,10 @@ final class ManualVideoPlayback: ObservableObject {
         case play(Double, duration: Double)
     }
 
-    init() {
+    init(deliverState: @escaping StateDelivery = { update in
+        Task { @MainActor in update() }
+    }) {
+        self.deliverState = deliverState
         player = legacy.player
         legacy.$currentTime.sink { [weak self] time in
             guard let self, self.session == nil else { return }
@@ -48,7 +53,7 @@ final class ManualVideoPlayback: ObservableObject {
     var usesNextFramePlayerKit: Bool { session != nil }
     var positionForSeek: Double {
         guard let session else { return legacy.positionForSeek }
-        guard session.isReady, !session.isSeeking, session.activeScrub == nil else { return currentTime }
+        guard pendingIntent == nil, session.isReady, !session.isSeeking, session.activeScrub == nil else { return currentTime }
         let seconds = session.player.currentTime().seconds
         return seconds.isFinite ? max(0, seconds) : currentTime
     }
@@ -71,7 +76,7 @@ final class ManualVideoPlayback: ObservableObject {
 
     private func observe(_ session: PlaybackSession) {
         session.$state.sink { [weak self, weak session] state in
-            Task { @MainActor in
+            self?.deliverState { [weak self, weak session] in
                 guard let self, let session, self.session === session, session.state == state else { return }
                 switch state {
                 case .ready:
@@ -102,7 +107,9 @@ final class ManualVideoPlayback: ObservableObject {
             Task { @MainActor in
                 guard let self, let session, self.session === session,
                       session.isValidCompletion(completion) else { return }
-                self.currentTime = session.confirmedTime
+                // The natural completion token represents the logical end,
+                // even if AVPlayer's final visible sample is slightly earlier.
+                self.currentTime = session.duration
                 self.isPlaying = false
                 self.endCount += 1
             }
@@ -151,7 +158,7 @@ final class ManualVideoPlayback: ObservableObject {
         let position = positionForSeek
         currentTime = position
         isPlaying = false
-        if session.isReady, session.isPlaying, !session.isSeeking, session.activeScrub == nil {
+        if pendingIntent == nil, session.isReady, session.isPlaying, !session.isSeeking, session.activeScrub == nil {
             session.togglePlayback()
         } else {
             // Cancel a still-loading play request or an in-flight resume seek.

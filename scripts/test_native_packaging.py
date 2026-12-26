@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Packaging failure boundaries; no real builds, disks or existing apps touched."""
 import os
+import json
 from pathlib import Path
 import plistlib
 import subprocess
@@ -11,6 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from verify_native_binary import verify
+from package_artifacts import stage_nextframeplayer, write_build_info, player_dependency
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/package_dmg.sh"
@@ -214,6 +216,90 @@ exit 0
             self.assertEqual(result.returncode, 73, result.stderr)
             self.assertEqual(list(destination.iterdir()), [sentinel])
             self.assertEqual(sentinel.read_text(), "keep")
+
+
+class SharedPlayerPackagingTests(unittest.TestCase):
+    def setUp(self):
+        fixture = tempfile.TemporaryDirectory(prefix="ShotMap Kit packaging ")
+        self.addCleanup(fixture.cleanup)
+        self.directory = Path(fixture.name)
+        self.player = self.directory / "NextFramePlayer"
+        self.binary_dir = self.directory / "binary"
+        self.resources = self.directory / "app/Contents/Resources"
+        self.bundle = self.binary_dir / "NextFramePlayer_NextFramePlayerKit.bundle"
+        self.tabler = self.bundle / "Contents/Resources/Tabler/LICENSE.txt"
+        self.vendor = self.player / "Vendor/MediaPlayback/LICENSE"
+        self.license = self.player / "LICENSE"
+        for file, content in ((self.tabler, "Tabler license"), (self.vendor, "Vendor license"),
+                              (self.license, "NextFramePlayer license")):
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_text(content)
+        env = {
+            "SHOTMAP_NEXTFRAMEPLAYER_PATH": str(self.player),
+            "SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT": "9" * 40,
+        }
+        self.environment = patch.dict(os.environ, env, clear=True)
+        self.environment.start()
+        self.addCleanup(self.environment.stop)
+        # Keep macOS tools available even with a deliberately isolated environment.
+        os.environ["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
+
+    def test_kit_stages_bundle_and_all_license_texts(self):
+        stage_nextframeplayer(self.binary_dir, self.resources)
+        self.assertEqual((self.resources / self.bundle.name / "Contents/Resources/Tabler/LICENSE.txt").read_bytes(),
+                         self.tabler.read_bytes())
+        self.assertEqual((self.resources / "Licenses/NextFramePlayer-MIT-LICENSE.txt").read_bytes(),
+                         self.license.read_bytes())
+        self.assertEqual((self.resources / "Licenses/NextFramePlayer-MediaPlayback-LICENSE.txt").read_bytes(),
+                         self.vendor.read_bytes())
+
+    def test_frozen_archive_requires_and_copies_supplied_project_license(self):
+        self.license.unlink()
+        with self.assertRaisesRegex(ValueError, "SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH"):
+            stage_nextframeplayer(self.binary_dir, self.resources)
+        self.assertFalse(self.resources.exists())
+        supplied = self.directory / "authorized-MIT.txt"
+        supplied.write_text("Corresponding project license")
+        os.environ["SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH"] = str(supplied)
+        stage_nextframeplayer(self.binary_dir, self.resources)
+        self.assertEqual((self.resources / "Licenses/NextFramePlayer-MIT-LICENSE.txt").read_bytes(), supplied.read_bytes())
+
+    def test_missing_kit_resource_license_rejects_partial_bundle(self):
+        self.tabler.unlink()
+        with self.assertRaisesRegex(ValueError, "Tabler/LICENSE.txt"):
+            stage_nextframeplayer(self.binary_dir, self.resources)
+        self.assertFalse(self.resources.exists())
+
+    def test_default_does_not_stage_kit_or_record_dependency(self):
+        os.environ.pop("SHOTMAP_NEXTFRAMEPLAYER_PATH")
+        stage_nextframeplayer(self.binary_dir, self.resources)
+        self.assertFalse(self.resources.exists())
+        destination = self.directory / "build-info.json"
+        with patch("package_artifacts.output", return_value="host"):
+            write_build_info(destination, "arm64", VERSION)
+        self.assertNotIn("nextframeplayer", json.loads(destination.read_text()))
+
+    def test_archive_build_info_records_exact_source_commit(self):
+        destination = self.directory / "build-info.json"
+        with patch("package_artifacts.output", return_value="host"):
+            write_build_info(destination, "arm64", VERSION)
+        self.assertEqual(json.loads(destination.read_text())["nextframeplayer"],
+                         {"source_commit": "9" * 40, "source_dirty": None})
+        os.environ.pop("SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT")
+        with self.assertRaisesRegex(ValueError, "SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT"):
+            player_dependency()
+
+    def test_checkout_build_info_records_actual_revision_and_dirty_state(self):
+        revision = "a" * 40
+        os.environ.pop("SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT")
+        with patch("package_artifacts.subprocess.check_output", return_value=str(self.player.resolve())), \
+             patch("package_artifacts.output", side_effect=[revision, " M Sources/player.swift"]):
+            self.assertEqual(player_dependency(), {"source_commit": revision, "source_dirty": True})
+        os.environ["SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT"] = "b" * 40
+        with patch("package_artifacts.subprocess.check_output", return_value=str(self.player.resolve())), \
+             patch("package_artifacts.output", return_value=revision):
+            with self.assertRaisesRegex(ValueError, "differs from its checkout"):
+                player_dependency()
 
 
 class BinaryVerificationTests(unittest.TestCase):

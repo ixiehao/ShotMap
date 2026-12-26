@@ -7,6 +7,10 @@
 The app includes MediaPlayback, a shared macOS module for timeline navigation
 and playback. Its [MIT license](Vendor/MediaPlayback/LICENSE) is bundled with the app.
 
+### NextFramePlayerKit (optional local preview)
+
+Builds that opt in to the local Kit include NextFramePlayer (MIT, © 2026 NextFramePlayer contributors) and its MediaPlayback snapshot. Their complete license texts are included as `NextFramePlayer-MIT-LICENSE.txt` and `NextFramePlayer-MediaPlayback-LICENSE.txt` in `Contents/Resources/Licenses`; the Kit resource bundle also includes its Tabler license.
+
 ### libwebp
 
 ShotMap includes libwebp 1.6.0 to encode WebP images. The [BSD-style license](Sources/CWebP/COPYING) and [patent grant](Sources/CWebP/PATENTS) are included with the app. Upstream: https://github.com/webmproject/libwebp.
@@ -46,6 +50,10 @@ These tools generate and verify the DMG during a local release build only. They 
 
 应用内置共享的 macOS 播放与定位模块 MediaPlayback，[MIT 许可证](Vendor/MediaPlayback/LICENSE)随应用提供。
 
+### NextFramePlayerKit（可选本地预览版）
+
+启用本地 Kit 的构建包含 NextFramePlayer（MIT，© 2026 NextFramePlayer contributors）及其 MediaPlayback 源码快照。完整许可证分别随应用存放在 `Contents/Resources/Licenses/NextFramePlayer-MIT-LICENSE.txt` 和 `NextFramePlayer-MediaPlayback-LICENSE.txt`，Kit 资源 bundle 内也包含其 Tabler 许可证。
+
 ### libwebp
 
 ShotMap 内置 libwebp 1.6.0，用于 WebP 编码。[BSD 风格许可证](Sources/CWebP/COPYING)和[专利授权](Sources/CWebP/PATENTS)随应用一并提供。项目地址：https://github.com/webmproject/libwebp。
@@ -84,6 +92,10 @@ ShotMap 原样内置 Tabler Icons Outline SVG，并以原生模板图像进行�
 ### MediaPlayback
 
 macOS の再生と位置指定を共通化する MediaPlayback を使用しています。[MIT ライセンス](Vendor/MediaPlayback/LICENSE)はアプリに同梱されています。
+
+### NextFramePlayerKit（オプションのローカルプレビュー）
+
+ローカル Kit を有効にしたビルドには、NextFramePlayer（MIT、© 2026 NextFramePlayer contributors）とその MediaPlayback ソーススナップショットが含まれます。完全なライセンスは `Contents/Resources/Licenses` 内の `NextFramePlayer-MIT-LICENSE.txt` と `NextFramePlayer-MediaPlayback-LICENSE.txt` にあり、Kit のリソースバンドルには Tabler のライセンスも含まれます。
 
 ### libwebp
 

@@ -70,7 +70,7 @@ stage=""
 readonly volume_name="ShotMap $version $architecture Installer"
 readonly scratch_path="$project_dir/.build/package-$architecture"
 export MACOSX_DEPLOYMENT_TARGET=13.0
-build_args=(-c release --scratch-path "$scratch_path")
+build_args=(--disable-sandbox --manifest-cache local -c release --scratch-path "$scratch_path")
 case "$architecture" in
   universal) build_args+=(--arch arm64 --arch x86_64) ;;
   *) build_args+=(--arch "$architecture") ;;
@@ -144,12 +144,7 @@ xcrun strip -S -x "$app_path/Contents/MacOS/$executable_name"
 verify_binary "$app_path/Contents/MacOS/$executable_name"
 ditto "$binary_dir/$bundle_name" "$app_path/Contents/Resources/$bundle_name"
 if [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" ]]; then
-  kit_bundle="NextFramePlayer_NextFramePlayerKit.bundle"
-  ditto "$binary_dir/$kit_bundle" "$app_path/Contents/Resources/$kit_bundle"
-  # Both embedded copies of MediaPlayback are MIT-licensed. The Kit bundle
-  # also carries the original Tabler icon resources and their MIT text.
-  ditto "$SHOTMAP_NEXTFRAMEPLAYER_PATH/Vendor/MediaPlayback/LICENSE" \
-    "$app_path/Contents/Resources/Licenses/NextFramePlayer-MediaPlayback-LICENSE.txt"
+  python3 "$project_dir/scripts/package_artifacts.py" stage-nextframeplayer "$binary_dir" "$app_path/Contents/Resources"
 fi
 ditto "Packaging/Info.plist" "$app_path/Contents/Info.plist"
 
@@ -243,55 +238,7 @@ validation_device=""
 (cd "$stage" && shasum -a 256 "$(basename "$dmg_path")" > "$(basename "$checksum_path")")
 
 # Record the actual toolchain/source state, not a claim of future OS testing.
-python3 - "$stage/build-info.json" "$architecture" "$version" <<'BUILD_INFO'
-import json, os, platform, re, subprocess, sys
-from pathlib import Path
-from datetime import datetime, timezone
-
-def output(*args):
-    return subprocess.check_output(args, text=True).strip()
-
-def player_dependency():
-    path = os.environ.get("SHOTMAP_NEXTFRAMEPLAYER_PATH")
-    if not path:
-        return None
-    dependency_root = Path(path).resolve()
-    revision = os.environ.get("SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT")
-    try:
-        top = subprocess.check_output(
-            ["git", "-C", str(dependency_root), "rev-parse", "--show-toplevel"],
-            text=True, stderr=subprocess.DEVNULL,
-        ).strip()
-    except subprocess.CalledProcessError:
-        top = None
-    if top and Path(top).resolve() == dependency_root:
-        actual = output("git", "-C", str(dependency_root), "rev-parse", "HEAD")
-        if revision and revision != actual:
-            raise ValueError("NextFramePlayer source commit differs from its checkout")
-        revision = actual
-        dirty = bool(output("git", "-C", str(dependency_root), "status", "--porcelain"))
-    else:
-        if not revision or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision):
-            raise ValueError("Set SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT for a source archive")
-        dirty = None
-    return {"source_commit": revision, "source_dirty": dirty}
-
-with open(sys.argv[1], "w") as file:
-    info = {
-        "version": sys.argv[3], "architecture": sys.argv[2], "minimum_macos": "13.0",
-        "source_commit": output("git", "rev-parse", "HEAD"),
-        "source_dirty": bool(output("git", "status", "--porcelain")),
-        "built_at": datetime.now(timezone.utc).isoformat(),
-        "host_architecture": platform.machine(), "host_macos": platform.mac_ver()[0],
-        "xcode": output("xcodebuild", "-version"), "swift": output("swift", "--version"),
-        "signing": "ad-hoc", "notarized": False,
-    }
-    dependency = player_dependency()
-    if dependency is not None:
-        info["nextframeplayer"] = dependency
-    json.dump(info, file, indent=2)
-    file.write("\n")
-BUILD_INFO
+python3 "$project_dir/scripts/package_artifacts.py" build-info "$stage/build-info.json" "$architecture" "$version"
 rm -rf "$iconset_build_dir"
 rm "$background_path"
 # Darwin's exclusive rename atomically publishes the whole verified directory.

@@ -60,12 +60,18 @@ The default checkout uses ShotMap's existing native player and has no external p
 Use separate build directories for the two configurations:
 
 ```sh
-swift test --disable-sandbox --scratch-path .build/legacy-tests
+swift test --disable-sandbox --manifest-cache local --scratch-path .build/legacy-tests
 SHOTMAP_NEXTFRAMEPLAYER_PATH=/absolute/path/NextFramePlayer \
-  swift test --disable-sandbox --scratch-path .build/nextframe-tests
+  swift test --disable-sandbox --manifest-cache local --scratch-path .build/nextframe-tests
 ```
 
-To create a local, private preview installer with the Kit linked, set the same environment variable before invoking `scripts/package_dmg.sh` with a new `--output-dir`. The script copies the Kit resource bundle and records the dependency source commit in `build-info.json`. For a Git archive of a known source commit, additionally set `SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT` to the exact archive commit. Only locally authorized copies are distributed; the public release workflow remains the normal standalone build.
+The Kit-enabled media tests verify the same ready session and native player through playback, pause, scrubbing, exact seek, natural completion, and replay. They also exercise replacing distinct media, pending intents, fallback, and release while loading or playing. The still-frame comparison captures the confirmed player position from the current item's source and checks it against ShotMap's own extraction at the requested time. Missing-file transport tests exercise the Legacy fallback in both configurations.
+
+To create a local, private preview installer with the Kit linked, set the same environment variable before invoking `scripts/package_dmg.sh` with a new `--output-dir`. The script includes the Kit resource bundle, the NextFramePlayer MIT license and its vendored MediaPlayback license. The Tabler license stays inside the Kit bundle. The dependency checkout commit and dirty state are recorded in `build-info.json`.
+
+For a Git archive of a known source commit, also set `SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT` to the exact archive commit. The frozen `Kit-v0.2.2` archive (`07faf3a`) contains the NextFramePlayer root `LICENSE`, the MediaPlayback license and the Tabler license. The older `Kit-v0.2.1` archive (`9ab121e`) predates the root `LICENSE` file. For that older archive, supply the official NextFramePlayer MIT license from the authorized checkout using `SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH=/absolute/path/to/NextFramePlayer/LICENSE`. Packaging rejects missing or empty license files. `scripts/test_native_packaging.py` verifies these resource and provenance paths as well as the default build.
+
+Verify the frozen Kit inputs and the host lock using NextFramePlayer's `Scripts/kit-status.sh` and integration specification before endorsing a new lock. The public release workflow uses the standalone build. Only locally authorized copies are distributed.
 
 ## Packaging and assets
 
