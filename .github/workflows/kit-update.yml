@@ -9,8 +9,6 @@ permissions:
 jobs:
   kit-update:
     uses: ixiehao/NextFramePlayer/.github/workflows/check-host-kit.yml@main
-    with:
-      host-ref: codex/nextframeplayer-integration
     permissions:
       contents: read
       issues: write
