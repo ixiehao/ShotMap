@@ -3,6 +3,30 @@
 All notable user-facing changes are recorded here. Stable releases remain
 available on the [GitHub Releases page](https://github.com/ixiehao/ShotMap/releases).
 
+## v0.2.28 — 2026-12-26
+
+### English
+
+- The Manual Frame Editor now uses NextFramePlayerKit 0.2.2 for playback, precise seeking and frame-by-frame navigation. Playback, the preview and timecode stay synchronized, including when scrubbing or replaying from the end.
+- Improved handling of media changes, loading, playback errors and unsupported sources. ShotMap retains its automatic frame selection and storyboard export workflow.
+
+### 中文
+
+- 手动选帧编辑器采用 NextFramePlayerKit 0.2.2 处理播放、精确定位与逐帧浏览，改进拖动定位及片尾重播时画面、播放状态与时间码的同步。
+- 改善换片、加载、播放错误与不支持媒体的处理。ShotMap 保留自动选帧与分镜图导出流程。
+
+### 日本語
+
+- 手動フレームエディタに NextFramePlayerKit 0.2.2 を採用し、再生、正確なシーク、コマ送りを改善しました。スクラブ時や動画末尾からの再生時も、プレビュー、再生状態、タイムコードが連動します。
+- 動画の切り替え、読み込み、再生エラー、非対応メディアへの対応を改善しました。自動コマ選択とコンタクトシートの書き出しは引き続き利用できます。
+
+### 한국어
+
+- 수동 프레임 편집기에 NextFramePlayerKit 0.2.2를 적용해 재생, 정확한 탐색 및 프레임 단위 이동을 개선했습니다. 스크러빙하거나 영상 끝에서 다시 재생할 때도 미리보기, 재생 상태, 타임코드가 동기화됩니다.
+- 동영상 전환, 로딩, 재생 오류 및 지원하지 않는 미디어의 처리를 개선했습니다. 자동 프레임 선택과 스토리보드 내보내기 기능은 계속 제공됩니다.
+
+macOS 13 or later. Separate Apple Silicon and Intel DMGs. Ad-hoc signed, not notarized.
+
 ## v0.2.27 — 2026-12-24
 
 ### English

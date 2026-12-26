@@ -5,22 +5,38 @@ Releases.
 
 1. Update `CFBundleShortVersionString` and `CFBundleVersion` in
    `Packaging/Info.plist`, then update `CHANGELOG.md`.
-2. Run the same verification gate used by CI before running
-   `./scripts/package_dmg.sh`:
+2. Run the same verification gate used by CI with the default build, then repeat
+   the full test suite and both strict native builds with the frozen
+   NextFramePlayerKit revision from `NextFramePlayerKit.lock.json`. Official
+   macOS installers from 0.2.28 must include that Kit. Use a clean Git checkout
+   at the exact locked commit or a Git archive of that commit; verify the
+   published Kit tag resolves to it. Set `SHOTMAP_NEXTFRAMEPLAYER_PATH` to the
+   verified source directory and, for a source archive,
+   `SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT` to the full locked commit. Use
+   independent SwiftPM scratch paths for the two configurations.
+
+   Default verification commands:
 
    ```sh
-   swift test
+   swift test --disable-sandbox --manifest-cache local --scratch-path .build/release-legacy-tests
    python3 scripts/test_native_packaging.py
-   swift build -c release --arch arm64 --scratch-path .build/package-arm64 \
+   swift build --disable-sandbox --manifest-cache local -c release --arch arm64 --scratch-path .build/release-legacy-arm64 \
      -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
-   swift build -c release --arch x86_64 --scratch-path .build/package-x86_64 \
+   swift build --disable-sandbox --manifest-cache local -c release --arch x86_64 --scratch-path .build/release-legacy-x86_64 \
      -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors
    ```
 
    This catches strict-concurrency regressions before each native DMG is
    assembled. The release build must complete without project warnings; inspect
    any toolchain-level architecture warning rather than suppressing it.
-3. The packaging script derives the filename from `Packaging/Info.plist`,
+3. Keep the verified Kit environment enabled when running
+   `./scripts/package_dmg.sh` for both official native installers. Check the
+   Kit commit in each `build-info.json`, the Kit resource bundle and the three
+   Kit license texts (project MIT, MediaPlayback MIT, Tabler MIT) in each mounted
+   final DMG against the frozen source. Exercise the installed editor with an
+   authorized video, including playback, seeking, scrubbing, replay, and export.
+
+   The packaging script derives the filename from `Packaging/Info.plist`,
    verifies the signature and DMG, remounts the final compressed artifact,
    checks its Finder metadata and `/Applications` link, confirms each native
    package contains exactly its requested CPU slice with macOS 13.0 minimum,
