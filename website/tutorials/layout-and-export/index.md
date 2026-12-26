@@ -1,6 +1,6 @@
 # Make a square WebP storyboard with video details · ShotMap
 
-> Set a 1:1 layout, keep the timecodes and add the source video’s details.
+> Reshape a ShotMap storyboard to 1:1 and export WebP with timecodes and the source video’s details, ready for social posts and contact sheets.
 
 <https://ixiehao.github.io/ShotMap/tutorials/layout-and-export/>
 

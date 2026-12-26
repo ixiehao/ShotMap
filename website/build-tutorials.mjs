@@ -56,7 +56,7 @@ export function tutorialPages(stylesheet) {
     const localeLinks = languages.map(id => `<a href="${root + route(id, key)}" lang="${htmlLanguage(id)}" hreflang="${htmlLanguage(id)}"${id === language ? ' aria-current="page"' : ""}>${languageNames[id]}</a>`).join("\n          ");
     const schema = JSON.stringify({
       "@context": "https://schema.org", "@type": "Article", headline: guide.title,
-      description: guide.summary, inLanguage: htmlLanguage(language), url,
+      description: guide.description ?? guide.summary, inLanguage: htmlLanguage(language), url,
       mainEntityOfPage: url, image: siteURL + image, author: { "@type": "Person", name: "ixiehao" }
     }).replaceAll("<", "\\u003c");
     const content = `<!doctype html>
@@ -65,14 +65,14 @@ export function tutorialPages(stylesheet) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${escape(guide.title)} · ShotMap</title>
-    <meta name="description" content="${escape(guide.summary)}" />
+    <meta name="description" content="${escape(guide.description ?? guide.summary)}" />
     <link rel="canonical" href="${url}" />
 ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" href="${href}" />`).join("\n")}
     <link rel="alternate" type="text/markdown" href="${url}index.md" />
     <link rel="describedby" type="text/plain" href="${siteURL}llms.txt" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="${escape(guide.title)}" />
-    <meta property="og:description" content="${escape(guide.summary)}" />
+    <meta property="og:description" content="${escape(guide.description ?? guide.summary)}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:locale" content="${{ en: "en_US", zh: "zh_CN", ja: "ja_JP" }[language]}" />
     <meta property="og:image" content="${websiteShareImage(language)}" />
@@ -83,7 +83,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
     <meta property="og:image:alt" content="${shareAlt}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escape(guide.title)}" />
-    <meta name="twitter:description" content="${escape(guide.summary)}" />
+    <meta name="twitter:description" content="${escape(guide.description ?? guide.summary)}" />
     <meta name="twitter:image" content="${websiteShareImage(language)}" />
     <meta name="twitter:image:alt" content="${shareAlt}" />
     <link rel="icon" href="${root}favicon.svg" type="image/svg+xml" />

@@ -1,6 +1,6 @@
 # 导出带视频信息的方形 WebP 分镜图 · ShotMap
 
-> 将分镜图设为 1:1，保留时间码并加入源视频信息。
+> 把 ShotMap 分镜图改成 1:1 方形布局，导出带时间码与源视频信息的 WebP，适合社交发布、素材对照与快速预览。
 
 <https://ixiehao.github.io/ShotMap/zh/tutorials/layout-and-export/>
 

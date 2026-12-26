@@ -1,6 +1,6 @@
 # 動画情報付きの正方形の絵コンテを WebP で書き出す · ShotMap
 
-> 1:1 のレイアウトで、タイムコードと元の動画情報を表示します。
+> ShotMap の絵コンテを 1:1 の正方形に変更し、タイムコードと元動画の情報を載せた WebP として書き出す手順です。
 
 <https://ixiehao.github.io/ShotMap/ja/tutorials/layout-and-export/>
 

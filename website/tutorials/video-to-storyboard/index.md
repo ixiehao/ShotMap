@@ -1,6 +1,6 @@
 # Turn an MP4 into a 3 × 3 storyboard on Mac · ShotMap
 
-> Automatically pick nine frames from one video and save them as a single JPG.
+> Turn one MP4 into a 3 × 3 JPG storyboard on a Mac: pick nine frames automatically, keep timestamps, and check the saved file in Finder.
 
 <https://ixiehao.github.io/ShotMap/tutorials/video-to-storyboard/>
 

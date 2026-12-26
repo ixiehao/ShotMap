@@ -1,6 +1,6 @@
 # 在 Mac 上将 MP4 生成 3 × 3 分镜图 · ShotMap
 
-> 从一段视频自动选取九帧，拼成一张 JPG。
+> 在 Mac 上用 ShotMap 把一段 MP4 生成 3 × 3 分镜图 JPG：自动选取九帧、保留时间码，并在访达中核对已保存的文件。
 
 <https://ixiehao.github.io/ShotMap/zh/tutorials/video-to-storyboard/>
 

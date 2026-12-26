@@ -1,6 +1,6 @@
 # Choose and replace frames in a ShotMap storyboard · ShotMap
 
-> Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.
+> Replace a frame in an existing storyboard: scrub the timeline, pick a moment by hand, let Smart select fill the other eight slots, and save the new JPG.
 
 <https://ixiehao.github.io/ShotMap/tutorials/choose-frames/>
 

@@ -14,6 +14,7 @@ export const tutorialCopy = {
       "video-to-storyboard": {
         title: "Turn an MP4 into a 3 × 3 storyboard on Mac",
         summary: "Automatically pick nine frames from one video and save them as a single JPG.",
+        description: "Turn one MP4 into a 3 × 3 JPG storyboard on a Mac: pick nine frames automatically, keep timestamps, and check the saved file in Finder.",
         steps: [
           "Drag Color Trail.mp4 into the video queue. You can also use the + button in the queue header.",
           "In **Storyboard Settings**, select **3 × 3**, **Match video**, **1,920 px** and **JPG**. Keep the ivory background and turn on **Show timestamps**. Leave the filename and video info switches off.",
@@ -26,6 +27,7 @@ export const tutorialCopy = {
       "choose-frames": {
         title: "Choose and replace frames in a ShotMap storyboard",
         summary: "Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.",
+        description: "Replace a frame in an existing storyboard: scrub the timeline, pick a moment by hand, let Smart select fill the other eight slots, and save the new JPG.",
         steps: [
           "Create the 3 × 3 JPG from Color Trail.mp4, select its preview and open **Select frames** at the bottom right.",
           "Enter **00:00:13.250** in the timeline time field and press Return. Use the −1 or +1 controls to inspect neighboring frames if needed.",
@@ -39,6 +41,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "Make a square WebP storyboard with video details",
         summary: "Set a 1:1 layout, keep the timecodes and add the source video’s details.",
+        description: "Reshape a ShotMap storyboard to 1:1 and export WebP with timecodes and the source video’s details, ready for social posts and contact sheets.",
         steps: [
           "Add Color Trail.mp4 to the queue. In **Storyboard Settings**, choose **3 × 3**, **Square 1:1** and **1,920 px**.",
           "Choose the navy swatch, keep **Show timestamps** on and turn on **Show video info**. The info block includes the filename, so leave the separate filename switch off.",
@@ -65,6 +68,7 @@ export const tutorialCopy = {
       "video-to-storyboard": {
         title: "在 Mac 上将 MP4 生成 3 × 3 分镜图",
         summary: "从一段视频自动选取九帧，拼成一张 JPG。",
+        description: "在 Mac 上用 ShotMap 把一段 MP4 生成 3 × 3 分镜图 JPG：自动选取九帧、保留时间码，并在访达中核对已保存的文件。",
         steps: [
           "把 Color Trail.mp4 拖入视频队列，也可以点击队列标题旁的 + 按钮添加。",
           "在**分镜设置**中选择 **3 × 3**、**随视频**、**1920 px** 和 **JPG**。保留米白色底色，开启**显示时间码**，关闭文件名和视频信息开关。",
@@ -77,6 +81,7 @@ export const tutorialCopy = {
       "choose-frames": {
         title: "在 ShotMap 中手动选帧并替换分镜画面",
         summary: "用时间轴定位想要的瞬间，手动保留一帧，再自动补齐剩余位置。",
+        description: "在已有分镜图中替换画面：用时间轴定位想要的瞬间，手动保留一帧，再用智能选择补齐其余八格，确认 9 / 9 后保存新的 JPG。",
         steps: [
           "先用 Color Trail.mp4 生成 3 × 3 的 JPG。在主界面选中该分镜图，点击右下角的**手动选帧**。",
           "在时间框输入 **00:00:13.250**，按回车定位。需要查看前后相邻画面时，用 −1 或 +1 逐帧微调。",
@@ -90,6 +95,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "导出带视频信息的方形 WebP 分镜图",
         summary: "将分镜图设为 1:1，保留时间码并加入源视频信息。",
+        description: "把 ShotMap 分镜图改成 1:1 方形布局，导出带时间码与源视频信息的 WebP，适合社交发布、素材对照与快速预览。",
         steps: [
           "将 Color Trail.mp4 加入队列，在**分镜设置**中选择 **3 × 3**、**方形 1:1** 和 **1920 px**。",
           "选择深蓝色底色，保留**显示时间码**，开启**显示视频信息**。信息区已包含文件名，单独的文件名开关可以保持关闭。",
@@ -116,6 +122,7 @@ export const tutorialCopy = {
       "video-to-storyboard": {
         title: "Mac で MP4 から 3 × 3 の絵コンテを作る",
         summary: "動画から 9 コマを自動で選び、1 枚の JPG にまとめます。",
+        description: "Mac の ShotMap で MP4 から 3 × 3 の絵コンテ JPG を作る手順。9 コマを自動選択し、タイムコードを残して保存結果を Finder で確認します。",
         steps: [
           "Color Trail.mp4 を動画のキューにドラッグします。キューの見出し横にある + ボタンからも追加できます。",
           "**絵コンテ設定**で **3 × 3**、**動画に合わせる**、**1920 px**、**JPG** を選びます。アイボリーの背景色とタイムコード表示を使い、ファイル名と動画情報の表示はオフにします。",
@@ -128,6 +135,7 @@ export const tutorialCopy = {
       "choose-frames": {
         title: "ShotMap の絵コンテで使うコマを手動で選ぶ",
         summary: "タイムラインで使いたいコマを見つけ、残りのマスを自動選択で埋めます。",
+        description: "作成済みの絵コンテでコマを差し替える手順。タイムラインで瞬間を探し、1 コマを手動で選び、残り 8 マスをスマート選択で埋めて保存します。",
         steps: [
           "Color Trail.mp4 で 3 × 3 の JPG を作ります。プレビューを選び、右下の**コマを選ぶ**をクリックします。",
           "タイムコード欄に **00:00:13.250** と入力して Return キーを押します。前後のコマを確認するときは −1 または +1 を使います。",
@@ -141,6 +149,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "動画情報付きの正方形の絵コンテを WebP で書き出す",
         summary: "1:1 のレイアウトで、タイムコードと元の動画情報を表示します。",
+        description: "ShotMap の絵コンテを 1:1 の正方形に変更し、タイムコードと元動画の情報を載せた WebP として書き出す手順です。",
         steps: [
           "Color Trail.mp4 をキューに追加し、**絵コンテ設定**で **3 × 3**、**正方形 1:1**、**1920 px** を選びます。",
           "紺色の背景を選び、タイムコード表示をオンのまま、**動画情報を表示**をオンにします。動画情報にファイル名が含まれるため、ファイル名の表示はオフのままで構いません。",

@@ -1,6 +1,6 @@
 # ShotMap の絵コンテで使うコマを手動で選ぶ · ShotMap
 
-> タイムラインで使いたいコマを見つけ、残りのマスを自動選択で埋めます。
+> 作成済みの絵コンテでコマを差し替える手順。タイムラインで瞬間を探し、1 コマを手動で選び、残り 8 マスをスマート選択で埋めて保存します。
 
 <https://ixiehao.github.io/ShotMap/ja/tutorials/choose-frames/>
 

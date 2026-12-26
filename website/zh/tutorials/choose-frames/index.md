@@ -1,6 +1,6 @@
 # 在 ShotMap 中手动选帧并替换分镜画面 · ShotMap
 
-> 用时间轴定位想要的瞬间，手动保留一帧，再自动补齐剩余位置。
+> 在已有分镜图中替换画面：用时间轴定位想要的瞬间，手动保留一帧，再用智能选择补齐其余八格，确认 9 / 9 后保存新的 JPG。
 
 <https://ixiehao.github.io/ShotMap/zh/tutorials/choose-frames/>
 

@@ -1,6 +1,6 @@
 # Mac で MP4 から 3 × 3 の絵コンテを作る · ShotMap
 
-> 動画から 9 コマを自動で選び、1 枚の JPG にまとめます。
+> Mac の ShotMap で MP4 から 3 × 3 の絵コンテ JPG を作る手順。9 コマを自動選択し、タイムコードを残して保存結果を Finder で確認します。
 
 <https://ixiehao.github.io/ShotMap/ja/tutorials/video-to-storyboard/>
 
