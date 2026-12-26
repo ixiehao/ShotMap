@@ -146,6 +146,9 @@ ditto "$binary_dir/$bundle_name" "$app_path/Contents/Resources/$bundle_name"
 if [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" ]]; then
   kit_bundle="NextFramePlayer_NextFramePlayerKit.bundle"
   ditto "$binary_dir/$kit_bundle" "$app_path/Contents/Resources/$kit_bundle"
+  kit_license="${SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH:-$SHOTMAP_NEXTFRAMEPLAYER_PATH/LICENSE}"
+  [[ -s "$kit_license" ]] || { printf 'NextFramePlayer project license missing: %s\n' "$kit_license" >&2; exit 1; }
+  ditto "$kit_license" "$app_path/Contents/Resources/Licenses/NextFramePlayer-LICENSE.txt"
   # Both embedded copies of MediaPlayback are MIT-licensed. The Kit bundle
   # also carries the original Tabler icon resources and their MIT text.
   ditto "$SHOTMAP_NEXTFRAMEPLAYER_PATH/Vendor/MediaPlayback/LICENSE" \

@@ -75,3 +75,6 @@ The build tools use MIT licenses; see their upstream sources:
 [dmgbuild](https://github.com/dmgbuild/dmgbuild),
 [ds_store](https://github.com/dmgbuild/ds_store),
 [mac_alias](https://github.com/dmgbuild/mac_alias).
+# NextFramePlayerKit license when enabled
+
+The installer copies the Kit project license from `$SHOTMAP_NEXTFRAMEPLAYER_PATH/LICENSE`, the Kit MediaPlayback license, and the Kit resource bundle including the Tabler license. Packaging fails if the project license is missing. For the legacy `Kit-v0.2.1` archive, set `SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH` to the matching project MIT license from NextFramePlayer commit `839b0ff`; inspect all three texts in the final installer.
