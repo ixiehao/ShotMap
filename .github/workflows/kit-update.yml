@@ -1,0 +1,16 @@
+name: Check NextFramePlayerKit updates
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  kit-update:
+    uses: ixiehao/NextFramePlayer/.github/workflows/check-host-kit.yml@main
+    with:
+      host-ref: codex/nextframeplayer-integration
+    permissions:
+      contents: read
+      issues: write
