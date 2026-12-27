@@ -38,6 +38,7 @@ export default {
   faqFourQuestion: "스토리보드 이미지는 어디에 저장되나요?", faqFourAnswer: "기본적으로 원본 동영상과 같은 폴더에 저장됩니다. 저장 버튼으로 다른 위치를 선택할 수도 있습니다.",
   ctaEyebrow: "찾던 동영상이 있나요?", ctaTitle: "내 동영상을 더 편하게 살펴보세요.", ctaDetail: "첫 스토리보드를 Mac에서 만들어 보세요. 무료 오픈 소스 앱이며 7개 언어를 지원합니다.",
   ctaGithub: "GitHub에서 보기", github: "GitHub", releases: "릴리스", feedback: "의견 보내기",
+  starAsk: "ShotMap이 유용하다면 GitHub에서 스타를 눌러 주세요.",
   productAlt: "동영상 목록, 스토리보드 미리보기, 설정 패널이 있는 ShotMap 한국어 작업 화면",
   manualAlt: "플레이어, 타임라인, 후보 프레임이 있는 ShotMap 한국어 프레임 선택 화면",
   companion: "원본 영상에 태그를 달고 태그나 장면으로 검색하고 싶다면 <a href=\"https://ixiehao.github.io/VideoLocator/\">Video Locator</a>로 개인 영상 라이브러리를 관리하세요."

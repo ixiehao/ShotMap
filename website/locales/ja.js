@@ -38,6 +38,7 @@ export default {
   faqFourQuestion: "作成した画像はどこに保存されますか？", faqFourAnswer: "標準では元動画と同じフォルダに保存されます。「別名で保存」で別の場所も選べます。",
   ctaEyebrow: "あの動画を、もう一度", ctaTitle: "動画を、もっと見返しやすく。", ctaDetail: "まずは一本の動画から。Macで使える無料・オープンソースのアプリ。7言語に対応しています。",
   ctaGithub: "GitHubで見る", github: "GitHub", releases: "リリース", feedback: "フィードバック",
+  starAsk: "ShotMap が役に立ったら、GitHub でスターを付けていただけると嬉しいです。",
   productAlt: "ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示",
   manualAlt: "ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示",
   companion: "元動画にタグを付け、あとからタグや場面で探したい場合は、個人用動画ライブラリを管理できる <a href=\"https://ixiehao.github.io/VideoLocator/ja/\">Video Locator</a> をお試しください。"

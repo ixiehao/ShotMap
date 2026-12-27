@@ -74,5 +74,6 @@ export default {
   github: "GitHub",
   releases: "Релизы",
   feedback: "Обратная связь",
+  starAsk: "Если ShotMap вам полезен, поставьте звезду на GitHub — так о нём узнает больше людей.",
   companion: "Чтобы ставить теги в исходных видео и искать по сценам или тегам в личной видеотеке, попробуйте <a href=\"https://ixiehao.github.io/VideoLocator/\">Video Locator</a>."
 };

@@ -122,4 +122,6 @@ Créez votre première planche sur Mac. Gratuit, open source et disponible en se
 
 Pour poser des tags dans les vidéos d’origine et retrouver une scène plus tard, utilisez [Video Locator](https://ixiehao.github.io/VideoLocator/) pour gérer votre vidéothèque personnelle.
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versions](https://github.com/ixiehao/ShotMap/releases) [Vos retours](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[Si ShotMap vous est utile, ajoutez-lui une étoile sur GitHub : cela aide d’autres personnes à le découvrir.](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versions](https://github.com/ixiehao/ShotMap/releases) [Vos retours](https://github.com/ixiehao/ShotMap/issues/new/choose)

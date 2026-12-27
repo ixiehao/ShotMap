@@ -71,6 +71,7 @@ export default {
   "github": "GitHub",
   "releases": "版本发布",
   "feedback": "反馈",
+  starAsk: "如果 ShotMap 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。",
   "productAlt": "ShotMap 中文工作区：视频队列、分镜预览和设置面板",
   "manualAlt": "ShotMap 中文手动选择画面：播放器、时间轴和候选画面",
   "companion": "想给原视频里的片段加标签，之后按标签或画面查找？用 <a href=\"https://ixiehao.github.io/VideoLocator/zh/\">Video Locator</a> 管理私人素材库。"

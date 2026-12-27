@@ -132,4 +132,6 @@ Make your first storyboard on your Mac. Free, open source, and available in seve
 
 Want to tag scenes in the original videos and search them later? Try [Video Locator](https://ixiehao.github.io/VideoLocator/) for your private video library.
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Releases](https://github.com/ixiehao/ShotMap/releases) [Feedback](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[If ShotMap is useful to you, give it a star on GitHub — it helps more people find it.](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Releases](https://github.com/ixiehao/ShotMap/releases) [Feedback](https://github.com/ixiehao/ShotMap/issues/new/choose)

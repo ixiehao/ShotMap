@@ -122,4 +122,6 @@ ShotMap работает на macOS 13 или новее. На странице 
 
 Чтобы ставить теги в исходных видео и искать по сценам или тегам в личной видеотеке, попробуйте [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Релизы](https://github.com/ixiehao/ShotMap/releases) [Обратная связь](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[Если ShotMap вам полезен, поставьте звезду на GitHub — так о нём узнает больше людей.](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Релизы](https://github.com/ixiehao/ShotMap/releases) [Обратная связь](https://github.com/ixiehao/ShotMap/issues/new/choose)

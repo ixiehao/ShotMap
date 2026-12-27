@@ -71,6 +71,7 @@ export default {
   "github": "GitHub",
   "releases": "Releases",
   "feedback": "Feedback",
+  starAsk: "If ShotMap is useful to you, give it a star on GitHub — it helps more people find it.",
   "productAlt": "ShotMap workspace showing the video queue, storyboard preview, and settings panel",
   "manualAlt": "ShotMap Manual Frame Editor with player, timeline, and candidate frames",
   "companion": "Want to tag scenes in the original videos and search them later? Try <a href=\"https://ixiehao.github.io/VideoLocator/\">Video Locator</a> for your private video library."

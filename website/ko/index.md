@@ -122,4 +122,6 @@ macOS 13 이상을 지원합니다. 릴리스 페이지에서 Apple Silicon(M �
 
 원본 영상에 태그를 달고 태그나 장면으로 검색하고 싶다면 [Video Locator](https://ixiehao.github.io/VideoLocator/)로 개인 영상 라이브러리를 관리하세요.
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [릴리스](https://github.com/ixiehao/ShotMap/releases) [의견 보내기](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[ShotMap이 유용하다면 GitHub에서 스타를 눌러 주세요.](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [릴리스](https://github.com/ixiehao/ShotMap/releases) [의견 보내기](https://github.com/ixiehao/ShotMap/issues/new/choose)

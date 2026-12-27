@@ -42,6 +42,7 @@ export default {
   ctaEyebrow: "PRÊT À RETROUVER VOS VIDÉOS ?", ctaTitle: "Vos vidéos, plus faciles à parcourir.",
   ctaDetail: "Créez votre première planche sur Mac. Gratuit, open source et disponible en sept langues.",
   ctaGithub: "Voir sur GitHub", github: "GitHub", releases: "Versions", feedback: "Vos retours",
+  starAsk: "Si ShotMap vous est utile, ajoutez-lui une étoile sur GitHub : cela aide d’autres personnes à le découvrir.",
   productAlt: "ShotMap en français : liste des vidéos, aperçu de la planche et réglages",
   manualAlt: "Choix manuel des images en français : lecteur, chronologie et galerie",
   companion: "Pour poser des tags dans les vidéos d’origine et retrouver une scène plus tard, utilisez <a href=\"https://ixiehao.github.io/VideoLocator/\">Video Locator</a> pour gérer votre vidéothèque personnelle."

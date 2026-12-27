@@ -42,6 +42,7 @@ export default {
   ctaEyebrow: "¿BUSCAMOS ESE VÍDEO?", ctaTitle: "Tus vídeos, más fáciles de revisar.",
   ctaDetail: "Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete idiomas.",
   ctaGithub: "Ver en GitHub", github: "GitHub", releases: "Versiones", feedback: "Comentarios",
+  starAsk: "Si ShotMap te resulta útil, dale una estrella en GitHub: ayuda a que más gente lo descubra.",
   productAlt: "ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes",
   manualAlt: "Selección de fotogramas en español con reproductor, línea de tiempo y galería",
   companion: "Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con <a href=\"https://ixiehao.github.io/VideoLocator/\">Video Locator</a>."

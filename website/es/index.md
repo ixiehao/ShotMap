@@ -122,4 +122,6 @@ Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete 
 
 Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con [Video Locator](https://ixiehao.github.io/VideoLocator/).
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versiones](https://github.com/ixiehao/ShotMap/releases) [Comentarios](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[Si ShotMap te resulta útil, dale una estrella en GitHub: ayuda a que más gente lo descubra.](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versiones](https://github.com/ixiehao/ShotMap/releases) [Comentarios](https://github.com/ixiehao/ShotMap/issues/new/choose)

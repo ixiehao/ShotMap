@@ -132,4 +132,6 @@ macOS 13以降に対応しています。リリースページで、Apple Silico
 
 元動画にタグを付け、あとからタグや場面で探したい場合は、個人用動画ライブラリを管理できる [Video Locator](https://ixiehao.github.io/VideoLocator/ja/) をお試しください。
 
-© 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [リリース](https://github.com/ixiehao/ShotMap/releases) [フィードバック](https://github.com/ixiehao/ShotMap/issues/new/choose)
+[ShotMap が役に立ったら、GitHub でスターを付けていただけると嬉しいです。](https://github.com/ixiehao/ShotMap)
+
+ © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [リリース](https://github.com/ixiehao/ShotMap/releases) [フィードバック](https://github.com/ixiehao/ShotMap/issues/new/choose)

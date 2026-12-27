@@ -163,7 +163,11 @@ html:lang(en) .hero h1 { font-size: clamp(32px, 11.5cqi, 56px); }
 .final-cta .related-tool { max-width: 64ch; margin: 24px auto 0; color: var(--muted); font-size: .9375rem; }
 .related-tool a { color: var(--blue-hover); text-decoration: underline; text-underline-offset: .2em; }
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding-block: 24px 34px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
-footer span:nth-child(2) { margin-right: auto; color: var(--muted); font-weight: 640; }
+.star-ask { flex: 1 0 100%; display: flex; margin: 0; font-size: 13px; }
+.star-ask a { display: inline-flex; gap: 7px; color: var(--blue); }
+.star-ask a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.star-ask svg { width: 14px; height: 14px; flex: none; margin-top: .2em; fill: currentColor; }
+footer .foot-product { margin-right: auto; color: var(--muted); font-weight: 640; }
 
 @media (max-width: 980px) {
   .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "sample" "install"; gap: 24px; padding-block: 72px; }
@@ -207,7 +211,7 @@ footer span:nth-child(2) { margin-right: auto; color: var(--muted); font-weight:
   .cta-actions { align-items: stretch; flex-direction: column; gap: 12px; }
   .cta-actions .button { width: 100%; }
   footer { gap: 12px 16px; }
-  footer span:nth-child(2) { width: 100%; margin-right: 0; }
+  footer .foot-product { width: 100%; margin-right: 0; }
 }
 @media (max-width: 390px) {
   .brand span { display: none; }
