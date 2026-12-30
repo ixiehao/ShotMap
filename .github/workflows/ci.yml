@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     name: Swift tests
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -20,6 +20,8 @@ jobs:
         run: python3 scripts/verify_public_project.py
       - name: Test native packaging safeguards
         run: python3 scripts/test_native_packaging.py
+      - name: Test release verification tools
+        run: python3 -B scripts/test_verify_release.py
       - name: Run tests
         run: bash scripts/run_swift_ci_tests.sh
 
