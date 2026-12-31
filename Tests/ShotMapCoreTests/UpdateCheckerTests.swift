@@ -52,7 +52,7 @@ final class UpdateCheckerTests: XCTestCase {
             if request.url?.host == "api.github.com" {
                 return (Data(), HTTPURLResponse(url: self.url, statusCode: 403, httpVersion: nil, headerFields: nil)!)
             }
-            XCTAssertEqual(request.url?.absoluteString, "https://github.com/ixiehao/ShotMap/releases/latest")
+            XCTAssertEqual(request.url?.absoluteString, "https://github.com/ixiehao/ClipArray/releases/latest")
             return (Data(), HTTPURLResponse(url: latest, statusCode: 200, httpVersion: nil, headerFields: nil)!)
         })
         await checker.checkForUpdate()
