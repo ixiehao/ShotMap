@@ -4,7 +4,7 @@ import XCTest
 
 @MainActor
 final class UpdateCheckerTests: XCTestCase {
-    private let url = URL(string: "https://api.github.com/repos/ixiehao/ShotMap/releases/latest")!
+    private let url = URL(string: "https://api.github.com/repos/ixiehao/ClipArray/releases/latest")!
 
     func testFailedAutomaticCheckRetriesAfterOneMinuteAndFindsUpdate() async throws {
         var time = Date(timeIntervalSince1970: 1_000)
@@ -46,13 +46,13 @@ final class UpdateCheckerTests: XCTestCase {
 
     func testRateLimitedAPIUsesTrustedLatestPageRedirect() async throws {
         var requests = 0
-        let latest = URL(string: "https://github.com/ixiehao/ShotMap/releases/tag/v0.2.19")!
+        let latest = URL(string: "https://github.com/ixiehao/ClipArray/releases/tag/v0.2.19")!
         let checker = UpdateChecker(currentVersion: try XCTUnwrap(ReleaseVersion(tag: "0.2.18")), load: { request in
             requests += 1
             if request.url?.host == "api.github.com" {
                 return (Data(), HTTPURLResponse(url: self.url, statusCode: 403, httpVersion: nil, headerFields: nil)!)
             }
-            XCTAssertEqual(request.url?.absoluteString, "https://github.com/ixiehao/ShotMap/releases/latest")
+            XCTAssertEqual(request.url?.absoluteString, "https://github.com/ixiehao/ClipArray/releases/latest")
             return (Data(), HTTPURLResponse(url: latest, statusCode: 200, httpVersion: nil, headerFields: nil)!)
         })
         await checker.checkForUpdate()
@@ -108,7 +108,7 @@ final class UpdateCheckerTests: XCTestCase {
 
     private func releaseData(tag: String) -> Data {
         Data("""
-        {"tag_name":"\(tag)","html_url":"https://github.com/ixiehao/ShotMap/releases/tag/\(tag)","draft":false,"prerelease":false}
+        {"tag_name":"\(tag)","html_url":"https://github.com/ixiehao/ClipArray/releases/tag/\(tag)","draft":false,"prerelease":false}
         """.utf8)
     }
 }

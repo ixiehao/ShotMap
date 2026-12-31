@@ -46,7 +46,7 @@ struct GitHubRelease: Decodable {
         guard !draft, !prerelease,
               let version = ReleaseVersion(tag: tagName), currentVersion < version,
               htmlURL.scheme == "https", htmlURL.host == "github.com",
-              htmlURL.path.hasPrefix("/ixiehao/ShotMap/releases/") else { return nil }
+              ["/ixiehao/ClipArray/releases/", "/ixiehao/ShotMap/releases/"].contains(where: { htmlURL.path.hasPrefix($0) }) else { return nil }
         return AvailableUpdate(version: tagName, downloadURL: htmlURL)
     }
 }
@@ -64,8 +64,8 @@ final class UpdateChecker: ObservableObject {
     private var lastFailedCheckAt: Date?
     private var currentCheck: Task<Void, Never>?
 
-    private static let releaseURL = URL(string: "https://api.github.com/repos/ixiehao/ShotMap/releases/latest")!
-    private static let latestPageURL = URL(string: "https://github.com/ixiehao/ShotMap/releases/latest")!
+    private static let releaseURL = URL(string: "https://api.github.com/repos/ixiehao/ClipArray/releases/latest")!
+    private static let latestPageURL = URL(string: "https://github.com/ixiehao/ClipArray/releases/latest")!
     private static let checkInterval: TimeInterval = 12 * 60 * 60
     private static let retryInterval: TimeInterval = 60
 
@@ -114,7 +114,7 @@ final class UpdateChecker: ObservableObject {
             guard ReleaseVersion(tag: release.tagName) != nil,
                   release.htmlURL.scheme == "https", release.htmlURL.host == "github.com",
                   release.htmlURL.query == nil, release.htmlURL.fragment == nil,
-                  release.htmlURL.path == "/ixiehao/ShotMap/releases/tag/\(release.tagName)" else {
+                  ["/ixiehao/ClipArray/releases/tag/", "/ixiehao/ShotMap/releases/tag/"].contains(where: { release.htmlURL.path == $0 + release.tagName }) else {
                 throw CheckError.invalidResponse
             }
             recordSuccess(release.update(newerThan: currentVersion))
@@ -131,8 +131,7 @@ final class UpdateChecker: ObservableObject {
                       (200..<300).contains(response.statusCode), let url = response.url,
                       url.scheme == "https", url.host == "github.com",
                       url.query == nil, url.fragment == nil else { throw CheckError.invalidResponse }
-                let prefix = "/ixiehao/ShotMap/releases/tag/"
-                guard url.path.hasPrefix(prefix) else { throw CheckError.invalidResponse }
+                guard let prefix = ["/ixiehao/ClipArray/releases/tag/", "/ixiehao/ShotMap/releases/tag/"].first(where: { url.path.hasPrefix($0) }) else { throw CheckError.invalidResponse }
                 let tag = String(url.path.dropFirst(prefix.count))
                 guard let version = ReleaseVersion(tag: tag) else { throw CheckError.invalidResponse }
                 recordSuccess(currentVersion < version ? AvailableUpdate(version: tag, downloadURL: url) : nil)

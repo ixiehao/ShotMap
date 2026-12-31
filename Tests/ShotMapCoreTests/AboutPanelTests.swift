@@ -17,11 +17,11 @@ final class AboutPanelTests: XCTestCase {
     }
 
     func testOfficialDestinationsForEveryLanguage() {
-        let site = "https://ixiehao.github.io/ShotMap/"
+        let site = "https://ixiehao.github.io/ClipArray/"
         XCTAssertEqual(AppLanguage.allCases.map { ProjectLinks.website(for: $0).absoluteString },
                        ["", "zh/", "fr/", "ru/", "es/", "ja/", "ko/"].map { site + $0 })
-        XCTAssertEqual(ProjectLinks.repository.absoluteString, "https://github.com/ixiehao/ShotMap")
-        XCTAssertEqual(ProjectLinks.issues.absoluteString, "https://github.com/ixiehao/ShotMap/issues/new/choose")
+        XCTAssertEqual(ProjectLinks.repository.absoluteString, "https://github.com/ixiehao/ClipArray")
+        XCTAssertEqual(ProjectLinks.issues.absoluteString, "https://github.com/ixiehao/ClipArray/issues/new/choose")
         XCTAssertEqual(ProjectLinks.author.absoluteString, "https://github.com/ixiehao")
     }
 
