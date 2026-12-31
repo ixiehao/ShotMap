@@ -1,18 +1,18 @@
-# ShotMap — Mosaicos de vídeo para Mac
+# ClipArray — Mosaicos de vídeo para Mac
 
 > Encuentra el vídeo adecuado a partir de sus mejores momentos. Elige los fotogramas y exporta un mosaico por vídeo, con nombre de archivo y códigos de tiempo opcionales.
 
-<https://ixiehao.github.io/ShotMap/es/>
+<https://ixiehao.github.io/ClipArray/es/>
 
 ## ¿Demasiados vídeos? Mira sus mejores momentos.
 
 Empieza con la selección automática, elige los fotogramas que quieres conservar y guarda un mosaico por vídeo para saber de un vistazo cuál abrir.
 
-[Mosaico creado con ShotMap a partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[Mosaico creado con ClipArray a partir de Tears of Steel](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Ver a tamaño completo · Nueve fotogramas de Tears of Steel con códigos de tiempo](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[Descargar para macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13 o posterior · Apple Silicon e Intel · Gratis y de código abierto
 
@@ -46,9 +46,9 @@ Las imágenes de demostración usan [Tears of Steel](https://mango.blender.org/)
 
 3. #### Exporta el mosaico Exporta PNG, JPG o WebP junto al vídeo. Añade el nombre y los códigos de tiempo para volver al momento original.
 
-[ShotMap en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ShotMap/assets/workspace-es.webp)
+[ClipArray en español con cola de vídeos, vista previa del mosaico y ajustes](https://ixiehao.github.io/ClipArray/assets/workspace-es.webp)
 
-Espacio de trabajo de ShotMap
+Espacio de trabajo de ClipArray
 
 TÚ ELIGES LAS IMÁGENES
 
@@ -62,7 +62,7 @@ Desplázate sobre la vista previa o la tira de miniaturas para encontrar un foto
 
 - Los fotogramas elegidos siguen el orden del vídeo
 
-[Selección de fotogramas en español con reproductor, línea de tiempo y galería](https://ixiehao.github.io/ShotMap/assets/manual-es.webp)
+[Selección de fotogramas en español con reproductor, línea de tiempo y galería](https://ixiehao.github.io/ClipArray/assets/manual-es.webp)
 
 Selección manual de fotogramas
 
@@ -96,13 +96,13 @@ ANTES DE DESCARGAR
 
 ### Algunas respuestas útiles.
 
-#### ¿Necesito una cuenta para usar ShotMap?
+#### ¿Necesito una cuenta para usar ClipArray?
 
 No. Descarga la app y empieza a crear mosaicos en tu Mac.
 
 #### ¿Qué Mac son compatibles?
 
-ShotMap requiere macOS 13 o posterior. Elige el instalador para Apple Silicon (serie M) o Intel en la página de la versión.
+ClipArray requiere macOS 13 o posterior. Elige el instalador para Apple Silicon (serie M) o Intel en la página de la versión.
 
 #### ¿Puedo sustituir un fotograma a mano?
 
@@ -118,10 +118,10 @@ Por defecto, en la carpeta del vídeo original. Usa Guardar como para elegir otr
 
 Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete idiomas.
 
-[Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Ver en GitHub](https://github.com/ixiehao/ShotMap)
+[Descargar para macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [Ver en GitHub](https://github.com/ixiehao/ClipArray)
 
-Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con [Video Locator](https://ixiehao.github.io/VideoLocator/).
+Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
-[Si ShotMap te resulta útil, dale una estrella en GitHub: ayuda a que más gente lo descubra.](https://github.com/ixiehao/ShotMap)
+[Si ClipArray te resulta útil, dale una estrella en GitHub: ayuda a que más gente lo descubra.](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versiones](https://github.com/ixiehao/ShotMap/releases) [Comentarios](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Versiones](https://github.com/ixiehao/ClipArray/releases) [Comentarios](https://github.com/ixiehao/ClipArray/issues/new/choose)

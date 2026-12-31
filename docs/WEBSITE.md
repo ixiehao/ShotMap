@@ -1,11 +1,11 @@
-# ShotMap website maintenance
+# ClipArray website maintenance
 
 [Documentation index](README.md) · [Development](DEVELOPMENT.md)
 
 ## Source and public URL
 
 - Source: [`website/`](../website/), not the repository root or `docs/`.
-- Public URL: https://ixiehao.github.io/ShotMap/
+- Public URL: https://ixiehao.github.io/ClipArray/
 - Deployment: [`.github/workflows/pages.yml`](../.github/workflows/pages.yml).
 - Website, README and app languages: English, Simplified Chinese, French, Russian,
   Spanish, Japanese and Korean. The website uses `/`, `/zh/`, `/fr/`, `/ru/`,
@@ -18,7 +18,7 @@
 
 ## Copy and localization
 
-Lead with the problem of finding the right video among many clips. Show the real 3 × 3 export of Tears of Steel beside the introduction. Explain how users can choose highlight frames on the timeline and browse one contact sheet per video, with filenames and timecodes to help them return to the original footage. Show automatic frame selection, batch processing, and PNG/JPG/WebP export. Link to Video Locator for users who want to tag and search scenes in their private video library.
+Lead with the problem of finding the right video among many clips. Show the real 3 × 3 export of Tears of Steel beside the introduction. Explain how users can choose highlight frames on the timeline and browse one contact sheet per video, with filenames and timecodes to help them return to the original footage. Show automatic frame selection, batch processing, and PNG/JPG/WebP export. Link to ClipLocate for users who want to tag and search scenes in their private video library.
 
 Keep claims within the released Mac app's capabilities. Smart Select can preserve the user's selected frames while filling the remaining slots; it does not guarantee the best expression or identify a personally meaningful event. Do not advertise the proposed iPhone app, semantic search, blink/smile detection, full-resolution individual-photo export, or measured speed advantages as shipped features. Avoid obscure metaphors, keyword stuffing, and literal translations that sound unnatural. Keep product facts and user control consistent across locales; localize sentence structure naturally.
 
@@ -36,7 +36,7 @@ task-based articles. Keep their steps, screenshot captions and alt text in
 `npm run build:website` to regenerate the articles, sitemap and reading files.
 
 `website/assets/tutorials/` contains the original synthetic example
-`Color Trail.mp4` (960 × 540, 24 fps, 36 seconds), direct ShotMap exports and
+`Color Trail.mp4` (960 × 540, 24 fps, 36 seconds), direct ClipArray exports and
 localized window-content captures. The captures were rendered offscreen from
 the v0.2.20 SwiftUI/AppKit views in an isolated temporary harness. The harness
 used the real storyboard generation, manual selection and export paths and
@@ -49,7 +49,7 @@ in every translation.
 
 ## Icons
 
-Website pictograms follow the app's Tabler Icons Outline v3.57.0 set. Use the original local or inline SVG paths with the same outline treatment; do not substitute Unicode symbols or mix in another icon library. The ShotMap logo and favicon are project artwork, not UI pictograms. Keep decorative SVGs hidden from assistive technology and preserve the MIT attribution in [`NOTICE.md`](../NOTICE.md).
+Website pictograms follow the app's Tabler Icons Outline v3.57.0 set. Use the original local or inline SVG paths with the same outline treatment; do not substitute Unicode symbols or mix in another icon library. The ClipArray logo and favicon are project artwork, not UI pictograms. Keep decorative SVGs hidden from assistive technology and preserve the MIT attribution in [`NOTICE.md`](../NOTICE.md).
 
 ## Local preview
 
@@ -77,8 +77,8 @@ Language switching uses native links in a compact, keyboard-accessible disclosur
 
 Check images, favicon, navigation, official download destinations, desktop and narrow layouts, keyboard focus, language switching, localized metadata and download/signing wording. Check canonical and share URLs, robots and sitemap where present. A path-only migration should preserve site content.
 
-The header's Download button opens `https://github.com/ixiehao/ShotMap/releases`.
-Keep macOS download links pointed at `https://github.com/ixiehao/ShotMap/releases/latest`.
+The header's Download button opens `https://github.com/ixiehao/ClipArray/releases`.
+Keep macOS download links pointed at `https://github.com/ixiehao/ClipArray/releases/latest`.
 Verify the redirect and DMG assets against GitHub's latest-release response before
 publishing. Both Windows preview buttons link to its specific GitHub prerelease,
 where users can find the ZIP, checksum, and setup notes. Update its tag in the

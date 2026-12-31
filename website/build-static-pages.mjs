@@ -57,13 +57,13 @@ function buildSchema(copy, language) {
   const product = localizedVisualAssets[language].product;
   return {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": siteURL + "#software",
-    name: "ShotMap", softwareVersion: currentVersion, applicationCategory: "MultimediaApplication", operatingSystem: "macOS 13 or later",
+    name: "ClipArray", softwareVersion: currentVersion, applicationCategory: "MultimediaApplication", operatingSystem: "macOS 13 or later",
     url: localeURLs[language], description: copy.pageDescription, downloadUrl: releaseURL,
     screenshot: new URL(product[0] + "-1280.webp", siteURL).href,
     featureList: copy.schemaFeatureList,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@type": "Person", name: "ixiehao", url: "https://github.com/ixiehao" },
-    codeRepository: "https://github.com/ixiehao/ShotMap", license: "https://opensource.org/license/mit",
+    codeRepository: "https://github.com/ixiehao/ClipArray", license: "https://opensource.org/license/mit",
     inLanguage: appLanguageCodes
   };
 }

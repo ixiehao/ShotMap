@@ -1,18 +1,18 @@
-# ShotMap｜Macで動画の場面を一枚に
+# ClipArray｜Macで動画の場面を一枚に
 
 > 見どころのコマから目的の動画を探せます。自動選択した候補をタイムラインで調整し、動画ごとにファイル名やタイムコード付きの一覧画像を書き出せます。
 
-<https://ixiehao.github.io/ShotMap/ja/>
+<https://ixiehao.github.io/ClipArray/ja/>
 
 ## 動画が多いときは、 まず見どころから。
 
 自動で選ばれたコマから、残したい見どころを選びます。動画ごとに一覧画像を一枚作れば、開くべき動画がひと目でわかります。
 
-[ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[原寸で見る · Tears of Steel の9コマとタイムコード](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[原寸で見る · Tears of Steel の9コマとタイムコード](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[macOS版をダウンロード](https://github.com/ixiehao/ClipArray/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13以降 · Apple Silicon / Intel対応 · 無料・オープンソース
 
@@ -46,9 +46,9 @@ macOS 版は7言語に対応。
 
 3. #### 画像に保存 元動画のそばにPNG・JPG・WebPで保存。ファイル名とタイムコードを表示すれば、元の時刻へ戻りやすくなります。
 
-[ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ShotMap/assets/workspace-ja.webp)
+[ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ClipArray/assets/workspace-ja.webp)
 
-ShotMap の日本語ワークスペース
+ClipArray の日本語ワークスペース
 
 好きな場面を選べます
 
@@ -62,7 +62,7 @@ ShotMap の日本語ワークスペース
 
 - 選んだコマを動画の時間順に表示
 
-[ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ShotMap/assets/manual-ja.webp)
+[ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ClipArray/assets/manual-ja.webp)
 
 手動コマ選択
 
@@ -86,15 +86,15 @@ ShotMap の日本語ワークスペース
 
 複数の動画を追加し、準備できたコマから表示。処理中の動画が終わったところで一時停止もできます。
 
-### ShotMap の使い方
+### ClipArray の使い方
 
 動画から絵コンテを作り、使いたいコマの選択や書き出し設定を試せます。
 
-- [**Mac で MP4 から 3 × 3 の絵コンテを作る** 動画から 9 コマを自動で選び、1 枚の JPG にまとめます。](https://ixiehao.github.io/ShotMap/ja/tutorials/video-to-storyboard/)
+- [**Mac で MP4 から 3 × 3 の絵コンテを作る** 動画から 9 コマを自動で選び、1 枚の JPG にまとめます。](https://ixiehao.github.io/ClipArray/ja/tutorials/video-to-storyboard/)
 
-- [**ShotMap の絵コンテで使うコマを手動で選ぶ** タイムラインで使いたいコマを見つけ、残りのマスを自動選択で埋めます。](https://ixiehao.github.io/ShotMap/ja/tutorials/choose-frames/)
+- [**ClipArray の絵コンテで使うコマを手動で選ぶ** タイムラインで使いたいコマを見つけ、残りのマスを自動選択で埋めます。](https://ixiehao.github.io/ClipArray/ja/tutorials/choose-frames/)
 
-- [**動画情報付きの正方形の絵コンテを WebP で書き出す** 1:1 のレイアウトで、タイムコードと元の動画情報を表示します。](https://ixiehao.github.io/ShotMap/ja/tutorials/layout-and-export/)
+- [**動画情報付きの正方形の絵コンテを WebP で書き出す** 1:1 のレイアウトで、タイムコードと元の動画情報を表示します。](https://ixiehao.github.io/ClipArray/ja/tutorials/layout-and-export/)
 
 動画は手元に
 
@@ -128,10 +128,10 @@ macOS 13以降に対応しています。リリースページで、Apple Silico
 
 まずは一本の動画から。Macで使える無料・オープンソースのアプリ。7言語に対応しています。
 
-[macOS版をダウンロード](https://github.com/ixiehao/ShotMap/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [GitHubで見る](https://github.com/ixiehao/ShotMap)
+[macOS版をダウンロード](https://github.com/ixiehao/ClipArray/releases/latest) [Windows プレビュー版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [GitHubで見る](https://github.com/ixiehao/ClipArray)
 
-元動画にタグを付け、あとからタグや場面で探したい場合は、個人用動画ライブラリを管理できる [Video Locator](https://ixiehao.github.io/VideoLocator/ja/) をお試しください。
+元動画にタグを付け、あとからタグや場面で探したい場合は、個人用動画ライブラリを管理できる [ClipLocate](https://ixiehao.github.io/ClipLocate/ja/) をお試しください。
 
-[ShotMap が役に立ったら、GitHub でスターを付けていただけると嬉しいです。](https://github.com/ixiehao/ShotMap)
+[ClipArray が役に立ったら、GitHub でスターを付けていただけると嬉しいです。](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [リリース](https://github.com/ixiehao/ShotMap/releases) [フィードバック](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [リリース](https://github.com/ixiehao/ClipArray/releases) [フィードバック](https://github.com/ixiehao/ClipArray/issues/new/choose)

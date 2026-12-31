@@ -1,20 +1,20 @@
-# ShotMap｜Mac 视频截图拼图工具
+# ClipArray｜Mac 视频截图拼图工具
 
 > 先看精华帧，再找原视频。自动选帧后可在时间轴手动标记想保留的画面，导出可带文件名与时间码的分镜图。免费开源，适用于 Mac。
 
-<https://ixiehao.github.io/ShotMap/zh/>
+<https://ixiehao.github.io/ClipArray/zh/>
 
 ## 视频太多？ 先看精华帧。
 
 先自动选出代表画面，再手动标记你想保留的精华帧。每段视频做成一张分镜图，翻一眼就知道该打开哪段。
 
-[由 ShotMap 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[由 ClipArray 为《Tears of Steel》生成的视频分镜图](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[查看大图 · 《Tears of Steel》的 9 帧画面与时间码](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[查看大图 · 《Tears of Steel》的 9 帧画面与时间码](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[下载 macOS 版](https://github.com/ixiehao/ClipArray/releases/latest) [Windows 预览版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源
+macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源 · 此前发布的安装包和截图可能仍显示旧名称 ShotMap。项目和下载入口在此继续提供。
 
 Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。
 
@@ -46,9 +46,9 @@ macOS 版内置七种语言。
 
 3. #### 导出分镜图 导出 PNG、JPG 或 WebP 到原片旁，可加文件名和时间码，方便找回原视频的位置。
 
-[ShotMap 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ShotMap/assets/workspace-zh.webp)
+[ClipArray 中文工作区：视频队列、分镜预览和设置面板](https://ixiehao.github.io/ClipArray/assets/workspace-zh.webp)
 
-ShotMap 中文工作区
+ClipArray 中文工作区
 
 画面由你决定
 
@@ -62,7 +62,7 @@ ShotMap 中文工作区
 
 - 已选画面按视频时间顺序排列
 
-[ShotMap 中文手动选择画面：播放器、时间轴和候选画面](https://ixiehao.github.io/ShotMap/assets/manual-zh.webp)
+[ClipArray 中文手动选择画面：播放器、时间轴和候选画面](https://ixiehao.github.io/ClipArray/assets/manual-zh.webp)
 
 手动选帧
 
@@ -86,15 +86,15 @@ ShotMap 中文工作区
 
 一次加入多个视频，取到的画面逐张显示；也可在当前视频处理完后暂停。
 
-### ShotMap 图文教程
+### ClipArray 图文教程
 
 从视频生成第一张分镜图，手动选帧，或调整画面比例与导出格式。
 
-- [**在 Mac 上将 MP4 生成 3 × 3 分镜图** 从一段视频自动选取九帧，拼成一张 JPG。](https://ixiehao.github.io/ShotMap/zh/tutorials/video-to-storyboard/)
+- [**在 Mac 上将 MP4 生成 3 × 3 分镜图** 从一段视频自动选取九帧，拼成一张 JPG。](https://ixiehao.github.io/ClipArray/zh/tutorials/video-to-storyboard/)
 
-- [**在 ShotMap 中手动选帧并替换分镜画面** 用时间轴定位想要的瞬间，手动保留一帧，再自动补齐剩余位置。](https://ixiehao.github.io/ShotMap/zh/tutorials/choose-frames/)
+- [**在 ClipArray 中手动选帧并替换分镜画面** 用时间轴定位想要的瞬间，手动保留一帧，再自动补齐剩余位置。](https://ixiehao.github.io/ClipArray/zh/tutorials/choose-frames/)
 
-- [**导出带视频信息的方形 WebP 分镜图** 将分镜图设为 1:1，保留时间码并加入源视频信息。](https://ixiehao.github.io/ShotMap/zh/tutorials/layout-and-export/)
+- [**导出带视频信息的方形 WebP 分镜图** 将分镜图设为 1:1，保留时间码并加入源视频信息。](https://ixiehao.github.io/ClipArray/zh/tutorials/layout-and-export/)
 
 视频只留在你的设备上
 
@@ -106,7 +106,7 @@ ShotMap 中文工作区
 
 ### 你可能关心的几件事。
 
-#### 使用 ShotMap 需要注册账号吗？
+#### 使用 ClipArray 需要注册账号吗？
 
 不需要。下载应用后，就能在 Mac 上开始制作分镜图。
 
@@ -128,10 +128,10 @@ ShotMap 中文工作区
 
 从第一张分镜图开始整理视频。免费开源，内置七种语言。
 
-[下载 macOS 版](https://github.com/ixiehao/ShotMap/releases/latest) [Windows 预览版](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [在 GitHub 查看](https://github.com/ixiehao/ShotMap)
+[下载 macOS 版](https://github.com/ixiehao/ClipArray/releases/latest) [Windows 预览版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [在 GitHub 查看](https://github.com/ixiehao/ClipArray)
 
-想给原视频里的片段加标签，之后按标签或画面查找？用 [Video Locator](https://ixiehao.github.io/VideoLocator/zh/) 管理私人素材库。
+想给原视频里的片段加标签，之后按标签或画面查找？用 [ClipLocate](https://ixiehao.github.io/ClipLocate/zh/) 管理私人素材库。
 
-[如果 ShotMap 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。](https://github.com/ixiehao/ShotMap)
+[如果 ClipArray 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [版本发布](https://github.com/ixiehao/ShotMap/releases) [反馈](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [版本发布](https://github.com/ixiehao/ClipArray/releases) [反馈](https://github.com/ixiehao/ClipArray/issues/new/choose)

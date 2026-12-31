@@ -33,4 +33,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://ixiehao.github.io/ShotMap/sitemap.xml
+Sitemap: https://ixiehao.github.io/ClipArray/sitemap.xml

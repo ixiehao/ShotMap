@@ -1,15 +1,17 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
-# ShotMap
+# ClipArray
 
-[![최신 릴리스](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
-[![검증](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ShotMap/releases/latest)
+> 이전 설치 파일과 화면 캡처에는 이전 이름 ShotMap이 표시될 수 있습니다. 프로젝트와 다운로드는 이곳에서 계속 제공됩니다.
+
+[![최신 릴리스](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
+[![검증](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![MIT 라이선스](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ko.png" width="820" alt="ShotMap — 하이라이트로 영상 찾기, 타임코드가 포함된 9개 프레임의 스토리보드." />
+<img src="website/assets/share-highlights-ko.png" width="820" alt="ClipArray — 하이라이트로 영상 찾기, 타임코드가 포함된 9개 프레임의 스토리보드." />
 
 **macOS 앱은 7개 언어를 지원합니다:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. 하나의 설치 파일에 모두 포함되어 있습니다.
 
@@ -17,11 +19,11 @@
 
 영상마다 스토리보드를 한 장씩 저장하세요. 파일 이름과 타임코드를 표시하면 원본 영상과 원하는 시점을 찾기 쉽습니다. PNG, JPG, WebP로 개별 또는 일괄 내보낼 수 있으며 처리는 Mac에서 이뤄집니다.
 
-원본 영상의 장면에 태그를 달고 개인 라이브러리에서 태그나 장면을 검색하려면 [Video Locator](https://ixiehao.github.io/VideoLocator/)를 사용하세요.
+원본 영상의 장면에 태그를 달고 개인 라이브러리에서 태그나 장면을 검색하려면 [ClipLocate](https://ixiehao.github.io/ClipLocate/)를 사용하세요.
 
-> **시작하기:** [macOS용 다운로드](https://github.com/ixiehao/ShotMap/releases/latest) · Apple Silicon / Intel용 DMG · macOS 13 이상 · Apple Silicon 및 Intel Mac
+> **시작하기:** [macOS용 다운로드](https://github.com/ixiehao/ClipArray/releases/latest) · Apple Silicon / Intel용 DMG · macOS 13 이상 · Apple Silicon 및 Intel Mac
 
-> **[Windows 프리뷰 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64용입니다. ZIP 전체를 압축 해제하고 `ShotMap.exe`를 실행하세요. .NET 10 Desktop Runtime, FFmpeg, ffprobe가 포함되어 있어 별도로 설치할 필요가 없습니다. 이 프리뷰는 서명되지 않았습니다.
+> **[Windows 프리뷰 2](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64용입니다. ZIP 전체를 압축 해제하고 `ShotMap.exe`를 실행하세요. .NET 10 Desktop Runtime, FFmpeg, ffprobe가 포함되어 있어 별도로 설치할 필요가 없습니다. 이 프리뷰는 서명되지 않았습니다.
 
 <a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ShotMap으로 내보낸 Tears of Steel의 아홉 장면과 타임코드" /></a>
 
@@ -40,7 +42,7 @@
 | --- | --- | --- |
 | 동영상 하나 또는 여러 개를 드래그하세요. | 스마트 선택으로 시작하고 필요한 프레임을 직접 바꾸세요. | 원본 동영상과 같은 폴더에 PNG, JPG 또는 WebP로 저장하세요. |
 
-<a href="website/assets/workspace-ko.webp"><img src="website/assets/workspace-ko-1280.webp" width="900" alt="Tears of Steel의 장면을 스토리보드로 만드는 ShotMap 한국어 작업 화면" /></a>
+<a href="website/assets/workspace-ko.webp"><img src="website/assets/workspace-ko-1280.webp" width="900" alt="Tears of Steel의 장면을 스토리보드로 만드는 ClipArray 한국어 작업 화면" /></a>
 
 ## 장면과 레이아웃을 원하는 대로
 
@@ -57,13 +59,13 @@ MP4, MOV, MPEG 등 macOS에서 지원하는 동영상 형식을 처리합니다.
 
 완성된 스토리보드에서 프레임 선택 화면을 열고, 타임라인에서 원하는 순간을 찾아 후보를 고른 뒤 저장하는 과정입니다.
 
-<a href="website/assets/manual-ko.webp"><img src="website/assets/manual-ko-1280.webp" width="900" alt="타임라인과 후보 프레임이 표시된 ShotMap 수동 프레임 선택 화면" /></a>
+<a href="website/assets/manual-ko.webp"><img src="website/assets/manual-ko-1280.webp" width="900" alt="타임라인과 후보 프레임이 표시된 ClipArray 수동 프레임 선택 화면" /></a>
 
 [움직이는 데모 보기](docs/assets/video-to-storyboard-demo.gif)
 
 ## 다운로드 및 설치
 
-[최신 릴리스](https://github.com/ixiehao/ShotMap/releases/latest)에서 Apple 칩(M 시리즈 등)이 탑재된 Mac은 **Apple Silicon**, Intel Mac은 **Intel**을 선택하세요. `.dmg`를 열고 **ShotMap.app**을 **응용 프로그램** 폴더로 드래그하세요. 두 설치 파일 모두 7개 언어를 포함합니다.
+[최신 릴리스](https://github.com/ixiehao/ClipArray/releases/latest)에서 Apple 칩(M 시리즈 등)이 탑재된 Mac은 **Apple Silicon**, Intel Mac은 **Intel**을 선택하세요. `.dmg`를 열고 **ShotMap.app**을 **응용 프로그램** 폴더로 드래그하세요. 두 설치 파일 모두 7개 언어를 포함합니다.
 
 릴리스 페이지에는 다운로드 파일을 확인할 수 있는 SHA-256 체크섬이 있습니다. ShotMap은 아직 Apple의 공증을 받지 않았습니다. macOS가 개발자 확인을 요청하면 응용 프로그램 폴더에서 Control 키를 누른 채 앱을 클릭하고 **열기**를 선택한 뒤 다시 **열기**를 눌러 확인하세요. 시스템 전체의 보안 설정을 낮출 필요는 없습니다.
 
@@ -77,10 +79,10 @@ ShotMap은 계정, 추적, 클라우드 업로드를 사용하지 않습니다. 
 
 ## 도움말, 의견 및 커뮤니티
 
-- **처음 사용하시나요?** [공식 웹사이트](https://ixiehao.github.io/ShotMap/ko/)에서 제품 소개와 실제 화면을 확인하세요.
-- **도움이 필요하거나 버그·기능을 제안하고 싶으신가요?** [지원 안내](SUPPORT.md)를 먼저 확인하세요. 재현 가능한 문제나 구체적인 기능 제안은 [Issue 양식](https://github.com/ixiehao/ShotMap/issues/new/choose)으로 보내 주세요.
-- **질문이나 활용법을 나누고 싶으신가요?** [GitHub Discussions](https://github.com/ixiehao/ShotMap/discussions)에 참여하세요.
-- **개발에 기여하고 싶으신가요?** [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. 보안 문제는 비공개 [취약점 신고](https://github.com/ixiehao/ShotMap/security/advisories/new)를 이용하세요.
+- **처음 사용하시나요?** [공식 웹사이트](https://ixiehao.github.io/ClipArray/ko/)에서 제품 소개와 실제 화면을 확인하세요.
+- **도움이 필요하거나 버그·기능을 제안하고 싶으신가요?** [지원 안내](SUPPORT.md)를 먼저 확인하세요. 재현 가능한 문제나 구체적인 기능 제안은 [Issue 양식](https://github.com/ixiehao/ClipArray/issues/new/choose)으로 보내 주세요.
+- **질문이나 활용법을 나누고 싶으신가요?** [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions)에 참여하세요.
+- **개발에 기여하고 싶으신가요?** [CONTRIBUTING.md](CONTRIBUTING.md)를 읽어 주세요. 보안 문제는 비공개 [취약점 신고](https://github.com/ixiehao/ClipArray/security/advisories/new)를 이용하세요.
 - **프로젝트 정보:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [개발자: ixiehao](https://github.com/ixiehao)
 
 ## 권리 및 라이선스

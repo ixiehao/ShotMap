@@ -1,18 +1,18 @@
-# ShotMap — Раскадровки из видео на Mac
+# ClipArray — Раскадровки из видео на Mac
 
 > Найдите нужное видео по ключевым кадрам. Выберите моменты и сохраните по одной раскадровке на ролик с именем файла и таймкодами по желанию.
 
-<https://ixiehao.github.io/ShotMap/ru/>
+<https://ixiehao.github.io/ClipArray/ru/>
 
 ## Много роликов? Посмотрите ключевые кадры.
 
 Начните с автоматического подбора, затем оставьте нужные кадры. Сохраните по одной раскадровке на ролик, чтобы быстро определить, какое видео открыть.
 
-[Раскадровка фильма Tears of Steel, созданная в ShotMap](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[Раскадровка фильма Tears of Steel, созданная в ClipArray](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[Полный размер · Девять кадров из Tears of Steel с таймкодами](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Полный размер · Девять кадров из Tears of Steel с таймкодами](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[Скачать для macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13+ · Apple Silicon и Intel · Бесплатно, с открытым кодом
 
@@ -46,9 +46,9 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 3. #### Сохраните изображение Сохраните PNG, JPG или WebP рядом с исходным видео. Добавьте имя файла и таймкоды, чтобы быстро найти нужное место.
 
-[ShotMap на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ShotMap/assets/workspace-ru.webp)
+[ClipArray на русском: очередь видео, просмотр раскадровки и настройки](https://ixiehao.github.io/ClipArray/assets/workspace-ru.webp)
 
-Рабочее окно ShotMap
+Рабочее окно ClipArray
 
 ВЫБОР ЗА ВАМИ
 
@@ -62,7 +62,7 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 - Кадры идут в том же порядке, что и в видео
 
-[Ручной выбор кадров на русском: плеер, временная шкала и галерея кадров](https://ixiehao.github.io/ShotMap/assets/manual-ru.webp)
+[Ручной выбор кадров на русском: плеер, временная шкала и галерея кадров](https://ixiehao.github.io/ClipArray/assets/manual-ru.webp)
 
 Ручной выбор кадров
 
@@ -102,7 +102,7 @@ Windows 11 x64 · Портативный ZIP без подписи. Распак
 
 #### Какие Mac поддерживаются?
 
-ShotMap работает на macOS 13 или новее. На странице релиза выберите установщик для Apple Silicon (серия M) или Intel.
+ClipArray работает на macOS 13 или новее. На странице релиза выберите установщик для Apple Silicon (серия M) или Intel.
 
 #### Можно заменить кадр вручную?
 
@@ -118,10 +118,10 @@ ShotMap работает на macOS 13 или новее. На странице 
 
 Создайте первую раскадровку на Mac. Бесплатно, с открытым кодом и интерфейсом на семи языках.
 
-[Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Открыть на GitHub](https://github.com/ixiehao/ShotMap)
+[Скачать для macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Предварительная версия для Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [Открыть на GitHub](https://github.com/ixiehao/ClipArray)
 
-Чтобы ставить теги в исходных видео и искать по сценам или тегам в личной видеотеке, попробуйте [Video Locator](https://ixiehao.github.io/VideoLocator/).
+Чтобы ставить теги в исходных видео и искать по сценам или тегам в личной видеотеке, попробуйте [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
-[Если ShotMap вам полезен, поставьте звезду на GitHub — так о нём узнает больше людей.](https://github.com/ixiehao/ShotMap)
+[Если ClipArray вам полезен, поставьте звезду на GitHub — так о нём узнает больше людей.](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Релизы](https://github.com/ixiehao/ShotMap/releases) [Обратная связь](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Релизы](https://github.com/ixiehao/ClipArray/releases) [Обратная связь](https://github.com/ixiehao/ClipArray/issues/new/choose)

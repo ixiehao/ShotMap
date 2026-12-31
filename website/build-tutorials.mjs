@@ -64,7 +64,7 @@ export function tutorialPages(stylesheet) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>${escape(guide.title)} · ShotMap</title>
+    <title>${escape(guide.title)} · ClipArray</title>
     <meta name="description" content="${escape(guide.description ?? guide.summary)}" />
     <link rel="canonical" href="${url}" />
 ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" href="${href}" />`).join("\n")}
@@ -95,7 +95,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
     <header class="site-header tutorial-header">
       <a class="brand" href="${home}" aria-label="${escape(copy.home)}">
         <img class="brand-mark" src="${root}assets/web-icon.webp" width="36" height="36" alt="" />
-        <span>ShotMap</span>
+        <span>ClipArray</span>
       </a>
       <nav aria-label="${escape(copy.language)}">
           ${localeLinks}

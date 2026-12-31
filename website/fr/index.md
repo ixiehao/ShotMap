@@ -1,18 +1,18 @@
-# ShotMap — Vos vidéos en planches d’images sur Mac
+# ClipArray — Vos vidéos en planches d’images sur Mac
 
 > Retrouvez la bonne vidéo à partir de ses temps forts. Choisissez vos images et exportez une planche par vidéo, avec nom de fichier et codes temporels en option.
 
-<https://ixiehao.github.io/ShotMap/fr/>
+<https://ixiehao.github.io/ClipArray/fr/>
 
 ## Trop de vidéos ? Repérez les temps forts.
 
 L’application propose des images. Choisissez les moments à garder, puis créez une planche par vidéo pour trouver rapidement le fichier qui vous intéresse.
 
-[Planche d’images créée par ShotMap à partir de Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[Planche d’images créée par ClipArray à partir de Tears of Steel](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[Voir en taille réelle · Neuf images de Tears of Steel avec leurs timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[Voir en taille réelle · Neuf images de Tears of Steel avec leurs timecodes](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[Télécharger pour macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[Télécharger pour macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
 macOS 13 ou ultérieur · Apple Silicon et Intel · Gratuit et open source
 
@@ -46,9 +46,9 @@ Les images de démonstration proviennent de [Tears of Steel](https://mango.blend
 
 3. #### Exportez la planche Exportez en PNG, JPG ou WebP à côté de la vidéo. Affichez son nom et les codes temporels pour retrouver le bon passage.
 
-[ShotMap en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ShotMap/assets/workspace-fr.webp)
+[ClipArray en français : liste des vidéos, aperçu de la planche et réglages](https://ixiehao.github.io/ClipArray/assets/workspace-fr.webp)
 
-Espace de travail ShotMap
+Espace de travail ClipArray
 
 À VOUS DE CHOISIR
 
@@ -62,7 +62,7 @@ Faites défiler l’aperçu vidéo ou la bande de vignettes pour trouver une ima
 
 - Les images choisies suivent l’ordre de la vidéo
 
-[Choix manuel des images en français : lecteur, chronologie et galerie](https://ixiehao.github.io/ShotMap/assets/manual-fr.webp)
+[Choix manuel des images en français : lecteur, chronologie et galerie](https://ixiehao.github.io/ClipArray/assets/manual-fr.webp)
 
 Choix manuel des images
 
@@ -96,13 +96,13 @@ AVANT DE TÉLÉCHARGER
 
 ### Quelques réponses utiles.
 
-#### Faut-il un compte pour utiliser ShotMap ?
+#### Faut-il un compte pour utiliser ClipArray ?
 
 Non. Téléchargez l’application et créez vos premières planches sur votre Mac.
 
 #### Quels Mac sont compatibles ?
 
-ShotMap nécessite macOS 13 ou ultérieur. Choisissez le fichier Apple Silicon (série M) ou Intel sur la page de téléchargement.
+ClipArray nécessite macOS 13 ou ultérieur. Choisissez le fichier Apple Silicon (série M) ou Intel sur la page de téléchargement.
 
 #### Puis-je remplacer une image moi-même ?
 
@@ -118,10 +118,10 @@ PRÊT À RETROUVER VOS VIDÉOS ?
 
 Créez votre première planche sur Mac. Gratuit, open source et disponible en sept langues.
 
-[Télécharger pour macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [Voir sur GitHub](https://github.com/ixiehao/ShotMap)
+[Télécharger pour macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [Voir sur GitHub](https://github.com/ixiehao/ClipArray)
 
-Pour poser des tags dans les vidéos d’origine et retrouver une scène plus tard, utilisez [Video Locator](https://ixiehao.github.io/VideoLocator/) pour gérer votre vidéothèque personnelle.
+Pour poser des tags dans les vidéos d’origine et retrouver une scène plus tard, utilisez [ClipLocate](https://ixiehao.github.io/ClipLocate/) pour gérer votre vidéothèque personnelle.
 
-[Si ShotMap vous est utile, ajoutez-lui une étoile sur GitHub : cela aide d’autres personnes à le découvrir.](https://github.com/ixiehao/ShotMap)
+[Si ClipArray vous est utile, ajoutez-lui une étoile sur GitHub : cela aide d’autres personnes à le découvrir.](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Versions](https://github.com/ixiehao/ShotMap/releases) [Vos retours](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Versions](https://github.com/ixiehao/ClipArray/releases) [Vos retours](https://github.com/ixiehao/ClipArray/issues/new/choose)

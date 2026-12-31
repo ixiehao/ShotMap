@@ -1,20 +1,20 @@
-# ShotMap — Video Contact Sheet Maker for Mac
+# ClipArray — Video Contact Sheet Maker for Mac
 
 > Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac.
 
-<https://ixiehao.github.io/ShotMap/>
+<https://ixiehao.github.io/ClipArray/>
 
 ## Too many clips? Scan the highlights.
 
 Start with automatically selected frames, then choose the highlights you want to keep. Save a contact sheet for each video and spot the clip you need at a glance.
 
-[A ShotMap storyboard generated from Tears of Steel](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp)
+[A ClipArray storyboard generated from Tears of Steel](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
-[View full size · Nine frames from Tears of Steel with timecodes](https://ixiehao.github.io/ShotMap/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
+[View full size · Nine frames from Tears of Steel with timecodes](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
-[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)
+[Download for macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Windows preview](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13+ · Apple Silicon & Intel · Free and open source
+macOS 13+ · Apple Silicon & Intel · Free and open source · Previously released installers and screenshots may still display the former name ShotMap. The project and downloads continue at this address.
 
 Windows 11 x64 · Unsigned portable ZIP. Extract it and open ShotMap.exe. .NET 10, FFmpeg and ffprobe are included. No separate install.
 
@@ -46,9 +46,9 @@ Demo images use [Tears of Steel](https://mango.blender.org/) (2012) by Blender F
 
 3. #### Export your image Export PNG, JPG or WebP beside the video. Show its filename and timecodes for a quick way back.
 
-[ShotMap workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ShotMap/assets/workspace-en.webp)
+[ClipArray workspace showing the video queue, storyboard preview, and settings panel](https://ixiehao.github.io/ClipArray/assets/workspace-en.webp)
 
-ShotMap workspace
+ClipArray workspace
 
 YOU ARE IN CONTROL
 
@@ -62,7 +62,7 @@ In the Manual Frame Editor, scroll over the video preview or timeline filmstrip 
 
 - Selected frames follow the video’s timeline
 
-[ShotMap Manual Frame Editor with player, timeline, and candidate frames](https://ixiehao.github.io/ShotMap/assets/manual-en.webp)
+[ClipArray Manual Frame Editor with player, timeline, and candidate frames](https://ixiehao.github.io/ClipArray/assets/manual-en.webp)
 
 Manual Frame Editor
 
@@ -86,15 +86,15 @@ Use the video's aspect ratio and choose a background color.
 
 Add several videos at once. Watch previews fill as frames are ready, or pause after the current video.
 
-### ShotMap tutorials
+### ClipArray tutorials
 
 Make your first storyboard, replace a frame, or change the layout for sharing.
 
-- [**Turn an MP4 into a 3 × 3 storyboard on Mac** Automatically pick nine frames from one video and save them as a single JPG.](https://ixiehao.github.io/ShotMap/tutorials/video-to-storyboard/)
+- [**Turn an MP4 into a 3 × 3 storyboard on Mac** Automatically pick nine frames from one video and save them as a single JPG.](https://ixiehao.github.io/ClipArray/tutorials/video-to-storyboard/)
 
-- [**Choose and replace frames in a ShotMap storyboard** Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.](https://ixiehao.github.io/ShotMap/tutorials/choose-frames/)
+- [**Choose and replace frames in a ClipArray storyboard** Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.](https://ixiehao.github.io/ClipArray/tutorials/choose-frames/)
 
-- [**Make a square WebP storyboard with video details** Set a 1:1 layout, keep the timecodes and add the source video’s details.](https://ixiehao.github.io/ShotMap/tutorials/layout-and-export/)
+- [**Make a square WebP storyboard with video details** Set a 1:1 layout, keep the timecodes and add the source video’s details.](https://ixiehao.github.io/ClipArray/tutorials/layout-and-export/)
 
 YOUR VIDEOS STAY YOURS
 
@@ -106,13 +106,13 @@ BEFORE YOU DOWNLOAD
 
 ### What you may want to know.
 
-#### Do I need an account to use ShotMap?
+#### Do I need an account to use ClipArray?
 
 No. Download the app and start making storyboards on your Mac.
 
 #### Which Macs are supported?
 
-ShotMap supports macOS 13 or later. Choose the Apple Silicon (M-series) or Intel installer on the release page.
+ClipArray supports macOS 13 or later. Choose the Apple Silicon (M-series) or Intel installer on the release page.
 
 #### Can I replace a frame myself?
 
@@ -128,10 +128,10 @@ READY TO FIND THAT CLIP?
 
 Make your first storyboard on your Mac. Free, open source, and available in seven languages.
 
-[Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) [Windows preview](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2) [View on GitHub](https://github.com/ixiehao/ShotMap)
+[Download for macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Windows preview](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2) [View on GitHub](https://github.com/ixiehao/ClipArray)
 
-Want to tag scenes in the original videos and search them later? Try [Video Locator](https://ixiehao.github.io/VideoLocator/) for your private video library.
+Want to tag scenes in the original videos and search them later? Try [ClipLocate](https://ixiehao.github.io/ClipLocate/) for your private video library.
 
-[If ShotMap is useful to you, give it a star on GitHub — it helps more people find it.](https://github.com/ixiehao/ShotMap)
+[If ClipArray is useful to you, give it a star on GitHub — it helps more people find it.](https://github.com/ixiehao/ClipArray)
 
- © 2026 ixiehaoShotMap · MIT [GitHub](https://github.com/ixiehao/ShotMap) [Releases](https://github.com/ixiehao/ShotMap/releases) [Feedback](https://github.com/ixiehao/ShotMap/issues/new/choose)
+ © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Releases](https://github.com/ixiehao/ClipArray/releases) [Feedback](https://github.com/ixiehao/ClipArray/issues/new/choose)

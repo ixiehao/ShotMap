@@ -1,29 +1,31 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
-# ShotMap
+# ClipArray
 
-[![Última versión](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
-[![Verificación](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ShotMap/releases/latest)
+> Los instaladores y las capturas anteriores pueden mostrar el nombre anterior ShotMap. El proyecto y las descargas siguen disponibles aquí.
+
+[![Última versión](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
+[![Verificación](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Licencia MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-es.png" width="820" alt="ShotMap — Encuentra vídeos por sus mejores tomas y reúne nueve fotogramas con códigos de tiempo." />
+<img src="website/assets/share-highlights-es.png" width="820" alt="ClipArray — Encuentra vídeos por sus mejores tomas y reúne nueve fotogramas con códigos de tiempo." />
 
 **La app para macOS está disponible en 7 idiomas:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Todos incluidos en una sola descarga.
 
-**¿Qué archivo abrir cuando tienes tantos vídeos?** ShotMap es una herramienta gratuita y de código abierto para Mac que crea mosaicos de fotogramas. Empieza con las sugerencias automáticas y elige en la línea de tiempo los momentos destacados que quieres conservar.
+**¿Qué archivo abrir cuando tienes tantos vídeos?** ClipArray es una herramienta gratuita y de código abierto para Mac que crea mosaicos de fotogramas. Empieza con las sugerencias automáticas y elige en la línea de tiempo los momentos destacados que quieres conservar.
 
 Guarda un mosaico por vídeo. Activa los nombres de archivo y los códigos de tiempo para localizar el original y su posición exacta. Exporta en PNG, JPG o WebP, de uno en uno o por lotes. Todo se procesa en tu Mac.
 
-Si quieres etiquetar momentos en los vídeos originales y buscar por etiqueta o escena en tu videoteca, prueba [Video Locator](https://ixiehao.github.io/VideoLocator/).
+Si quieres etiquetar momentos en los vídeos originales y buscar por etiqueta o escena en tu videoteca, prueba [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
-> **Empieza aquí:** [Descargar para macOS](https://github.com/ixiehao/ShotMap/releases/latest) · DMG para Apple Silicon / Intel · macOS 13 o posterior · Apple Silicon e Intel
+> **Empieza aquí:** [Descargar para macOS](https://github.com/ixiehao/ClipArray/releases/latest) · DMG para Apple Silicon / Intel · macOS 13 o posterior · Apple Silicon e Intel
 
-> **[Versión preliminar 2 para Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Para Windows 11 x64. Extrae por completo el ZIP y abre `ShotMap.exe`. .NET 10 Desktop Runtime, FFmpeg y ffprobe vienen incluidos. No hace falta instalarlos por separado. Esta versión está sin firmar.
+> **[Versión preliminar 2 para Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Para Windows 11 x64. Extrae por completo el ZIP y abre `ShotMap.exe`. .NET 10 Desktop Runtime, FFmpeg y ffprobe vienen incluidos. No hace falta instalarlos por separado. Esta versión está sin firmar.
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nueve fotogramas de Tears of Steel con códigos de tiempo, exportados con ShotMap" /></a>
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nueve fotogramas de Tears of Steel con códigos de tiempo, exportados con ClipArray" /></a>
 
 > **Vídeo de demostración:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las capturas y la animación usan este vídeo.
 
@@ -40,7 +42,7 @@ Compara los mosaicos de tus clips para decidir qué archivos abrir. Muestra los 
 | --- | --- | --- |
 | Arrastra un vídeo o añade varios a la cola. | Usa Selección auto y ajusta los fotogramas a mano. | Exporta un PNG, JPG o WebP junto al vídeo original. |
 
-<a href="website/assets/workspace-es.webp"><img src="website/assets/workspace-es-1280.webp" width="900" alt="ShotMap en español creando un mosaico de Tears of Steel" /></a>
+<a href="website/assets/workspace-es.webp"><img src="website/assets/workspace-es-1280.webp" width="900" alt="ClipArray en español creando un mosaico de Tears of Steel" /></a>
 
 ## Elige las imágenes y su presentación
 
@@ -57,30 +59,30 @@ Compatible con MP4, MOV, MPEG y otros formatos de vídeo admitidos por macOS.
 
 Esta demostración muestra el paso de un mosaico terminado a la selección manual. Puedes localizar un momento en la línea de tiempo, elegir otra imagen en la galería y guardar el resultado.
 
-<a href="website/assets/manual-es.webp"><img src="website/assets/manual-es-1280.webp" width="900" alt="Selección manual en ShotMap, con línea de tiempo y fotogramas candidatos" /></a>
+<a href="website/assets/manual-es.webp"><img src="website/assets/manual-es-1280.webp" width="900" alt="Selección manual en ClipArray, con línea de tiempo y fotogramas candidatos" /></a>
 
 [Ver la demostración animada](docs/assets/video-to-storyboard-demo.gif)
 
 ## Descargar e instalar
 
-Abre la [última versión](https://github.com/ixiehao/ShotMap/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ShotMap.app** a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
+Abre la [última versión](https://github.com/ixiehao/ClipArray/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ShotMap.app** a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
 
-La página de la versión incluye una suma de comprobación SHA-256 para verificar la descarga. ShotMap aún no está notarizado por Apple. Si macOS pide confirmar el desarrollador, haz clic con la tecla Control pulsada en la app dentro de Aplicaciones, elige **Abrir** y vuelve a confirmar con **Abrir**. No necesitas reducir la seguridad del sistema.
+La página de la versión incluye una suma de comprobación SHA-256 para verificar la descarga. ClipArray aún no está notarizado por Apple. Si macOS pide confirmar el desarrollador, haz clic con la tecla Control pulsada en la app dentro de Aplicaciones, elige **Abrir** y vuelve a confirmar con **Abrir**. No necesitas reducir la seguridad del sistema.
 
 ### Elegir el idioma
 
-Usa el menú de idiomas de la barra de menús de macOS para cambiar al instante, sin reiniciar ni vaciar la cola. Al abrirse por primera vez, ShotMap usa el idioma del sistema si está disponible; en caso contrario, usa inglés. Después recuerda tu elección.
+Usa el menú de idiomas de la barra de menús de macOS para cambiar al instante, sin reiniciar ni vaciar la cola. Al abrirse por primera vez, ClipArray usa el idioma del sistema si está disponible; en caso contrario, usa inglés. Después recuerda tu elección.
 
 ## Tus vídeos se quedan en tu Mac
 
-ShotMap no requiere cuenta, no hace seguimiento ni sube vídeos a la nube. Tampoco incluye Electron, FFmpeg ni un entorno de ejecución de Python. La comprobación opcional de actualizaciones solo consulta información pública de las versiones de GitHub; nunca envía vídeos ni datos de uso.
+ClipArray no requiere cuenta, no hace seguimiento ni sube vídeos a la nube. Tampoco incluye Electron, FFmpeg ni un entorno de ejecución de Python. La comprobación opcional de actualizaciones solo consulta información pública de las versiones de GitHub; nunca envía vídeos ni datos de uso.
 
 ## Ayuda, comentarios y comunidad
 
-- **¿Es tu primera vez con ShotMap?** Visita la [web oficial](https://ixiehao.github.io/ShotMap/es/) para ver una presentación breve y capturas reales.
-- **¿Necesitas ayuda, has encontrado un fallo o tienes una idea?** Consulta [Soporte](SUPPORT.md) y usa un [formulario de incidencias](https://github.com/ixiehao/ShotMap/issues/new/choose) para errores reproducibles y propuestas concretas.
-- **¿Quieres preguntar o compartir tu experiencia?** Participa en [GitHub Discussions](https://github.com/ixiehao/ShotMap/discussions).
-- **¿Quieres colaborar?** Lee [CONTRIBUTING.md](CONTRIBUTING.md). Comunica los problemas de seguridad mediante el [canal privado](https://github.com/ixiehao/ShotMap/security/advisories/new).
+- **¿Es tu primera vez con ClipArray?** Visita la [web oficial](https://ixiehao.github.io/ClipArray/es/) para ver una presentación breve y capturas reales.
+- **¿Necesitas ayuda, has encontrado un fallo o tienes una idea?** Consulta [Soporte](SUPPORT.md) y usa un [formulario de incidencias](https://github.com/ixiehao/ClipArray/issues/new/choose) para errores reproducibles y propuestas concretas.
+- **¿Quieres preguntar o compartir tu experiencia?** Participa en [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions).
+- **¿Quieres colaborar?** Lee [CONTRIBUTING.md](CONTRIBUTING.md). Comunica los problemas de seguridad mediante el [canal privado](https://github.com/ixiehao/ClipArray/security/advisories/new).
 - **Información del proyecto:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [Desarrollador: ixiehao](https://github.com/ixiehao)
 
 ## Derechos y licencias

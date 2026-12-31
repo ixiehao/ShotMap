@@ -1,11 +1,11 @@
 export const tutorialCopy = {
   en: {
-    title: "ShotMap tutorials",
-    home: "ShotMap home",
+    title: "ClipArray tutorials",
+    home: "ClipArray home",
     language: "Tutorial language",
     intro: "Make your first storyboard, replace a frame, or change the layout for sharing.",
     sample: "Download Color Trail.mp4",
-    setup: "The examples use ShotMap 0.2.20 on macOS 13 or later and Color Trail.mp4, a 36-second, 960 × 540 sample video. Put the video in a folder where you can save files.",
+    setup: "The examples use ClipArray 0.2.20 on macOS 13 or later and Color Trail.mp4, a 36-second, 960 × 540 sample video. Put the video in a folder where you can save files.",
     verification: "Check the result",
     result: "Download the finished image",
     related: "More tutorials",
@@ -20,12 +20,12 @@ export const tutorialCopy = {
           "In **Storyboard Settings**, select **3 × 3**, **Match video**, **1,920 px** and **JPG**. Keep the ivory background and turn on **Show timestamps**. Leave the filename and video info switches off.",
           "Click **Create storyboard**. Wait for the queue entry to show **Saved** and for all nine frames to appear in the preview."
         ],
-        alt: "English ShotMap workspace showing a saved three-by-three storyboard and JPG selected",
+        alt: "English ClipArray workspace showing a saved three-by-three storyboard and JPG selected",
         caption: "The queue shows Saved. On the right, 3 × 3 and JPG are selected.",
         check: "Click **Show in Finder** above the preview. Open the JPG beside Color Trail.mp4 and check that it contains nine tiles with timecodes."
       },
       "choose-frames": {
-        title: "Choose and replace frames in a ShotMap storyboard",
+        title: "Choose and replace frames in a ClipArray storyboard",
         summary: "Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.",
         description: "Replace a frame in an existing storyboard: scrub the timeline, pick a moment by hand, let Smart select fill the other eight slots, and save the new JPG.",
         steps: [
@@ -41,7 +41,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "Make a square WebP storyboard with video details",
         summary: "Set a 1:1 layout, keep the timecodes and add the source video’s details.",
-        description: "Reshape a ShotMap storyboard to 1:1 and export WebP with timecodes and the source video’s details, ready for social posts and contact sheets.",
+        description: "Reshape a ClipArray storyboard to 1:1 and export WebP with timecodes and the source video’s details, ready for social posts and contact sheets.",
         steps: [
           "Add Color Trail.mp4 to the queue. In **Storyboard Settings**, choose **3 × 3**, **Square 1:1** and **1,920 px**.",
           "Choose the navy swatch, keep **Show timestamps** on and turn on **Show video info**. The info block includes the filename, so leave the separate filename switch off.",
@@ -54,12 +54,12 @@ export const tutorialCopy = {
     }
   },
   zh: {
-    title: "ShotMap 图文教程",
-    home: "ShotMap 首页",
+    title: "ClipArray 图文教程",
+    home: "ClipArray 首页",
     language: "教程语言",
     intro: "从视频生成第一张分镜图，手动选帧，或调整画面比例与导出格式。",
     sample: "下载示例视频 Color Trail.mp4",
-    setup: "示例使用 macOS 13 或更高版本上的 ShotMap 0.2.20，以及一段 36 秒、960 × 540 的 Color Trail.mp4。请把视频放在有写入权限的文件夹中。",
+    setup: "示例使用 macOS 13 或更高版本上的 ClipArray 0.2.20，以及一段 36 秒、960 × 540 的 Color Trail.mp4。请把视频放在有写入权限的文件夹中。",
     verification: "核对成品",
     result: "下载示例成品",
     related: "更多教程",
@@ -68,18 +68,18 @@ export const tutorialCopy = {
       "video-to-storyboard": {
         title: "在 Mac 上将 MP4 生成 3 × 3 分镜图",
         summary: "从一段视频自动选取九帧，拼成一张 JPG。",
-        description: "在 Mac 上用 ShotMap 把一段 MP4 生成 3 × 3 分镜图 JPG：自动选取九帧、保留时间码，并在访达中核对已保存的文件。",
+        description: "在 Mac 上用 ClipArray 把一段 MP4 生成 3 × 3 分镜图 JPG：自动选取九帧、保留时间码，并在访达中核对已保存的文件。",
         steps: [
           "把 Color Trail.mp4 拖入视频队列，也可以点击队列标题旁的 + 按钮添加。",
           "在**分镜设置**中选择 **3 × 3**、**随视频**、**1920 px** 和 **JPG**。保留米白色底色，开启**显示时间码**，关闭文件名和视频信息开关。",
           "点击**生成分镜图**。等队列状态显示**已保存**，确认预览中出现九张画面。"
         ],
-        alt: "简体中文 ShotMap 主界面显示已保存的九宫格分镜图，右侧选中 JPG",
+        alt: "简体中文 ClipArray 主界面显示已保存的九宫格分镜图，右侧选中 JPG",
         caption: "队列显示「已保存」。右侧选中 3 × 3 和 JPG。",
         check: "点击预览上方的**在 Finder 中显示**。打开 Color Trail.mp4 同目录下的 JPG，确认九张画面带有时间码。"
       },
       "choose-frames": {
-        title: "在 ShotMap 中手动选帧并替换分镜画面",
+        title: "在 ClipArray 中手动选帧并替换分镜画面",
         summary: "用时间轴定位想要的瞬间，手动保留一帧，再自动补齐剩余位置。",
         description: "在已有分镜图中替换画面：用时间轴定位想要的瞬间，手动保留一帧，再用智能选择补齐其余八格，确认 9 / 9 后保存新的 JPG。",
         steps: [
@@ -95,7 +95,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "导出带视频信息的方形 WebP 分镜图",
         summary: "将分镜图设为 1:1，保留时间码并加入源视频信息。",
-        description: "把 ShotMap 分镜图改成 1:1 方形布局，导出带时间码与源视频信息的 WebP，适合社交发布、素材对照与快速预览。",
+        description: "把 ClipArray 分镜图改成 1:1 方形布局，导出带时间码与源视频信息的 WebP，适合社交发布、素材对照与快速预览。",
         steps: [
           "将 Color Trail.mp4 加入队列，在**分镜设置**中选择 **3 × 3**、**方形 1:1** 和 **1920 px**。",
           "选择深蓝色底色，保留**显示时间码**，开启**显示视频信息**。信息区已包含文件名，单独的文件名开关可以保持关闭。",
@@ -108,12 +108,12 @@ export const tutorialCopy = {
     }
   },
   ja: {
-    title: "ShotMap の使い方",
-    home: "ShotMap ホーム",
+    title: "ClipArray の使い方",
+    home: "ClipArray ホーム",
     language: "ガイドの言語",
     intro: "動画から絵コンテを作り、使いたいコマの選択や書き出し設定を試せます。",
     sample: "サンプル動画 Color Trail.mp4 をダウンロード",
-    setup: "このガイドでは macOS 13 以降で ShotMap 0.2.20 と、36 秒・960 × 540 のサンプル動画 Color Trail.mp4 を使います。動画をファイルの保存が可能なフォルダに置いてください。",
+    setup: "このガイドでは macOS 13 以降で ClipArray 0.2.20 と、36 秒・960 × 540 のサンプル動画 Color Trail.mp4 を使います。動画をファイルの保存が可能なフォルダに置いてください。",
     verification: "書き出した画像を確認",
     result: "作成例をダウンロード",
     related: "ほかのガイド",
@@ -122,18 +122,18 @@ export const tutorialCopy = {
       "video-to-storyboard": {
         title: "Mac で MP4 から 3 × 3 の絵コンテを作る",
         summary: "動画から 9 コマを自動で選び、1 枚の JPG にまとめます。",
-        description: "Mac の ShotMap で MP4 から 3 × 3 の絵コンテ JPG を作る手順。9 コマを自動選択し、タイムコードを残して保存結果を Finder で確認します。",
+        description: "Mac の ClipArray で MP4 から 3 × 3 の絵コンテ JPG を作る手順。9 コマを自動選択し、タイムコードを残して保存結果を Finder で確認します。",
         steps: [
           "Color Trail.mp4 を動画のキューにドラッグします。キューの見出し横にある + ボタンからも追加できます。",
           "**絵コンテ設定**で **3 × 3**、**動画に合わせる**、**1920 px**、**JPG** を選びます。アイボリーの背景色とタイムコード表示を使い、ファイル名と動画情報の表示はオフにします。",
           "**絵コンテを作成**をクリックします。キューに**保存済み**と表示され、プレビューに 9 コマが並ぶまで待ちます。"
         ],
-        alt: "日本語の ShotMap メイン画面。保存済みの 3 × 3 の絵コンテと選択中の JPG ボタン",
+        alt: "日本語の ClipArray メイン画面。保存済みの 3 × 3 の絵コンテと選択中の JPG ボタン",
         caption: "キューに「保存済み」と表示され、右側で 3 × 3 と JPG が選ばれています。",
         check: "プレビュー上部の**Finder に表示**をクリックします。Color Trail.mp4 と同じフォルダにある JPG を開き、9 コマとタイムコードを確認します。"
       },
       "choose-frames": {
-        title: "ShotMap の絵コンテで使うコマを手動で選ぶ",
+        title: "ClipArray の絵コンテで使うコマを手動で選ぶ",
         summary: "タイムラインで使いたいコマを見つけ、残りのマスを自動選択で埋めます。",
         description: "作成済みの絵コンテでコマを差し替える手順。タイムラインで瞬間を探し、1 コマを手動で選び、残り 8 マスをスマート選択で埋めて保存します。",
         steps: [
@@ -149,7 +149,7 @@ export const tutorialCopy = {
       "layout-and-export": {
         title: "動画情報付きの正方形の絵コンテを WebP で書き出す",
         summary: "1:1 のレイアウトで、タイムコードと元の動画情報を表示します。",
-        description: "ShotMap の絵コンテを 1:1 の正方形に変更し、タイムコードと元動画の情報を載せた WebP として書き出す手順です。",
+        description: "ClipArray の絵コンテを 1:1 の正方形に変更し、タイムコードと元動画の情報を載せた WebP として書き出す手順です。",
         steps: [
           "Color Trail.mp4 をキューに追加し、**絵コンテ設定**で **3 × 3**、**正方形 1:1**、**1920 px** を選びます。",
           "紺色の背景を選び、タイムコード表示をオンのまま、**動画情報を表示**をオンにします。動画情報にファイル名が含まれるため、ファイル名の表示はオフのままで構いません。",

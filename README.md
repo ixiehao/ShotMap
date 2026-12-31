@@ -1,29 +1,31 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
-# ShotMap — Video Contact Sheet Maker for Mac
+# ClipArray — Video Contact Sheet Maker for Mac
 
-[![Latest release](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
-[![Verify](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ShotMap/releases/latest)
+> Previously released installers and screenshots may still display the former name ShotMap. The project and downloads continue at this address.
+
+[![Latest release](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
+[![Verify](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-en.png" width="820" alt="ShotMap — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
+<img src="website/assets/share-highlights-en.png" width="820" alt="ClipArray — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
 
 **macOS app interface in 7 languages:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Included in both installers.
 
-**Which clip should you open?** ShotMap is a free, open-source video contact sheet maker for Mac. Let it suggest representative frames, then use the timeline to choose and keep the highlights you want.
+**Which clip should you open?** ClipArray is a free, open-source video contact sheet maker for Mac. Let it suggest representative frames, then use the timeline to choose and keep the highlights you want.
 
 Save one contact sheet per video and enable filenames and timecodes to find the source clip and return to a moment. Export PNG, JPG or WebP beside the originals and process multiple clips in a batch. Everything runs on your Mac.
 
-Want to tag moments in your original videos and search a personal library by tag or scene? Try [Video Locator](https://ixiehao.github.io/VideoLocator/).
+Want to tag moments in your original videos and search a personal library by tag or scene? Try [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
-> **Start here:** [Download for macOS](https://github.com/ixiehao/ShotMap/releases/latest) · Apple Silicon / Intel DMGs · macOS 13 or later · Apple Silicon and Intel
+> **Start here:** [Download for macOS](https://github.com/ixiehao/ClipArray/releases/latest) · Apple Silicon / Intel DMGs · macOS 13 or later · Apple Silicon and Intel
 
-> **[Windows preview 2](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · For Windows 11 x64. Extract the entire ZIP and open `ShotMap.exe`. The package includes the .NET 10 Desktop Runtime, FFmpeg and ffprobe. No separate installation is needed. The preview is unsigned.
+> **[Windows preview 2](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · For Windows 11 x64. Extract the entire ZIP and open `ShotMap.exe`. The package includes the .NET 10 Desktop Runtime, FFmpeg and ffprobe. No separate installation is needed. The preview is unsigned.
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nine frames from Tears of Steel with timecodes, exported by ShotMap" /></a>
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Nine frames from Tears of Steel with timecodes, exported by ClipArray" /></a>
 
 > **Demo footage:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The screenshots and animation below use this footage.
 
@@ -40,7 +42,7 @@ Compare the contact sheets from a batch of clips to decide which files to open. 
 | --- | --- | --- |
 | Drop in one video or queue several. | Start with Smart Select, then adjust any frame yourself. | Export a PNG, JPG, or WebP beside the original video. |
 
-<a href="website/assets/workspace-en.webp"><img src="website/assets/workspace-en-1280.webp" width="900" alt="ShotMap&#x27;s real English workspace creating a storyboard from Tears of Steel" /></a>
+<a href="website/assets/workspace-en.webp"><img src="website/assets/workspace-en-1280.webp" width="900" alt="ClipArray&#x27;s real English workspace creating a storyboard from Tears of Steel" /></a>
 
 ## Choose the frames and layout that work for you
 
@@ -57,15 +59,15 @@ Supports MP4, MOV, MPEG, and other video formats supported by macOS.
 
 This short demo shows the real app moving from a completed storyboard to the Manual Frame Editor, where you can find a moment on the visual timeline and choose a better candidate before saving.
 
-<a href="website/assets/manual-en.webp"><img src="website/assets/manual-en-1280.webp" width="900" alt="ShotMap’s Manual Frame Editor with the timeline and candidate frames" /></a>
+<a href="website/assets/manual-en.webp"><img src="website/assets/manual-en-1280.webp" width="900" alt="ClipArray’s Manual Frame Editor with the timeline and candidate frames" /></a>
 
 [Watch the animated demo](docs/assets/video-to-storyboard-demo.gif)
 
 ## Download and install
 
-Open the [latest release](https://github.com/ixiehao/ShotMap/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ShotMap.app** to **Applications**. Both installers include all seven languages.
+Open the [latest release](https://github.com/ixiehao/ClipArray/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ShotMap.app** to **Applications**. Both installers include all seven languages.
 
-The release page includes a SHA-256 checksum for people who want to verify their download. ShotMap is not Apple-notarized yet. If macOS asks you to confirm the developer, Control-click the app in Applications, choose **Open**, then choose **Open** again. You do not need to lower system-wide security settings.
+The release page includes a SHA-256 checksum for people who want to verify their download. ClipArray is not Apple-notarized yet. If macOS asks you to confirm the developer, Control-click the app in Applications, choose **Open**, then choose **Open** again. You do not need to lower system-wide security settings.
 
 ### Choose your language
 
@@ -73,20 +75,20 @@ Use **Language** in the macOS menu bar to switch instantly. **Follow System** is
 
 ## Private by design
 
-Your videos stay on your Mac. ShotMap has no account, tracking, cloud upload, Electron, FFmpeg, or Python runtime. Its optional update check reads public GitHub release metadata only; it never sends video or usage data.
+Your videos stay on your Mac. ClipArray has no account, tracking, cloud upload, Electron, FFmpeg, or Python runtime. Its optional update check reads public GitHub release metadata only; it never sends video or usage data.
 
 ## Help, feedback, and community
 
-- **New to ShotMap?** Visit the [website](https://ixiehao.github.io/ShotMap/) for a concise product tour and real screenshots.
-- **Need help, found a bug, or have an idea?** Start with [Support](SUPPORT.md), then use an [issue form](https://github.com/ixiehao/ShotMap/issues/new/choose) for reproducible problems and focused feature requests.
-- **Want to ask or share?** Join [GitHub Discussions](https://github.com/ixiehao/ShotMap/discussions) for questions and workflow ideas.
-- **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md). Security concerns belong in the private [security reporting flow](https://github.com/ixiehao/ShotMap/security/advisories/new).
+- **New to ClipArray?** Visit the [website](https://ixiehao.github.io/ClipArray/) for a concise product tour and real screenshots.
+- **Need help, found a bug, or have an idea?** Start with [Support](SUPPORT.md), then use an [issue form](https://github.com/ixiehao/ClipArray/issues/new/choose) for reproducible problems and focused feature requests.
+- **Want to ask or share?** Join [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions) for questions and workflow ideas.
+- **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md). Security concerns belong in the private [security reporting flow](https://github.com/ixiehao/ClipArray/security/advisories/new).
 - **Project details:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [Developer: ixiehao](https://github.com/ixiehao)
 
 ## Rights and license
 
-- ShotMap’s Swift source, documentation, and app icon are original project work released under the [MIT License](LICENSE).
-- ShotMap uses libwebp for WebP encoding. It includes no analytics SDKs or MoviePrint assets. See [NOTICE.md](NOTICE.md) for third-party licenses.
+- ClipArray’s Swift source, documentation, and app icon are original project work released under the [MIT License](LICENSE).
+- ClipArray uses libwebp for WebP encoding. It includes no analytics SDKs or MoviePrint assets. See [NOTICE.md](NOTICE.md) for third-party licenses.
 - The bundled [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGs are used unmodified under the [MIT License](ThirdPartyLicenses/TablerIcons-MIT.txt). The bundled Noto Sans CJK font is licensed under the [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). See [NOTICE.md](NOTICE.md) for details.
 - Documentation demo footage is *Tears of Steel* (2012) © Blender Foundation / Blender Institute, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Process only videos you own or are authorised to analyse. Creating a storyboard does not grant rights to publish or redistribute the source video.

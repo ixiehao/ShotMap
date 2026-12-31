@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep ShotMap's public entry points consistent without network access.
+"""Keep ClipArray's public entry points consistent without network access.
 
 The repository page, README files, and Pages site are the first product
 experience for most people. This lightweight check guards the links and assets
@@ -20,11 +20,11 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 RELEASE_VERSION = plistlib.loads((ROOT / "Packaging/Info.plist").read_bytes())["CFBundleShortVersionString"]
-REPOSITORY = "https://github.com/ixiehao/ShotMap"
+REPOSITORY = "https://github.com/ixiehao/ClipArray"
 RELEASE_LIST = REPOSITORY + "/releases"
 MACOS_RELEASE = REPOSITORY + "/releases/latest"
 WINDOWS_PREVIEW = REPOSITORY + "/releases/tag/windows-v0.1.0-preview.2"
-WEBSITE = "https://ixiehao.github.io/ShotMap/"
+WEBSITE = "https://ixiehao.github.io/ClipArray/"
 LANGUAGES = {"en": "en", "zh": "zh-CN", "fr": "fr", "ru": "ru", "es": "es", "ja": "ja", "ko": "ko"}
 READMES = ("README.md", "README.zh-CN.md", "README.fr.md", "README.ru.md", "README.es.md", "README.ja.md", "README.ko.md")
 
@@ -164,7 +164,7 @@ def verify_share_metadata(path: Path, page: PublicPage, locale: str) -> None:
 
 def main() -> None:
     for locale, readme in zip(LANGUAGES, READMES, strict=True):
-        text = require_text(ROOT / readme, "ShotMap", REPOSITORY, WEBSITE)
+        text = require_text(ROOT / readme, "ClipArray", REPOSITORY, WEBSITE)
         for sibling in READMES:
             if f"]({sibling})" not in text:
                 fail(f"{readme} is missing a link to {sibling}")
@@ -181,8 +181,8 @@ def main() -> None:
             verify_local_target(ROOT / readme, target)
         verify_release_links(ROOT / readme, targets)
 
-    metadata = require_text(ROOT / "docs/GITHUB_METADATA.md", "Repository description", "ShotMap")
-    description_match = re.search(r"`(ShotMap[^`]+)`", metadata)
+    metadata = require_text(ROOT / "docs/GITHUB_METADATA.md", "Repository description", "ClipArray")
+    description_match = re.search(r"`(ClipArray[^`]+)`", metadata)
     if description_match is None or len(description_match.group(1)) > 160:
         fail("GitHub repository description is absent or longer than 160 characters")
 

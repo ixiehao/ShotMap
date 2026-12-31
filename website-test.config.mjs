@@ -3,8 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 const languages = readdirSync(new URL('./website/locales/', import.meta.url)).filter(name => name.endsWith('.js')).map(name => name.slice(0, -3));
 export default {
   ...{
-  "prefix": "/ShotMap/",
-  "url": "https://ixiehao.github.io/ShotMap/",
+  "prefix": "/ClipArray/",
+  "url": "https://ixiehao.github.io/ClipArray/",
   "directory": "website",
   "build": null,
   "breakpoints": [

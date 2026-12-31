@@ -6,9 +6,9 @@ import es from "./locales/es.js";
 import ja from "./locales/ja.js";
 import ko from "./locales/ko.js";
 
-export const siteURL = "https://ixiehao.github.io/ShotMap/";
+export const siteURL = "https://ixiehao.github.io/ClipArray/";
 export const currentVersion = "0.2.28";
-export const releaseURL = "https://github.com/ixiehao/ShotMap/releases/latest";
+export const releaseURL = "https://github.com/ixiehao/ClipArray/releases/latest";
 export const appLanguageCodes = ["en", "zh-Hans", "fr", "ru", "es", "ja", "ko"];
 export const translations = { en, zh, fr, ru, es, ja, ko };
 export const languageNames = { en: "English", zh: "简体中文", fr: "Français", ru: "Русский", es: "Español", ja: "日本語", ko: "한국어" };

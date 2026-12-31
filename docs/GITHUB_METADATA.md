@@ -1,11 +1,11 @@
-# GitHub metadata for ShotMap（视频一键拼图）
+# GitHub metadata for ClipArray（视频一键拼图）
 
 GitHub indexes the repository title, description, topics, README heading, and
 social preview. Keep the public metadata below aligned with the stable release.
 
 ## Repository description
 
-`ShotMap — Video Contact Sheet Maker for Mac. Turn each clip into a screenshot grid with automatic frame selection, timeline edits and batch PNG/JPG/WebP export.`
+`ClipArray — Video contact sheet maker for Mac. Select highlight frames, edit on a timeline, and batch-export PNG, JPG or WebP.`
 
 ## Suggested topics
 
@@ -15,7 +15,7 @@ social preview. Keep the public metadata below aligned with the stable release.
 
 ## Social-preview copy
 
-**ShotMap · Your videos, easier to find.**
+**ClipArray · Your videos, easier to find.**
 
 Turn a video into one storyboard. Choose frames. Save locally. Free and open source, with seven interface languages.
 
@@ -27,5 +27,5 @@ GitHub's 1 MB recommendation.
 
 - Developer: [ixiehao](https://github.com/ixiehao)
 - Repository: <https://github.com/ixiehao/ShotMap>
-- Releases: <https://github.com/ixiehao/ShotMap/releases/latest>
-- Feedback: <https://github.com/ixiehao/ShotMap/issues/new/choose>
+- Releases: <https://github.com/ixiehao/ClipArray/releases/latest>
+- Feedback: <https://github.com/ixiehao/ClipArray/issues/new/choose>

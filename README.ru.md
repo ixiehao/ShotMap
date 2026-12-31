@@ -1,29 +1,31 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ShotMap" /></p>
+<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
-# ShotMap
+# ClipArray
 
-[![Последняя версия](https://img.shields.io/github/v/release/ixiehao/ShotMap?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ShotMap/releases/latest)
-[![Проверки](https://img.shields.io/github/actions/workflow/status/ixiehao/ShotMap/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ShotMap/actions/workflows/ci.yml)
-[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ShotMap/releases/latest)
+> В ранее выпущенных установщиках и снимках экрана может отображаться прежнее название ShotMap. Проект и загрузки по-прежнему доступны здесь.
+
+[![Последняя версия](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
+[![Проверки](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
+[![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Лицензия MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ru.png" width="820" alt="ShotMap — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
+<img src="website/assets/share-highlights-ru.png" width="820" alt="ClipArray — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
 
 **Интерфейс macOS на семи языках:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Все языки включены в одно приложение.
 
-**Какой ролик открыть, когда файлов слишком много?** ShotMap — бесплатный инструмент с открытым исходным кодом для Mac. Он предлагает характерные кадры, а вы выбираете на шкале времени те моменты, которые хотите оставить.
+**Какой ролик открыть, когда файлов слишком много?** ClipArray — бесплатный инструмент с открытым исходным кодом для Mac. Он предлагает характерные кадры, а вы выбираете на шкале времени те моменты, которые хотите оставить.
 
 Сохраняйте по одной раскадровке на видео. Добавьте имя файла и таймкоды, чтобы быстро найти оригинал и нужный момент. Экспортируйте PNG, JPG или WebP по одному или пакетно. Вся обработка выполняется на Mac.
 
-Если нужно пометить моменты в исходных видео тегами и искать по тегам или сценам в личной видеотеке, попробуйте [Video Locator](https://ixiehao.github.io/VideoLocator/).
+Если нужно пометить моменты в исходных видео тегами и искать по тегам или сценам в личной видеотеке, попробуйте [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
-> **Начните здесь:** [Скачать для macOS](https://github.com/ixiehao/ShotMap/releases/latest) · DMG для Apple Silicon / Intel · macOS 13 или новее · Apple Silicon и Intel
+> **Начните здесь:** [Скачать для macOS](https://github.com/ixiehao/ClipArray/releases/latest) · DMG для Apple Silicon / Intel · macOS 13 или новее · Apple Silicon и Intel
 
-> **[Предварительная версия 2 для Windows](https://github.com/ixiehao/ShotMap/releases/tag/windows-v0.1.0-preview.2)** · Для Windows 11 x64. Распакуйте ZIP целиком и запустите `ShotMap.exe`. Среда .NET 10 Desktop, FFmpeg и ffprobe входят в комплект. Отдельная установка не требуется. Эта версия без цифровой подписи.
+> **[Предварительная версия 2 для Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Для Windows 11 x64. Распакуйте ZIP целиком и запустите `ShotMap.exe`. Среда .NET 10 Desktop, FFmpeg и ffprobe входят в комплект. Отдельная установка не требуется. Эта версия без цифровой подписи.
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Девять кадров из Tears of Steel с таймкодами, экспортированные в ShotMap" /></a>
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Девять кадров из Tears of Steel с таймкодами, экспортированные в ClipArray" /></a>
 
 > **Демонстрационное видео:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, лицензия [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Этот фильм использован в скриншотах и анимации.
 
@@ -40,7 +42,7 @@
 | --- | --- | --- |
 | Перетащите один файл или добавьте несколько в очередь. | Начните с «Умного выбора» и замените кадры при необходимости. | Экспортируйте PNG, JPG или WebP в папку с исходным видео. |
 
-<a href="website/assets/workspace-ru.webp"><img src="website/assets/workspace-ru-1280.webp" width="900" alt="ShotMap на русском с раскадровкой фильма Tears of Steel" /></a>
+<a href="website/assets/workspace-ru.webp"><img src="website/assets/workspace-ru-1280.webp" width="900" alt="ClipArray на русском с раскадровкой фильма Tears of Steel" /></a>
 
 ## Настройте кадры и оформление
 
@@ -57,35 +59,35 @@
 
 Запись показывает работу приложения: из готовой раскадровки можно перейти к ручному выбору, найти момент на временной шкале и выбрать подходящий кадр перед сохранением.
 
-<a href="website/assets/manual-ru.webp"><img src="website/assets/manual-ru-1280.webp" width="900" alt="Ручной выбор кадров в ShotMap: временная шкала и варианты кадров" /></a>
+<a href="website/assets/manual-ru.webp"><img src="website/assets/manual-ru-1280.webp" width="900" alt="Ручной выбор кадров в ClipArray: временная шкала и варианты кадров" /></a>
 
 [Посмотреть анимацию](docs/assets/video-to-storyboard-demo.gif)
 
 ## Скачать и установить
 
-Откройте [последний релиз](https://github.com/ixiehao/ShotMap/releases/latest) и выберите **Apple Silicon** для Mac с чипом Apple (например, серии M) или **Intel** для Mac с Intel. Откройте `.dmg` и перетащите **ShotMap.app** в папку **«Программы»**. Оба установщика включают все семь языков.
+Откройте [последний релиз](https://github.com/ixiehao/ClipArray/releases/latest) и выберите **Apple Silicon** для Mac с чипом Apple (например, серии M) или **Intel** для Mac с Intel. Откройте `.dmg` и перетащите **ShotMap.app** в папку **«Программы»**. Оба установщика включают все семь языков.
 
-На странице релиза есть контрольная сумма SHA-256 для проверки скачанного файла. ShotMap пока не прошёл нотариализацию Apple. Если macOS просит подтвердить разработчика, нажмите на приложение в папке «Программы», удерживая Control, выберите **«Открыть»**, затем подтвердите открытие. Снижать общесистемные настройки безопасности не нужно.
+На странице релиза есть контрольная сумма SHA-256 для проверки скачанного файла. ClipArray пока не прошёл нотариализацию Apple. Если macOS просит подтвердить разработчика, нажмите на приложение в папке «Программы», удерживая Control, выберите **«Открыть»**, затем подтвердите открытие. Снижать общесистемные настройки безопасности не нужно.
 
 ### Выберите язык
 
-Выберите язык в строке меню macOS. Язык меняется сразу, без перезапуска и очистки очереди. При первом запуске ShotMap использует поддерживаемый язык системы или английский, если такого языка нет. Затем приложение запоминает ваш выбор.
+Выберите язык в строке меню macOS. Язык меняется сразу, без перезапуска и очистки очереди. При первом запуске ClipArray использует поддерживаемый язык системы или английский, если такого языка нет. Затем приложение запоминает ваш выбор.
 
 ## Конфиденциальность
 
-Видео остаются на вашем Mac. ShotMap не требует аккаунта, не отслеживает пользователей и не загружает видео в облако. Приложение не содержит Electron, FFmpeg или среды выполнения Python. Необязательная проверка обновлений получает только общедоступные сведения о релизах с GitHub и не отправляет видео или данные об использовании.
+Видео остаются на вашем Mac. ClipArray не требует аккаунта, не отслеживает пользователей и не загружает видео в облако. Приложение не содержит Electron, FFmpeg или среды выполнения Python. Необязательная проверка обновлений получает только общедоступные сведения о релизах с GitHub и не отправляет видео или данные об использовании.
 
 ## Помощь, отзывы и сообщество
 
-- **Впервые пользуетесь ShotMap?** На [сайте](https://ixiehao.github.io/ShotMap/ru/) есть краткое описание и реальные скриншоты.
-- **Нужна помощь, нашли ошибку или хотите предложить функцию?** Начните с [поддержки](SUPPORT.md). Для воспроизводимых ошибок и конкретных предложений используйте [форму обращения](https://github.com/ixiehao/ShotMap/issues/new/choose).
-- **Хотите задать вопрос или поделиться опытом?** Присоединяйтесь к [GitHub Discussions](https://github.com/ixiehao/ShotMap/discussions).
-- **Хотите участвовать в разработке?** Прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). О проблемах безопасности сообщайте через [закрытую форму](https://github.com/ixiehao/ShotMap/security/advisories/new).
+- **Впервые пользуетесь ClipArray?** На [сайте](https://ixiehao.github.io/ClipArray/ru/) есть краткое описание и реальные скриншоты.
+- **Нужна помощь, нашли ошибку или хотите предложить функцию?** Начните с [поддержки](SUPPORT.md). Для воспроизводимых ошибок и конкретных предложений используйте [форму обращения](https://github.com/ixiehao/ClipArray/issues/new/choose).
+- **Хотите задать вопрос или поделиться опытом?** Присоединяйтесь к [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions).
+- **Хотите участвовать в разработке?** Прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). О проблемах безопасности сообщайте через [закрытую форму](https://github.com/ixiehao/ClipArray/security/advisories/new).
 - **О проекте:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [Разработчик: ixiehao](https://github.com/ixiehao)
 
 ## Права и лицензии
 
-- Исходный код ShotMap на Swift, документация и значок приложения созданы в рамках проекта и распространяются по [лицензии MIT](LICENSE).
+- Исходный код ClipArray на Swift, документация и значок приложения созданы в рамках проекта и распространяются по [лицензии MIT](LICENSE).
 - Для кодирования WebP используется libwebp. Приложение не содержит SDK аналитики и материалов MoviePrint. Сторонние лицензии указаны в [NOTICE.md](NOTICE.md).
 - SVG-значки [Tabler Icons Outline](https://github.com/tabler/tabler-icons) включены без изменений по [лицензии MIT](ThirdPartyLicenses/TablerIcons-MIT.txt). Шрифт Noto Sans CJK распространяется по [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). Подробнее — в [NOTICE.md](NOTICE.md).
 - Демонстрационный фильм *Tears of Steel* (2012) © Blender Foundation / Blender Institute используется по лицензии [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
