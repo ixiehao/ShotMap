@@ -10,6 +10,8 @@
 
 Find a moment on the timeline, pick it yourself and fill the remaining slots automatically.
 
+ClipArray was formerly known as ShotMap. Earlier installers and screenshots may still show the original name.
+
 The examples use ClipArray 0.2.20 on macOS 13 or later and Color Trail.mp4, a 36-second, 960 × 540 sample video. Put the video in a folder where you can save files.
 
 [Download Color Trail.mp4](https://ixiehao.github.io/ClipArray/assets/tutorials/Color%20Trail.mp4)

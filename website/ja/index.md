@@ -1,14 +1,16 @@
-# ClipArray｜Macで動画の場面を一枚に
+# ClipArray (旧称 ShotMap)｜Macで動画の場面を一枚に
 
 > 見どころのコマから目的の動画を探せます。自動選択した候補をタイムラインで調整し、動画ごとにファイル名やタイムコード付きの一覧画像を書き出せます。
 
 <https://ixiehao.github.io/ClipArray/ja/>
 
+ClipArray の旧称は ShotMap です。以前のインストーラやスクリーンショットには旧名称が表示されることがあります。
+
 ## 動画が多いときは、 まず見どころから。
 
 自動で選ばれたコマから、残したい見どころを選びます。動画ごとに一覧画像を一枚作れば、開くべき動画がひと目でわかります。
 
-[ShotMapでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
+[ClipArrayでTears of Steelの場面を一枚にまとめた画像](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
 [原寸で見る · Tears of Steel の9コマとタイムコード](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -46,7 +48,7 @@ macOS 版は7言語に対応。
 
 3. #### 画像に保存 元動画のそばにPNG・JPG・WebPで保存。ファイル名とタイムコードを表示すれば、元の時刻へ戻りやすくなります。
 
-[ShotMapの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ClipArray/assets/workspace-ja.webp)
+[ClipArrayの日本語ワークスペース。動画一覧、絵コンテのプレビュー、設定パネルを表示](https://ixiehao.github.io/ClipArray/assets/workspace-ja.webp)
 
 ClipArray の日本語ワークスペース
 
@@ -62,7 +64,7 @@ ClipArray の日本語ワークスペース
 
 - 選んだコマを動画の時間順に表示
 
-[ShotMapの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ClipArray/assets/manual-ja.webp)
+[ClipArrayの日本語手動コマ選択画面。プレーヤー、タイムライン、候補コマを表示](https://ixiehao.github.io/ClipArray/assets/manual-ja.webp)
 
 手動コマ選択
 
@@ -106,7 +108,7 @@ ClipArray の日本語ワークスペース
 
 ### よくある質問
 
-#### ShotMapの利用にアカウントは必要ですか？
+#### ClipArrayの利用にアカウントは必要ですか？
 
 いいえ。アプリをダウンロードすれば、Mac上ですぐに動画の場面を画像にまとめられます。
 

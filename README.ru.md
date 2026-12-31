@@ -2,7 +2,7 @@
 
 # ClipArray
 
-> В ранее выпущенных установщиках и снимках экрана может отображаться прежнее название ShotMap. Проект и загрузки по-прежнему доступны здесь.
+> ClipArray ранее назывался ShotMap. В старых установщиках и на снимках экрана может встречаться прежнее название.
 
 [![Последняя версия](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Проверки](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ru.png" width="820" alt="ClipArray — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
+<img src="website/assets/share-highlights-ru.png" width="820" alt="ClipArray (ранее ShotMap) — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
 
 **Интерфейс macOS на семи языках:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Все языки включены в одно приложение.
 
@@ -65,7 +65,7 @@
 
 ## Скачать и установить
 
-Откройте [последний релиз](https://github.com/ixiehao/ClipArray/releases/latest) и выберите **Apple Silicon** для Mac с чипом Apple (например, серии M) или **Intel** для Mac с Intel. Откройте `.dmg` и перетащите **ShotMap.app** в папку **«Программы»**. Оба установщика включают все семь языков.
+Откройте [последний релиз](https://github.com/ixiehao/ClipArray/releases/latest) и выберите **Apple Silicon** для Mac с чипом Apple (например, серии M) или **Intel** для Mac с Intel. Откройте `.dmg` и перетащите **ClipArray.app** (или **ShotMap.app** в предыдущих версиях) в папку **«Программы»**. Оба установщика включают все семь языков.
 
 На странице релиза есть контрольная сумма SHA-256 для проверки скачанного файла. ClipArray пока не прошёл нотариализацию Apple. Если macOS просит подтвердить разработчика, нажмите на приложение в папке «Программы», удерживая Control, выберите **«Открыть»**, затем подтвердите открытие. Снижать общесистемные настройки безопасности не нужно.
 

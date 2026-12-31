@@ -108,6 +108,7 @@ ${alternates.map(([id, href]) => `    <link rel="alternate" hreflang="${id}" hre
           <h1>${escape(guide.title)}</h1>
           <p class="tutorial-summary">${escape(guide.summary)}</p>
         </header>
+        <p>${escape(translations[language].formerName)}</p>
         <p>${escape(copy.setup)}</p>
         <p><a href="${root + assets}Color%20Trail.mp4" download>${escape(copy.sample)}</a></p>
         <ol class="tutorial-steps">

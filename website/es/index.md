@@ -1,8 +1,10 @@
-# ClipArray — Mosaicos de vídeo para Mac
+# ClipArray (antes ShotMap) — Mosaicos de vídeo para Mac
 
 > Encuentra el vídeo adecuado a partir de sus mejores momentos. Elige los fotogramas y exporta un mosaico por vídeo, con nombre de archivo y códigos de tiempo opcionales.
 
 <https://ixiehao.github.io/ClipArray/es/>
+
+ClipArray antes se llamaba ShotMap. Los instaladores y las capturas anteriores aún pueden mostrar el nombre original.
 
 ## ¿Demasiados vídeos? Mira sus mejores momentos.
 

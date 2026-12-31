@@ -1,14 +1,16 @@
-# ClipArray — Mac 동영상 스토리보드 만들기
+# ClipArray (이전 이름 ShotMap) — Mac 동영상 스토리보드 만들기
 
 > 주요 장면을 보고 원하는 동영상을 찾으세요. 프레임을 자동으로 고른 뒤 타임라인에서 조정하고, 파일명과 타임코드를 넣은 스토리보드를 동영상마다 한 장씩 내보낼 수 있습니다.
 
 <https://ixiehao.github.io/ClipArray/ko/>
 
+ClipArray의 이전 이름은 ShotMap입니다. 이전 설치 파일이나 스크린샷에는 옛 이름이 표시될 수 있습니다.
+
 ## 영상이 너무 많다면? 하이라이트부터 보세요.
 
 자동으로 고른 후보에서 남길 장면을 직접 선택하세요. 영상마다 스토리보드를 한 장씩 저장하면 열어 볼 영상을 한눈에 찾을 수 있습니다.
 
-[ShotMap으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
+[ClipArray으로 Tears of Steel의 장면을 한 장에 정리한 스토리보드](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp)
 
 [원본 크기로 보기 · 타임코드가 표시된 Tears of Steel의 아홉 장면](https://ixiehao.github.io/ClipArray/assets/tears-of-steel-storyboard.webp?v=20261101-release017)
 
@@ -96,7 +98,7 @@ ClipArray 한국어 작업 화면
 
 ### 자주 묻는 질문
 
-#### ShotMap을 쓰려면 계정이 필요한가요?
+#### ClipArray을 쓰려면 계정이 필요한가요?
 
 아니요. 앱을 다운로드하면 Mac에서 바로 스토리보드를 만들 수 있습니다.
 
@@ -122,6 +124,6 @@ macOS 13 이상을 지원합니다. 릴리스 페이지에서 Apple Silicon(M �
 
 원본 영상에 태그를 달고 태그나 장면으로 검색하고 싶다면 [ClipLocate](https://ixiehao.github.io/ClipLocate/)로 개인 영상 라이브러리를 관리하세요.
 
-[ShotMap이 유용하다면 GitHub에서 스타를 눌러 주세요.](https://github.com/ixiehao/ClipArray)
+[ClipArray이 유용하다면 GitHub에서 스타를 눌러 주세요.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [릴리스](https://github.com/ixiehao/ClipArray/releases) [의견 보내기](https://github.com/ixiehao/ClipArray/issues/new/choose)

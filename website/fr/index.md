@@ -1,8 +1,10 @@
-# ClipArray — Vos vidéos en planches d’images sur Mac
+# ClipArray (anciennement ShotMap) — Vos vidéos en planches d’images sur Mac
 
 > Retrouvez la bonne vidéo à partir de ses temps forts. Choisissez vos images et exportez une planche par vidéo, avec nom de fichier et codes temporels en option.
 
 <https://ixiehao.github.io/ClipArray/fr/>
+
+ClipArray s’appelait auparavant ShotMap. Les anciens installateurs et captures peuvent encore porter ce nom.
 
 ## Trop de vidéos ? Repérez les temps forts.
 

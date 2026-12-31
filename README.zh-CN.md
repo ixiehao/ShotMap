@@ -2,7 +2,7 @@
 
 # ClipArray — 视频截图，拼成一张图
 
-> 此前发布的安装包和截图可能仍显示旧名称 ShotMap。项目和下载入口在此继续提供。
+> ClipArray 原名 ShotMap。旧版安装包和演示截图可能仍显示原名。
 
 [![最新版本](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![自动验证](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-zh.png" width="820" alt="ClipArray — 通过精华帧快速找到视频，九格分镜图附带时间码。" />
+<img src="website/assets/share-highlights-zh.png" width="820" alt="ClipArray (原名 ShotMap) — 通过精华帧快速找到视频，九格分镜图附带时间码。" />
 
 **macOS 应用界面支持七种语言：**English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。一个安装包，全部包含。
 
@@ -65,7 +65,7 @@
 
 ## 下载与安装
 
-打开[最新版本页面](https://github.com/ixiehao/ClipArray/releases/latest)，Apple 芯片 Mac（如 M 系列）选择 **Apple Silicon**，Intel Mac 选择 **Intel**。打开 `.dmg`，将 **ShotMap.app** 拖进“应用程序”文件夹。两种安装包均包含全部七种语言。
+打开[最新版本页面](https://github.com/ixiehao/ClipArray/releases/latest)，Apple 芯片 Mac（如 M 系列）选择 **Apple Silicon**，Intel Mac 选择 **Intel**。打开 `.dmg`，将 **ClipArray.app**（旧版为 **ShotMap.app**） 拖进“应用程序”文件夹。两种安装包均包含全部七种语言。
 
 版本页面附有 SHA-256 校验文件，供需要验证下载的用户使用。ClipArray 暂未经过 Apple 公证。若 macOS 提示无法验证开发者，请在“应用程序”中按住 Control 点按应用，选择“打开”，再确认一次“打开”。无需降低 macOS 的系统级安全设置。
 

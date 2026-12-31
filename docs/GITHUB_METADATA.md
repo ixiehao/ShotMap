@@ -5,7 +5,7 @@ social preview. Keep the public metadata below aligned with the stable release.
 
 ## Repository description
 
-`ClipArray — Video contact sheet maker for Mac. Select highlight frames, edit on a timeline, and batch-export PNG, JPG or WebP.`
+`ClipArray (formerly ShotMap) — Video contact sheet maker for Mac. Choose highlight frames and batch-export PNG, JPG or WebP.`
 
 ## Suggested topics
 
@@ -15,7 +15,7 @@ social preview. Keep the public metadata below aligned with the stable release.
 
 ## Social-preview copy
 
-**ClipArray · Your videos, easier to find.**
+**ClipArray (formerly ShotMap) · Your videos, easier to find.**
 
 Turn a video into one storyboard. Choose frames. Save locally. Free and open source, with seven interface languages.
 
@@ -26,6 +26,6 @@ GitHub's 1 MB recommendation.
 ## Links shown in the app and documentation
 
 - Developer: [ixiehao](https://github.com/ixiehao)
-- Repository: <https://github.com/ixiehao/ShotMap>
+- Repository: <https://github.com/ixiehao/ClipArray>
 - Releases: <https://github.com/ixiehao/ClipArray/releases/latest>
 - Feedback: <https://github.com/ixiehao/ClipArray/issues/new/choose>
