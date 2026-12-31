@@ -2,7 +2,7 @@
 
 # ClipArray
 
-> 以前のインストーラーやスクリーンショットには旧名称 ShotMap が表示されることがあります。プロジェクトとダウンロードはこのサイトで引き続き提供します。
+> ClipArray の旧称は ShotMap です。以前のインストーラやスクリーンショットには旧名称が表示されることがあります。
 
 [![最新リリース](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![検証](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ja.png" width="820" alt="ClipArray — 見どころから動画を探す。選んだ9コマの一覧画像にタイムコードを表示。" />
+<img src="website/assets/share-highlights-ja.png" width="820" alt="ClipArray (旧称 ShotMap) — 見どころから動画を探す。選んだ9コマの一覧画像にタイムコードを表示。" />
 
 **macOS 版は7言語に対応：** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。ひとつのダウンロードにすべて含まれています。
 
@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | 動画を一つ、または複数まとめてドラッグします。 | 自動選択した候補から、必要なコマだけ手動で調整します。 | 元動画と同じフォルダにPNG・JPG・WebPで保存します。 |
 
-<a href="website/assets/workspace-ja.webp"><img src="website/assets/workspace-ja-1280.webp" width="900" alt="Tears of Steelの場面を一枚にまとめるShotMapの日本語ワークスペース" /></a>
+<a href="website/assets/workspace-ja.webp"><img src="website/assets/workspace-ja-1280.webp" width="900" alt="Tears of Steelの場面を一枚にまとめるClipArrayの日本語ワークスペース" /></a>
 
 ## 場面もレイアウトも、自分で調整
 
@@ -65,9 +65,9 @@ MP4、MOV、MPEGなど、macOSが対応する動画形式を扱えます。
 
 ## ダウンロードとインストール
 
-[最新リリース](https://github.com/ixiehao/ClipArray/releases/latest)で、Apple製チップ（Mシリーズなど）搭載のMacは **Apple Silicon**、Intel Macは **Intel** を選んでください。`.dmg` を開き、**ShotMap.app**を「アプリケーション」へドラッグします。どちらにも7言語すべてが含まれています。
+[最新リリース](https://github.com/ixiehao/ClipArray/releases/latest)で、Apple製チップ（Mシリーズなど）搭載のMacは **Apple Silicon**、Intel Macは **Intel** を選んでください。`.dmg` を開き、**ClipArray.app**（旧バージョンは **ShotMap.app**）を「アプリケーション」へドラッグします。どちらにも7言語すべてが含まれています。
 
-リリースページには、ダウンロードしたファイルを確認するためのSHA-256チェックサムもあります。ShotMapはまだAppleの公証を受けていません。macOSに開発元の確認を求められた場合は、「アプリケーション」でControlキーを押しながらアプリをクリックし、「開く」を選んで、もう一度「開く」を確認してください。macOS全体のセキュリティ設定を下げる必要はありません。
+リリースページには、ダウンロードしたファイルを確認するためのSHA-256チェックサムもあります。ClipArrayはまだAppleの公証を受けていません。macOSに開発元の確認を求められた場合は、「アプリケーション」でControlキーを押しながらアプリをクリックし、「開く」を選んで、もう一度「開く」を確認してください。macOS全体のセキュリティ設定を下げる必要はありません。
 
 ### 表示言語を選ぶ
 
@@ -75,7 +75,7 @@ macOS のメニューバーの **言語** から変更できます。初期設�
 
 ## 動画は手元に
 
-動画はMacに残ります。ShotMapはアカウント、追跡、クラウドアップロードを使わず、Electron、FFmpeg、Pythonランタイムも含みません。任意のアップデート確認ではGitHubの公開リリース情報だけを読み取り、動画や利用データを送信しません。
+動画はMacに残ります。ClipArrayはアカウント、追跡、クラウドアップロードを使わず、Electron、FFmpeg、Pythonランタイムも含みません。任意のアップデート確認ではGitHubの公開リリース情報だけを読み取り、動画や利用データを送信しません。
 
 ## ヘルプ、フィードバック、コミュニティ
 
@@ -87,7 +87,7 @@ macOS のメニューバーの **言語** から変更できます。初期設�
 
 ## 権利とライセンス
 
-- ShotMapのSwiftソース、文書、アプリアイコンは本プロジェクトのオリジナルであり、[MITライセンス](LICENSE)で公開しています。
+- ClipArrayのSwiftソース、文書、アプリアイコンは本プロジェクトのオリジナルであり、[MITライセンス](LICENSE)で公開しています。
 - WebPのエンコードにはlibwebpを使用しています。分析SDKやMoviePrint素材は含みません。第三者のライセンスは[NOTICE.md](NOTICE.md)をご覧ください。
 - 同梱の[Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGは未改変で、[MITライセンス](ThirdPartyLicenses/TablerIcons-MIT.txt)に基づいて使用しています。Noto Sans CJKフォントは[SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)に基づきます。詳細は[NOTICE.md](NOTICE.md)をご覧ください。
 - 文書内のデモ映像は*Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)ライセンスです。

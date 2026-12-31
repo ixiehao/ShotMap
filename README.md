@@ -2,7 +2,7 @@
 
 # ClipArray — Video Contact Sheet Maker for Mac
 
-> Previously released installers and screenshots may still display the former name ShotMap. The project and downloads continue at this address.
+> ClipArray was formerly known as ShotMap. Earlier installers and screenshots may still show the original name.
 
 [![Latest release](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Verify](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-en.png" width="820" alt="ClipArray — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
+<img src="website/assets/share-highlights-en.png" width="820" alt="ClipArray (formerly ShotMap) — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
 
 **macOS app interface in 7 languages:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Included in both installers.
 
@@ -65,7 +65,7 @@ This short demo shows the real app moving from a completed storyboard to the Man
 
 ## Download and install
 
-Open the [latest release](https://github.com/ixiehao/ClipArray/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ShotMap.app** to **Applications**. Both installers include all seven languages.
+Open the [latest release](https://github.com/ixiehao/ClipArray/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ClipArray.app** (or **ShotMap.app** in earlier releases) to **Applications**. Both installers include all seven languages.
 
 The release page includes a SHA-256 checksum for people who want to verify their download. ClipArray is not Apple-notarized yet. If macOS asks you to confirm the developer, Control-click the app in Applications, choose **Open**, then choose **Open** again. You do not need to lower system-wide security settings.
 

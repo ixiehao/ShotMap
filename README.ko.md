@@ -2,7 +2,7 @@
 
 # ClipArray
 
-> 이전 설치 파일과 화면 캡처에는 이전 이름 ShotMap이 표시될 수 있습니다. 프로젝트와 다운로드는 이곳에서 계속 제공됩니다.
+> ClipArray의 이전 이름은 ShotMap입니다. 이전 설치 파일이나 스크린샷에는 옛 이름이 표시될 수 있습니다.
 
 [![최신 릴리스](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![검증](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,11 +11,11 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ko.png" width="820" alt="ClipArray — 하이라이트로 영상 찾기, 타임코드가 포함된 9개 프레임의 스토리보드." />
+<img src="website/assets/share-highlights-ko.png" width="820" alt="ClipArray (이전 이름 ShotMap) — 하이라이트로 영상 찾기, 타임코드가 포함된 9개 프레임의 스토리보드." />
 
 **macOS 앱은 7개 언어를 지원합니다:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. 하나의 설치 파일에 모두 포함되어 있습니다.
 
-**영상이 이렇게 많은데 어떤 파일을 열어야 할까요?** ShotMap은 영상의 프레임을 한 장에 모으는 무료 오픈 소스 Mac 앱입니다. 자동으로 제안된 프레임을 살펴보고 타임라인에서 남길 하이라이트를 직접 고르세요.
+**영상이 이렇게 많은데 어떤 파일을 열어야 할까요?** ClipArray은 영상의 프레임을 한 장에 모으는 무료 오픈 소스 Mac 앱입니다. 자동으로 제안된 프레임을 살펴보고 타임라인에서 남길 하이라이트를 직접 고르세요.
 
 영상마다 스토리보드를 한 장씩 저장하세요. 파일 이름과 타임코드를 표시하면 원본 영상과 원하는 시점을 찾기 쉽습니다. PNG, JPG, WebP로 개별 또는 일괄 내보낼 수 있으며 처리는 Mac에서 이뤄집니다.
 
@@ -25,7 +25,7 @@
 
 > **[Windows 프리뷰 2](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64용입니다. ZIP 전체를 압축 해제하고 `ShotMap.exe`를 실행하세요. .NET 10 Desktop Runtime, FFmpeg, ffprobe가 포함되어 있어 별도로 설치할 필요가 없습니다. 이 프리뷰는 서명되지 않았습니다.
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ShotMap으로 내보낸 Tears of Steel의 아홉 장면과 타임코드" /></a>
+<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ClipArray으로 내보낸 Tears of Steel의 아홉 장면과 타임코드" /></a>
 
 > **데모 영상 출처:** *Tears of Steel*(2012) © Blender Foundation / Blender Institute, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). 이 문서의 스크린샷과 동작 예시에 사용한 영상입니다.
 
@@ -65,9 +65,9 @@ MP4, MOV, MPEG 등 macOS에서 지원하는 동영상 형식을 처리합니다.
 
 ## 다운로드 및 설치
 
-[최신 릴리스](https://github.com/ixiehao/ClipArray/releases/latest)에서 Apple 칩(M 시리즈 등)이 탑재된 Mac은 **Apple Silicon**, Intel Mac은 **Intel**을 선택하세요. `.dmg`를 열고 **ShotMap.app**을 **응용 프로그램** 폴더로 드래그하세요. 두 설치 파일 모두 7개 언어를 포함합니다.
+[최신 릴리스](https://github.com/ixiehao/ClipArray/releases/latest)에서 Apple 칩(M 시리즈 등)이 탑재된 Mac은 **Apple Silicon**, Intel Mac은 **Intel**을 선택하세요. `.dmg`를 열고 **ClipArray.app** (이전 버전은 **ShotMap.app**)을 **응용 프로그램** 폴더로 드래그하세요. 두 설치 파일 모두 7개 언어를 포함합니다.
 
-릴리스 페이지에는 다운로드 파일을 확인할 수 있는 SHA-256 체크섬이 있습니다. ShotMap은 아직 Apple의 공증을 받지 않았습니다. macOS가 개발자 확인을 요청하면 응용 프로그램 폴더에서 Control 키를 누른 채 앱을 클릭하고 **열기**를 선택한 뒤 다시 **열기**를 눌러 확인하세요. 시스템 전체의 보안 설정을 낮출 필요는 없습니다.
+릴리스 페이지에는 다운로드 파일을 확인할 수 있는 SHA-256 체크섬이 있습니다. ClipArray은 아직 Apple의 공증을 받지 않았습니다. macOS가 개발자 확인을 요청하면 응용 프로그램 폴더에서 Control 키를 누른 채 앱을 클릭하고 **열기**를 선택한 뒤 다시 **열기**를 눌러 확인하세요. 시스템 전체의 보안 설정을 낮출 필요는 없습니다.
 
 ### 인터페이스 언어 선택
 
@@ -75,7 +75,7 @@ macOS 메뉴 막대에서 언어를 바꿀 수 있습니다. 앱을 재시작할
 
 ## 동영상은 내 Mac에만
 
-ShotMap은 계정, 추적, 클라우드 업로드를 사용하지 않습니다. Electron, FFmpeg, Python 런타임도 포함하지 않습니다. 선택 사항인 업데이트 확인은 GitHub의 공개 릴리스 정보만 읽으며, 동영상이나 사용 데이터를 전송하지 않습니다.
+ClipArray은 계정, 추적, 클라우드 업로드를 사용하지 않습니다. Electron, FFmpeg, Python 런타임도 포함하지 않습니다. 선택 사항인 업데이트 확인은 GitHub의 공개 릴리스 정보만 읽으며, 동영상이나 사용 데이터를 전송하지 않습니다.
 
 ## 도움말, 의견 및 커뮤니티
 
@@ -87,7 +87,7 @@ ShotMap은 계정, 추적, 클라우드 업로드를 사용하지 않습니다. 
 
 ## 권리 및 라이선스
 
-- ShotMap의 Swift 소스, 문서, 앱 아이콘은 이 프로젝트의 창작물이며 [MIT 라이선스](LICENSE)로 배포합니다.
+- ClipArray의 Swift 소스, 문서, 앱 아이콘은 이 프로젝트의 창작물이며 [MIT 라이선스](LICENSE)로 배포합니다.
 - WebP 인코딩에 libwebp를 사용하며, 분석 SDK나 MoviePrint 에셋은 포함하지 않습니다. 타사 라이선스는 [NOTICE.md](NOTICE.md)를 참조하세요.
 - 포함된 [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVG는 수정 없이 [MIT 라이선스](ThirdPartyLicenses/TablerIcons-MIT.txt)에 따라 사용합니다. Noto Sans CJK 글꼴은 [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)을 따릅니다. 자세한 내용은 [NOTICE.md](NOTICE.md)를 참조하세요.
 - 문서의 데모 영상은 *Tears of Steel*(2012) © Blender Foundation / Blender Institute이며, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)에 따라 사용합니다.

@@ -1,8 +1,10 @@
-# ClipArray — Video Contact Sheet Maker for Mac
+# ClipArray (formerly ShotMap) — Video Contact Sheet Maker for Mac
 
 > Find the right video by its highlights. Choose key frames and export a contact sheet per clip with optional filenames and timecodes. Free and open source for Mac.
 
 <https://ixiehao.github.io/ClipArray/>
+
+ClipArray was formerly known as ShotMap. Earlier installers and screenshots may still show the original name.
 
 ## Too many clips? Scan the highlights.
 
@@ -14,7 +16,7 @@ Start with automatically selected frames, then choose the highlights you want to
 
 [Download for macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Windows preview](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13+ · Apple Silicon & Intel · Free and open source · Previously released installers and screenshots may still display the former name ShotMap. The project and downloads continue at this address.
+macOS 13+ · Apple Silicon & Intel · Free and open source
 
 Windows 11 x64 · Unsigned portable ZIP. Extract it and open ShotMap.exe. .NET 10, FFmpeg and ffprobe are included. No separate install.
 

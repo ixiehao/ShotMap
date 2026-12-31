@@ -57,7 +57,7 @@ function buildSchema(copy, language) {
   const product = localizedVisualAssets[language].product;
   return {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": siteURL + "#software",
-    name: "ClipArray", softwareVersion: currentVersion, applicationCategory: "MultimediaApplication", operatingSystem: "macOS 13 or later",
+    name: "ClipArray", alternateName: "ShotMap", softwareVersion: currentVersion, applicationCategory: "MultimediaApplication", operatingSystem: "macOS 13 or later",
     url: localeURLs[language], description: copy.pageDescription, downloadUrl: releaseURL,
     screenshot: new URL(product[0] + "-1280.webp", siteURL).href,
     featureList: copy.schemaFeatureList,

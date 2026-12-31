@@ -1,8 +1,10 @@
-# ClipArray｜Mac 视频截图拼图工具
+# ClipArray (原名 ShotMap)｜Mac 视频截图拼图工具
 
 > 先看精华帧，再找原视频。自动选帧后可在时间轴手动标记想保留的画面，导出可带文件名与时间码的分镜图。免费开源，适用于 Mac。
 
 <https://ixiehao.github.io/ClipArray/zh/>
+
+ClipArray 原名 ShotMap。旧版安装包和演示截图可能仍显示原名。
 
 ## 视频太多？ 先看精华帧。
 
@@ -14,7 +16,7 @@
 
 [下载 macOS 版](https://github.com/ixiehao/ClipArray/releases/latest) [Windows 预览版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源 · 此前发布的安装包和截图可能仍显示旧名称 ShotMap。项目和下载入口在此继续提供。
+macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源
 
 Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。
 

@@ -83,6 +83,8 @@ def verify_page(path: Path, locale: str) -> None:
             if candidate.strip():
                 verify_local_target(path, candidate.split()[0])
     verify_share_metadata(path, page, locale)
+    if not re.search(r'<p[^>]*data-i18n="formerName"[^>]*>[^<]*ClipArray[^<]*ShotMap', text):
+        fail(f"missing former product name in {path.relative_to(ROOT)}")
     anchors = [attrs for tag, attrs in elements if tag == "a" and attrs.get("href")]
     verify_release_links(path, [attrs["href"] for attrs in anchors])
     if [attrs["href"] for attrs in anchors if attrs.get("data-download") == "release-list"] != [RELEASE_LIST]:
@@ -94,6 +96,8 @@ def verify_page(path: Path, locale: str) -> None:
     for schema in re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', text, re.S):
         value = json.loads(schema)
         if value.get("@type") == "SoftwareApplication":
+            if value.get("name") != "ClipArray" or value.get("alternateName") != "ShotMap":
+                fail(f"incorrect product naming metadata in {path.relative_to(ROOT)}")
             if value.get("softwareVersion") != RELEASE_VERSION:
                 fail(f"stale software version in {path.relative_to(ROOT)}")
             if value.get("downloadUrl") != MACOS_RELEASE:
@@ -158,13 +162,15 @@ def verify_share_metadata(path: Path, page: PublicPage, locale: str) -> None:
     for key, value in expected.items():
         if tags.get(key) != value:
             fail(f"wrong {key} in {path.relative_to(ROOT)}")
-    if not tags.get("og:image:alt") or tags.get("og:image:alt") != tags.get("twitter:image:alt"):
+    if not tags.get("og:image:alt") or tags.get("og:image:alt") != tags.get("twitter:image:alt") or "ShotMap" not in tags["og:image:alt"]:
         fail(f"missing or inconsistent sharing image description in {path.relative_to(ROOT)}")
 
 
 def main() -> None:
     for locale, readme in zip(LANGUAGES, READMES, strict=True):
         text = require_text(ROOT / readme, "ClipArray", REPOSITORY, WEBSITE)
+        if not re.search(r"^> .*ClipArray.*ShotMap", text, re.M):
+            fail(f"{readme} is missing the former-name announcement")
         for sibling in READMES:
             if f"]({sibling})" not in text:
                 fail(f"{readme} is missing a link to {sibling}")
