@@ -3,11 +3,11 @@ import SwiftUI
 
 enum ProjectLinks {
     static let author = URL(string: "https://github.com/ixiehao")!
-    static let repository = URL(string: "https://github.com/ixiehao/ShotMap")!
-    static let issues = URL(string: "https://github.com/ixiehao/ShotMap/issues/new/choose")!
+    static let repository = URL(string: "https://github.com/ixiehao/ClipArray")!
+    static let issues = URL(string: "https://github.com/ixiehao/ClipArray/issues/new/choose")!
 
     static func website(for language: AppLanguage) -> URL {
-        let root = "https://ixiehao.github.io/ShotMap/"
+        let root = "https://ixiehao.github.io/ClipArray/"
         if language == .english { return URL(string: root)! }
         let route = language == .chinese ? "zh" : language.rawValue
         return URL(string: root + route + "/")!

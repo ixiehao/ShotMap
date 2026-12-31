@@ -26,6 +26,6 @@ GitHub's 1 MB recommendation.
 ## Links shown in the app and documentation
 
 - Developer: [ixiehao](https://github.com/ixiehao)
-- Repository: <https://github.com/ixiehao/ShotMap>
+- Repository: <https://github.com/ixiehao/ClipArray>
 - Releases: <https://github.com/ixiehao/ClipArray/releases/latest>
 - Feedback: <https://github.com/ixiehao/ClipArray/issues/new/choose>
