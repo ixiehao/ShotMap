@@ -2,7 +2,7 @@
 
 # ClipArray
 
-> Les anciens installateurs et captures peuvent afficher le nom précédent ShotMap. Le projet et les téléchargements restent disponibles ici.
+> ClipArray s’appelait auparavant ShotMap. Les anciens installateurs et captures peuvent encore porter ce nom.
 
 [![Dernière version](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Vérification](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-fr.png" width="820" alt="ClipArray — Retrouvez vos vidéos par leurs temps forts, sur une planche de neuf images avec codes temporels." />
+<img src="website/assets/share-highlights-fr.png" width="820" alt="ClipArray (anciennement ShotMap) — Retrouvez vos vidéos par leurs temps forts, sur une planche de neuf images avec codes temporels." />
 
 **L’application macOS est disponible en 7 langues :** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Toutes sont incluses dans un seul téléchargement.
 
@@ -65,7 +65,7 @@ Cette démonstration montre le passage d’une planche terminée au choix manuel
 
 ## Télécharger et installer
 
-Ouvrez la [dernière version](https://github.com/ixiehao/ClipArray/releases/latest) et choisissez **Apple Silicon** pour un Mac avec puce Apple (comme la série M) ou **Intel** pour un Mac Intel. Ouvrez le `.dmg` et glissez **ShotMap.app** dans **Applications**. Les deux versions comprennent les sept langues.
+Ouvrez la [dernière version](https://github.com/ixiehao/ClipArray/releases/latest) et choisissez **Apple Silicon** pour un Mac avec puce Apple (comme la série M) ou **Intel** pour un Mac Intel. Ouvrez le `.dmg` et glissez **ClipArray.app** (ou **ShotMap.app** pour les anciennes versions) dans **Applications**. Les deux versions comprennent les sept langues.
 
 La page de version fournit une somme de contrôle SHA-256 pour vérifier le téléchargement. ClipArray n’est pas encore notarié par Apple. Si macOS demande de confirmer le développeur, faites un clic avec la touche Control enfoncée sur l’application dans Applications, choisissez **Ouvrir**, puis confirmez avec **Ouvrir**. Il n’est pas nécessaire de réduire les protections de sécurité du système.
 

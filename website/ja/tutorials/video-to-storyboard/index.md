@@ -10,6 +10,8 @@
 
 動画から 9 コマを自動で選び、1 枚の JPG にまとめます。
 
+ClipArray の旧称は ShotMap です。以前のインストーラやスクリーンショットには旧名称が表示されることがあります。
+
 このガイドでは macOS 13 以降で ClipArray 0.2.20 と、36 秒・960 × 540 のサンプル動画 Color Trail.mp4 を使います。動画をファイルの保存が可能なフォルダに置いてください。
 
 [サンプル動画 Color Trail.mp4 をダウンロード](https://ixiehao.github.io/ClipArray/assets/tutorials/Color%20Trail.mp4)

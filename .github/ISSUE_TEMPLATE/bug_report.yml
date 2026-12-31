@@ -1,5 +1,5 @@
 name: Bug report / 问题报告 / 不具合報告
-description: Report a reproducible problem in ShotMap. / 报告可复现问题。 / 再現できる問題を報告します。
+description: Report a reproducible problem in ClipArray. / 报告可复现问题。 / 再現できる問題を報告します。
 title: "[Bug] "
 labels: [bug]
 body:

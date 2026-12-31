@@ -2,7 +2,7 @@
 
 # ClipArray
 
-> Los instaladores y las capturas anteriores pueden mostrar el nombre anterior ShotMap. El proyecto y las descargas siguen disponibles aquí.
+> ClipArray antes se llamaba ShotMap. Los instaladores y las capturas anteriores aún pueden mostrar el nombre original.
 
 [![Última versión](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Verificación](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-es.png" width="820" alt="ClipArray — Encuentra vídeos por sus mejores tomas y reúne nueve fotogramas con códigos de tiempo." />
+<img src="website/assets/share-highlights-es.png" width="820" alt="ClipArray (antes ShotMap) — Encuentra vídeos por sus mejores tomas y reúne nueve fotogramas con códigos de tiempo." />
 
 **La app para macOS está disponible en 7 idiomas:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Todos incluidos en una sola descarga.
 
@@ -65,7 +65,7 @@ Esta demostración muestra el paso de un mosaico terminado a la selección manua
 
 ## Descargar e instalar
 
-Abre la [última versión](https://github.com/ixiehao/ClipArray/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ShotMap.app** a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
+Abre la [última versión](https://github.com/ixiehao/ClipArray/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ClipArray.app** (o **ShotMap.app** en versiones anteriores) a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
 
 La página de la versión incluye una suma de comprobación SHA-256 para verificar la descarga. ClipArray aún no está notarizado por Apple. Si macOS pide confirmar el desarrollador, haz clic con la tecla Control pulsada en la app dentro de Aplicaciones, elige **Abrir** y vuelve a confirmar con **Abrir**. No necesitas reducir la seguridad del sistema.
 

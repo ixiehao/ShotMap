@@ -59,12 +59,12 @@ python3 scripts/build_demo_assets.py /path/to/captures /path/to/ShotMap-export.j
 ## Social preview
 
 `social-preview.jpg` and `social-preview-v2.jpg` are the same canonical
-1280 × 640 card. The featured image is a complete, real preview-focus window;
-surrounding text and brand artwork are project graphics. The website keeps a
-copy in `website/assets/social-preview.jpg`.
+1280 × 640 card. The featured image is the actual exported storyboard; the surrounding text and brand artwork show ClipArray and its former name, ShotMap. The website keeps a copy in `website/assets/social-preview.jpg`. Seven localized cards use the same real export.
 
 ```sh
-swift scripts/create_social_preview.swift /path/to/captures/preview-focus-en.jpg docs/assets/social-preview.jpg docs/assets/social-preview-v2.jpg
+swift scripts/create_social_preview.swift website/assets/tears-of-steel-storyboard.webp docs/assets/social-preview.jpg docs/assets/social-preview-v2.jpg
+swift scripts/create_social_preview.swift website/assets/tears-of-steel-storyboard.webp --localized website/assets
+swift scripts/create_social_preview.swift website/assets/tears-of-steel-storyboard.webp --website website/assets/shotmap-share.png
 cp docs/assets/social-preview.jpg website/assets/social-preview.jpg
 ```
 

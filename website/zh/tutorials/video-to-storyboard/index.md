@@ -10,6 +10,8 @@
 
 从一段视频自动选取九帧，拼成一张 JPG。
 
+ClipArray 原名 ShotMap。旧版安装包和演示截图可能仍显示原名。
+
 示例使用 macOS 13 或更高版本上的 ClipArray 0.2.20，以及一段 36 秒、960 × 540 的 Color Trail.mp4。请把视频放在有写入权限的文件夹中。
 
 [下载示例视频 Color Trail.mp4](https://ixiehao.github.io/ClipArray/assets/tutorials/Color%20Trail.mp4)
