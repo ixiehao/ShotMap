@@ -7,3 +7,7 @@ dist/
 node_modules/
 playwright-report/
 test-results/
+
+# Python bytecode may embed machine-local source paths.
+__pycache__/
+*.pyc
