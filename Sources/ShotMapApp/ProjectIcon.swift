@@ -6,7 +6,7 @@ import SwiftUI
 /// The Tabler project designs each icon on a 24-point grid with a 2 pt outline.
 /// Keeping its source SVGs in the app bundle gives ShotMap a consistent,
 /// recognisable visual language without adding a network dependency or an icon
-/// font. The originals and their MIT licence are documented in `NOTICE.md`.
+/// font. The originals and their MIT licence are documented in `docs/NOTICE.md`.
 @MainActor
 struct ProjectIcon: View {
     enum Symbol {

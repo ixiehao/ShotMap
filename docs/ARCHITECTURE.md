@@ -12,7 +12,7 @@ runs its face and human-rectangle requests on-device. Generated images are saved
 beside the source video or through Save As. Failed exports use temporary local
 preview storage so users can retry without retaining full batches in memory.
 ShotMap has no account, media upload path, or internal media library. The update
-checker requests only public GitHub release metadata. See [PRIVACY.md](../PRIVACY.md).
+checker requests only public GitHub release metadata. See [PRIVACY.md](PRIVACY.md).
 
 ## Processing pipeline
 
@@ -215,7 +215,7 @@ cards so a cancelled batch can stop before encoding an obsolete result.
 All text rendered into exported images uses the bundled, unmodified Noto Sans
 CJK SC Bold 2.004 font. The font is registered only for the app process; its
 SIL Open Font License 1.1, source release, and checksum are retained in
-[NOTICE.md](../NOTICE.md).
+[NOTICE.md](NOTICE.md).
 
 The automatic pipeline preserves each decoded source `CMTime` as rational
 identity. Discovery requests may fall between source frames: their actual returned
@@ -369,4 +369,4 @@ consistent. A stale or cancelled load cannot replace a newer successful result.
 - Keep the file queue sequential. Limit overlapping seeks to independent
   ranges within the active video and bound the buffered images.
 - If privacy-relevant behavior changes, update both this document and
-  [PRIVACY.md](../PRIVACY.md) in the same change.
+  [PRIVACY.md](PRIVACY.md) in the same change.

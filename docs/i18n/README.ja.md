@@ -1,4 +1,4 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
+<p><img src="../../website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
 # ClipArray
 
@@ -7,11 +7,11 @@
 [![最新リリース](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![検証](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
-[![MITライセンス](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
+[![MITライセンス](https://img.shields.io/badge/license-MIT-059669)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ja.png" width="820" alt="ClipArray (旧称 ShotMap) — 見どころから動画を探す。選んだ9コマの一覧画像にタイムコードを表示。" />
+<img src="../../website/assets/share-highlights-ja.png" width="820" alt="ClipArray (旧称 ShotMap) — 見どころから動画を探す。選んだ9コマの一覧画像にタイムコードを表示。" />
 
 **macOS 版は7言語に対応：** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。ひとつのダウンロードにすべて含まれています。
 
@@ -25,7 +25,7 @@
 
 > **[Windows プレビュー版 2](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Windows 11 x64 向けです。ZIP をすべて展開し、`ShotMap.exe` を起動します。.NET 10 Desktop Runtime、FFmpeg、ffprobe は同梱されており、別途インストールは不要です。プレビュー版は未署名です。
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ClipArray で書き出した Tears of Steel の9コマとタイムコード" /></a>
+<a href="../../website/assets/tears-of-steel-storyboard.webp"><img src="../../website/assets/contact-sheet-1280.webp" width="820" alt="ClipArray で書き出した Tears of Steel の9コマとタイムコード" /></a>
 
 > **デモ映像のクレジット：** *Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) ライセンス。この文書のスクリーンショットと操作デモに使用しています。
 
@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | 動画を一つ、または複数まとめてドラッグします。 | 自動選択した候補から、必要なコマだけ手動で調整します。 | 元動画と同じフォルダにPNG・JPG・WebPで保存します。 |
 
-<a href="website/assets/workspace-ja.webp"><img src="website/assets/workspace-ja-1280.webp" width="900" alt="Tears of Steelの場面を一枚にまとめるClipArrayの日本語ワークスペース" /></a>
+<a href="../../website/assets/workspace-ja.webp"><img src="../../website/assets/workspace-ja-1280.webp" width="900" alt="Tears of Steelの場面を一枚にまとめるClipArrayの日本語ワークスペース" /></a>
 
 ## 場面もレイアウトも、自分で調整
 
@@ -59,9 +59,9 @@ MP4、MOV、MPEGなど、macOSが対応する動画形式を扱えます。
 
 完成した画像から手動コマ選択画面を開き、タイムラインで場面を探して候補を選び、保存する流れです。
 
-<a href="website/assets/manual-ja.webp"><img src="website/assets/manual-ja-1280.webp" width="900" alt="タイムラインと候補を表示した ClipArray の手動コマ選択画面" /></a>
+<a href="../../website/assets/manual-ja.webp"><img src="../../website/assets/manual-ja-1280.webp" width="900" alt="タイムラインと候補を表示した ClipArray の手動コマ選択画面" /></a>
 
-[操作デモ（アニメーション）を見る](docs/assets/video-to-storyboard-demo.gif)
+[操作デモ（アニメーション）を見る](../assets/video-to-storyboard-demo.gif)
 
 ## ダウンロードとインストール
 
@@ -80,21 +80,21 @@ macOS のメニューバーの **言語** から変更できます。初期設�
 ## ヘルプ、フィードバック、コミュニティ
 
 - **初めての方へ：** [公式サイト](https://ixiehao.github.io/ClipArray/ja/)で製品紹介と実際の画面をご覧いただけます。
-- **ヘルプ、不具合、機能の提案：** まず[サポート](SUPPORT.md)をご確認ください。再現できる不具合や具体的な機能提案は[Issueフォーム](https://github.com/ixiehao/ClipArray/issues/new/choose)から送れます。
+- **ヘルプ、不具合、機能の提案：** まず[サポート](../SUPPORT.md)をご確認ください。再現できる不具合や具体的な機能提案は[Issueフォーム](https://github.com/ixiehao/ClipArray/issues/new/choose)から送れます。
 - **質問や使い方の共有：** [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions)へどうぞ。
-- **開発に参加する：** [CONTRIBUTING.md](CONTRIBUTING.md)をお読みください。セキュリティ上の問題には非公開の[脆弱性報告窓口](https://github.com/ixiehao/ClipArray/security/advisories/new)をご利用ください。
-- **プロジェクト情報：** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [開発者：ixiehao](https://github.com/ixiehao)
+- **開発に参加する：** [CONTRIBUTING.md](../CONTRIBUTING.md)をお読みください。セキュリティ上の問題には非公開の[脆弱性報告窓口](https://github.com/ixiehao/ClipArray/security/advisories/new)をご利用ください。
+- **プロジェクト情報：** [CHANGELOG.md](../CHANGELOG.md) · [PRIVACY.md](../PRIVACY.md) · [開発者：ixiehao](https://github.com/ixiehao)
 
 ## 権利とライセンス
 
-- ClipArrayのSwiftソース、文書、アプリアイコンは本プロジェクトのオリジナルであり、[MITライセンス](LICENSE)で公開しています。
-- WebPのエンコードにはlibwebpを使用しています。分析SDKやMoviePrint素材は含みません。第三者のライセンスは[NOTICE.md](NOTICE.md)をご覧ください。
-- 同梱の[Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGは未改変で、[MITライセンス](ThirdPartyLicenses/TablerIcons-MIT.txt)に基づいて使用しています。Noto Sans CJKフォントは[SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)に基づきます。詳細は[NOTICE.md](NOTICE.md)をご覧ください。
+- ClipArrayのSwiftソース、文書、アプリアイコンは本プロジェクトのオリジナルであり、[MITライセンス](../../LICENSE)で公開しています。
+- WebPのエンコードにはlibwebpを使用しています。分析SDKやMoviePrint素材は含みません。第三者のライセンスは[NOTICE.md](../NOTICE.md)をご覧ください。
+- 同梱の[Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGは未改変で、[MITライセンス](../../ThirdPartyLicenses/TablerIcons-MIT.txt)に基づいて使用しています。Noto Sans CJKフォントは[SIL Open Font License 1.1](../../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)に基づきます。詳細は[NOTICE.md](../NOTICE.md)をご覧ください。
 - 文書内のデモ映像は*Tears of Steel*（2012）© Blender Foundation / Blender Institute、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)ライセンスです。
 - 所有している、または解析の許可を得た動画だけを扱ってください。画像の生成は、元動画を公開・再配布する権利を付与しません。
 
 ## 開発・保守ドキュメント
 
-[ドキュメント一覧](docs/README.md) · [開発と検証](docs/DEVELOPMENT.md) · [公式サイトの保守](docs/WEBSITE.md)
+[ドキュメント一覧](../README.md) · [開発と検証](../DEVELOPMENT.md) · [公式サイトの保守](../WEBSITE.md)
 
 公式サイトのソースは `website/` に、開発・保守ドキュメントは `docs/` にあります。

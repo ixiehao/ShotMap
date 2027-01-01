@@ -1,4 +1,4 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
+<p><img src="../../website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
 # ClipArray — 视频截图，拼成一张图
 
@@ -7,11 +7,11 @@
 [![最新版本](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![自动验证](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
-[![许可证：MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
+[![许可证：MIT](https://img.shields.io/badge/license-MIT-059669)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-zh.png" width="820" alt="ClipArray (原名 ShotMap) — 通过精华帧快速找到视频，九格分镜图附带时间码。" />
+<img src="../../website/assets/share-highlights-zh.png" width="820" alt="ClipArray (原名 ShotMap) — 通过精华帧快速找到视频，九格分镜图附带时间码。" />
 
 **macOS 应用界面支持七种语言：**English · 简体中文 · Français · Русский · Español · 日本語 · 한국어。一个安装包，全部包含。
 
@@ -25,7 +25,7 @@
 
 > **[Windows 预览版 2](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · 适用于 Windows 11 x64。完整解压 ZIP 后打开 `ShotMap.exe`。已内置 .NET 10 桌面运行时、FFmpeg 和 ffprobe，无需另行安装。此预览版未签名。
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="ClipArray 从《Tears of Steel》导出的 9 格截图拼图，带时间码" /></a>
+<a href="../../website/assets/tears-of-steel-storyboard.webp"><img src="../../website/assets/contact-sheet-1280.webp" width="820" alt="ClipArray 从《Tears of Steel》导出的 9 格截图拼图，带时间码" /></a>
 
 > **演示视频署名：**《Tears of Steel》（2012）© Blender Foundation / Blender Institute，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。下方的软件截图和动图均使用该视频制作。
 
@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | 拖入一个或多个视频。 | 先用智能选帧，再按需手动替换。 | 在原视频旁导出 PNG、JPG 或 WebP。 |
 
-<a href="website/assets/workspace-zh.webp"><img src="website/assets/workspace-zh-1280.webp" width="900" alt="ClipArray 中文工作区正在处理《Tears of Steel》并生成分镜图" /></a>
+<a href="../../website/assets/workspace-zh.webp"><img src="../../website/assets/workspace-zh-1280.webp" width="900" alt="ClipArray 中文工作区正在处理《Tears of Steel》并生成分镜图" /></a>
 
 ## 画面与排版，都按你的需要调整
 
@@ -59,9 +59,9 @@
 
 下方动画由真实操作画面整理而成：从已完成的分镜图进入手动选帧窗口，在可视化时间轴上定位画面，再从候选区选择更合适的一帧后保存。
 
-<a href="website/assets/manual-zh.webp"><img src="website/assets/manual-zh-1280.webp" width="900" alt="ClipArray 手动选帧窗口中的时间轴和候选画面" /></a>
+<a href="../../website/assets/manual-zh.webp"><img src="../../website/assets/manual-zh-1280.webp" width="900" alt="ClipArray 手动选帧窗口中的时间轴和候选画面" /></a>
 
-[查看动图演示](docs/assets/video-to-storyboard-demo.gif)
+[查看动图演示](../assets/video-to-storyboard-demo.gif)
 
 ## 下载与安装
 
@@ -80,21 +80,21 @@
 ## 帮助、反馈与社区
 
 - **第一次使用？**访问[官网](https://ixiehao.github.io/ClipArray/zh/)查看简洁的产品介绍与真实运行截图。
-- **需要帮助、发现问题或有功能建议？**请先看[支持与反馈](SUPPORT.md)，可复现的问题和明确的功能建议请使用 [Issue 表单](https://github.com/ixiehao/ClipArray/issues/new/choose)。
+- **需要帮助、发现问题或有功能建议？**请先看[支持与反馈](../SUPPORT.md)，可复现的问题和明确的功能建议请使用 [Issue 表单](https://github.com/ixiehao/ClipArray/issues/new/choose)。
 - **想提问或分享经验？**欢迎加入 [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions)。
-- **想参与开发？**请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请通过私密的[漏洞报告通道](https://github.com/ixiehao/ClipArray/security/advisories/new)提交。
-- **项目资料：**[CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [开发者：ixiehao](https://github.com/ixiehao)
+- **想参与开发？**请阅读 [CONTRIBUTING.md](../CONTRIBUTING.md)。安全问题请通过私密的[漏洞报告通道](https://github.com/ixiehao/ClipArray/security/advisories/new)提交。
+- **项目资料：**[CHANGELOG.md](../CHANGELOG.md) · [PRIVACY.md](../PRIVACY.md) · [开发者：ixiehao](https://github.com/ixiehao)
 
 ## 权利与许可
 
-- ClipArray 的 Swift 源码、文档和 应用图标均为本项目原创内容，按 [MIT License](LICENSE) 发布。
-- 应用使用 libwebp 编码 WebP；不包含分析 SDK 或 MoviePrint 素材。第三方许可详见 [NOTICE.md](NOTICE.md)。
-- 内置的 [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVG 保持原样，按 [MIT License](ThirdPartyLicenses/TablerIcons-MIT.txt) 使用；内置 Noto Sans CJK 字体采用 [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)。详情见 [NOTICE.md](NOTICE.md)。
+- ClipArray 的 Swift 源码、文档和 应用图标均为本项目原创内容，按 [MIT License](../../LICENSE) 发布。
+- 应用使用 libwebp 编码 WebP；不包含分析 SDK 或 MoviePrint 素材。第三方许可详见 [NOTICE.md](../NOTICE.md)。
+- 内置的 [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVG 保持原样，按 [MIT License](../../ThirdPartyLicenses/TablerIcons-MIT.txt) 使用；内置 Noto Sans CJK 字体采用 [SIL Open Font License 1.1](../../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)。详情见 [NOTICE.md](../NOTICE.md)。
 - 文档演示视频《Tears of Steel》（2012）© Blender Foundation / Blender Institute，采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) 许可。
 - 请仅处理你拥有或获授权分析的视频。生成分镜图并不授予发布或再分发原视频的权限。
 
 ## 开发与维护文档
 
-[文档索引](docs/README.md) · [开发与验证](docs/DEVELOPMENT.md) · [官网维护](docs/WEBSITE.md)。
+[文档索引](../README.md) · [开发与验证](../DEVELOPMENT.md) · [官网维护](../WEBSITE.md)。
 
 官网源码统一位于 `website/`，`docs/` 用于开发与维护文档。

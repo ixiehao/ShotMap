@@ -9,6 +9,7 @@ that are easy to overlook during a release.
 from __future__ import annotations
 
 import re
+import posixpath
 import sys
 import json
 import plistlib
@@ -26,7 +27,15 @@ MACOS_RELEASE = REPOSITORY + "/releases/latest"
 WINDOWS_PREVIEW = REPOSITORY + "/releases/tag/windows-v0.1.0-preview.2"
 WEBSITE = "https://ixiehao.github.io/ClipArray/"
 LANGUAGES = {"en": "en", "zh": "zh-CN", "fr": "fr", "ru": "ru", "es": "es", "ja": "ja", "ko": "ko"}
-READMES = ("README.md", "README.zh-CN.md", "README.fr.md", "README.ru.md", "README.es.md", "README.ja.md", "README.ko.md")
+READMES = (
+    "README.md",
+    "docs/i18n/README.zh-CN.md",
+    "docs/i18n/README.fr.md",
+    "docs/i18n/README.ru.md",
+    "docs/i18n/README.es.md",
+    "docs/i18n/README.ja.md",
+    "docs/i18n/README.ko.md",
+)
 
 
 class PublicPage(HTMLParser):
@@ -171,13 +180,15 @@ def main() -> None:
         text = require_text(ROOT / readme, "ClipArray", REPOSITORY, WEBSITE)
         if not re.search(r"^> .*ClipArray.*ShotMap", text, re.M):
             fail(f"{readme} is missing the former-name announcement")
+        readme_dir = posixpath.dirname(readme) or "."
         for sibling in READMES:
-            if f"]({sibling})" not in text:
-                fail(f"{readme} is missing a link to {sibling}")
+            sibling_link = posixpath.relpath(sibling, readme_dir)
+            if f"]({sibling_link})" not in text:
+                fail(f"{readme} is missing a link to {sibling_link}")
         targets = re.findall(r"\]\(([^\s)]+)\)", text)
         page = PublicPage()
         page.feed(text)
-        share = f"website/assets/share-highlights-{locale}.png"
+        share = posixpath.relpath(f"website/assets/share-highlights-{locale}.png", readme_dir)
         if not any(tag == "img" and attrs.get("src") == share and attrs.get("alt")
                    for tag, attrs in page.elements):
             fail(f"{readme} is missing its localized share card")

@@ -1,4 +1,4 @@
-<p><img src="website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
+<p><img src="../../website/assets/web-icon.webp" width="72" height="72" alt="ClipArray" /></p>
 
 # ClipArray
 
@@ -7,11 +7,11 @@
 [![Последняя версия](https://img.shields.io/github/v/release/ixiehao/ClipArray?display_name=tag&label=release&color=2563eb)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![Проверки](https://img.shields.io/github/actions/workflow/status/ixiehao/ClipArray/ci.yml?branch=main&label=verify)](https://github.com/ixiehao/ClipArray/actions/workflows/ci.yml)
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
-[![Лицензия MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
+[![Лицензия MIT](https://img.shields.io/badge/license-MIT-059669)](../../LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="website/assets/share-highlights-ru.png" width="820" alt="ClipArray (ранее ShotMap) — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
+<img src="../../website/assets/share-highlights-ru.png" width="820" alt="ClipArray (ранее ShotMap) — Найдите видео по ярким кадрам: раскадровка из девяти кадров с таймкодами." />
 
 **Интерфейс macOS на семи языках:** English · 简体中文 · Français · Русский · Español · 日本語 · 한국어. Все языки включены в одно приложение.
 
@@ -25,7 +25,7 @@
 
 > **[Предварительная версия 2 для Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)** · Для Windows 11 x64. Распакуйте ZIP целиком и запустите `ShotMap.exe`. Среда .NET 10 Desktop, FFmpeg и ffprobe входят в комплект. Отдельная установка не требуется. Эта версия без цифровой подписи.
 
-<a href="website/assets/tears-of-steel-storyboard.webp"><img src="website/assets/contact-sheet-1280.webp" width="820" alt="Девять кадров из Tears of Steel с таймкодами, экспортированные в ClipArray" /></a>
+<a href="../../website/assets/tears-of-steel-storyboard.webp"><img src="../../website/assets/contact-sheet-1280.webp" width="820" alt="Девять кадров из Tears of Steel с таймкодами, экспортированные в ClipArray" /></a>
 
 > **Демонстрационное видео:** *Tears of Steel* (2012) © Blender Foundation / Blender Institute, лицензия [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Этот фильм использован в скриншотах и анимации.
 
@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | Перетащите один файл или добавьте несколько в очередь. | Начните с «Умного выбора» и замените кадры при необходимости. | Экспортируйте PNG, JPG или WebP в папку с исходным видео. |
 
-<a href="website/assets/workspace-ru.webp"><img src="website/assets/workspace-ru-1280.webp" width="900" alt="ClipArray на русском с раскадровкой фильма Tears of Steel" /></a>
+<a href="../../website/assets/workspace-ru.webp"><img src="../../website/assets/workspace-ru-1280.webp" width="900" alt="ClipArray на русском с раскадровкой фильма Tears of Steel" /></a>
 
 ## Настройте кадры и оформление
 
@@ -59,9 +59,9 @@
 
 Запись показывает работу приложения: из готовой раскадровки можно перейти к ручному выбору, найти момент на временной шкале и выбрать подходящий кадр перед сохранением.
 
-<a href="website/assets/manual-ru.webp"><img src="website/assets/manual-ru-1280.webp" width="900" alt="Ручной выбор кадров в ClipArray: временная шкала и варианты кадров" /></a>
+<a href="../../website/assets/manual-ru.webp"><img src="../../website/assets/manual-ru-1280.webp" width="900" alt="Ручной выбор кадров в ClipArray: временная шкала и варианты кадров" /></a>
 
-[Посмотреть анимацию](docs/assets/video-to-storyboard-demo.gif)
+[Посмотреть анимацию](../assets/video-to-storyboard-demo.gif)
 
 ## Скачать и установить
 
@@ -80,21 +80,21 @@
 ## Помощь, отзывы и сообщество
 
 - **Впервые пользуетесь ClipArray?** На [сайте](https://ixiehao.github.io/ClipArray/ru/) есть краткое описание и реальные скриншоты.
-- **Нужна помощь, нашли ошибку или хотите предложить функцию?** Начните с [поддержки](SUPPORT.md). Для воспроизводимых ошибок и конкретных предложений используйте [форму обращения](https://github.com/ixiehao/ClipArray/issues/new/choose).
+- **Нужна помощь, нашли ошибку или хотите предложить функцию?** Начните с [поддержки](../SUPPORT.md). Для воспроизводимых ошибок и конкретных предложений используйте [форму обращения](https://github.com/ixiehao/ClipArray/issues/new/choose).
 - **Хотите задать вопрос или поделиться опытом?** Присоединяйтесь к [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions).
-- **Хотите участвовать в разработке?** Прочитайте [CONTRIBUTING.md](CONTRIBUTING.md). О проблемах безопасности сообщайте через [закрытую форму](https://github.com/ixiehao/ClipArray/security/advisories/new).
-- **О проекте:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [Разработчик: ixiehao](https://github.com/ixiehao)
+- **Хотите участвовать в разработке?** Прочитайте [CONTRIBUTING.md](../CONTRIBUTING.md). О проблемах безопасности сообщайте через [закрытую форму](https://github.com/ixiehao/ClipArray/security/advisories/new).
+- **О проекте:** [CHANGELOG.md](../CHANGELOG.md) · [PRIVACY.md](../PRIVACY.md) · [Разработчик: ixiehao](https://github.com/ixiehao)
 
 ## Права и лицензии
 
-- Исходный код ClipArray на Swift, документация и значок приложения созданы в рамках проекта и распространяются по [лицензии MIT](LICENSE).
-- Для кодирования WebP используется libwebp. Приложение не содержит SDK аналитики и материалов MoviePrint. Сторонние лицензии указаны в [NOTICE.md](NOTICE.md).
-- SVG-значки [Tabler Icons Outline](https://github.com/tabler/tabler-icons) включены без изменений по [лицензии MIT](ThirdPartyLicenses/TablerIcons-MIT.txt). Шрифт Noto Sans CJK распространяется по [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). Подробнее — в [NOTICE.md](NOTICE.md).
+- Исходный код ClipArray на Swift, документация и значок приложения созданы в рамках проекта и распространяются по [лицензии MIT](../../LICENSE).
+- Для кодирования WebP используется libwebp. Приложение не содержит SDK аналитики и материалов MoviePrint. Сторонние лицензии указаны в [NOTICE.md](../NOTICE.md).
+- SVG-значки [Tabler Icons Outline](https://github.com/tabler/tabler-icons) включены без изменений по [лицензии MIT](../../ThirdPartyLicenses/TablerIcons-MIT.txt). Шрифт Noto Sans CJK распространяется по [SIL Open Font License 1.1](../../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). Подробнее — в [NOTICE.md](../NOTICE.md).
 - Демонстрационный фильм *Tears of Steel* (2012) © Blender Foundation / Blender Institute используется по лицензии [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Обрабатывайте только видео, которые принадлежат вам или которые вам разрешено анализировать. Создание раскадровки не даёт права публиковать или распространять исходное видео.
 
 ## Документация для разработчиков
 
-[Указатель документации](docs/README.md) · [Разработка и проверки](docs/DEVELOPMENT.md) · [Поддержка сайта](docs/WEBSITE.md).
+[Указатель документации](../README.md) · [Разработка и проверки](../DEVELOPMENT.md) · [Поддержка сайта](../WEBSITE.md).
 
 Исходники официального сайта находятся в `website/`, документация для разработчиков — в `docs/`.

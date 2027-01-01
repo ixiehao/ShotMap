@@ -9,7 +9,7 @@
 [![macOS 13+](https://img.shields.io/badge/macOS-13%2B-111827?logo=apple)](https://github.com/ixiehao/ClipArray/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](README.md) · [简体中文](docs/i18n/README.zh-CN.md) · [Français](docs/i18n/README.fr.md) · [Русский](docs/i18n/README.ru.md) · [Español](docs/i18n/README.es.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
 
 <img src="website/assets/share-highlights-en.png" width="820" alt="ClipArray (formerly ShotMap) — Find videos by their highlights; combine nine selected frames into a contact sheet with timecodes." />
 
@@ -80,16 +80,16 @@ Your videos stay on your Mac. ClipArray has no account, tracking, cloud upload, 
 ## Help, feedback, and community
 
 - **New to ClipArray?** Visit the [website](https://ixiehao.github.io/ClipArray/) for a concise product tour and real screenshots.
-- **Need help, found a bug, or have an idea?** Start with [Support](SUPPORT.md), then use an [issue form](https://github.com/ixiehao/ClipArray/issues/new/choose) for reproducible problems and focused feature requests.
+- **Need help, found a bug, or have an idea?** Start with [Support](docs/SUPPORT.md), then use an [issue form](https://github.com/ixiehao/ClipArray/issues/new/choose) for reproducible problems and focused feature requests.
 - **Want to ask or share?** Join [GitHub Discussions](https://github.com/ixiehao/ClipArray/discussions) for questions and workflow ideas.
-- **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md). Security concerns belong in the private [security reporting flow](https://github.com/ixiehao/ClipArray/security/advisories/new).
-- **Project details:** [CHANGELOG.md](CHANGELOG.md) · [PRIVACY.md](PRIVACY.md) · [Developer: ixiehao](https://github.com/ixiehao)
+- **Want to contribute?** Read [CONTRIBUTING.md](docs/CONTRIBUTING.md). Security concerns belong in the private [security reporting flow](https://github.com/ixiehao/ClipArray/security/advisories/new).
+- **Project details:** [CHANGELOG.md](docs/CHANGELOG.md) · [PRIVACY.md](docs/PRIVACY.md) · [Developer: ixiehao](https://github.com/ixiehao)
 
 ## Rights and license
 
 - ClipArray’s Swift source, documentation, and app icon are original project work released under the [MIT License](LICENSE).
-- ClipArray uses libwebp for WebP encoding. It includes no analytics SDKs or MoviePrint assets. See [NOTICE.md](NOTICE.md) for third-party licenses.
-- The bundled [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGs are used unmodified under the [MIT License](ThirdPartyLicenses/TablerIcons-MIT.txt). The bundled Noto Sans CJK font is licensed under the [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). See [NOTICE.md](NOTICE.md) for details.
+- ClipArray uses libwebp for WebP encoding. It includes no analytics SDKs or MoviePrint assets. See [NOTICE.md](docs/NOTICE.md) for third-party licenses.
+- The bundled [Tabler Icons Outline](https://github.com/tabler/tabler-icons) SVGs are used unmodified under the [MIT License](ThirdPartyLicenses/TablerIcons-MIT.txt). The bundled Noto Sans CJK font is licensed under the [SIL Open Font License 1.1](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt). See [NOTICE.md](docs/NOTICE.md) for details.
 - Documentation demo footage is *Tears of Steel* (2012) © Blender Foundation / Blender Institute, used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Process only videos you own or are authorised to analyse. Creating a storyboard does not grant rights to publish or redistribute the source video.
 

@@ -4,7 +4,7 @@ This checklist is for maintainers; end users only need the DMG in GitHub
 Releases.
 
 1. Update `CFBundleShortVersionString` and `CFBundleVersion` in
-   `Packaging/Info.plist`, then update `CHANGELOG.md`.
+   `Packaging/Info.plist`, then update `docs/CHANGELOG.md`.
 2. Run the same verification gate used by CI with the default build, then repeat
    the full test suite and both strict native builds with the frozen
    NextFramePlayerKit revision from `NextFramePlayerKit.lock.json`. Official

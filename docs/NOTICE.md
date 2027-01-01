@@ -5,7 +5,7 @@
 ### MediaPlayback
 
 The app includes MediaPlayback, a shared macOS module for timeline navigation
-and playback. Its [MIT license](Vendor/MediaPlayback/LICENSE) is bundled with the app.
+and playback. Its [MIT license](../Vendor/MediaPlayback/LICENSE) is bundled with the app.
 
 ### NextFramePlayerKit
 
@@ -13,7 +13,7 @@ Builds that opt in to the local Kit include NextFramePlayer (MIT, © 2026 NextFr
 
 ### libwebp
 
-ShotMap includes libwebp 1.6.0 to encode WebP images. The [BSD-style license](Sources/CWebP/COPYING) and [patent grant](Sources/CWebP/PATENTS) are included with the app. Upstream: https://github.com/webmproject/libwebp.
+ShotMap includes libwebp 1.6.0 to encode WebP images. The [BSD-style license](../Sources/CWebP/COPYING) and [patent grant](../Sources/CWebP/PATENTS) are included with the app. Upstream: https://github.com/webmproject/libwebp.
 
 ### FFmpeg (Windows builds)
 
@@ -30,7 +30,7 @@ The complete license texts ship in `LICENSES/FFmpeg`. The exact corresponding so
 - Copyright: © 2014–2021 Adobe. “Noto” is a trademark of Google.
 - License: SIL Open Font License, Version 1.1
 
-The font file is an unmodified upstream copy. It is bundled only so exported title watermarks render consistently; it is registered for the app process and is not installed into the user's system font library. The complete license text is provided in [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt).
+The font file is an unmodified upstream copy. It is bundled only so exported title watermarks render consistently; it is registered for the app process and is not installed into the user's system font library. The complete license text is provided in [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt).
 
 ### Tabler Icons Outline
 
@@ -40,7 +40,7 @@ The font file is an unmodified upstream copy. It is bundled only so exported tit
 - Copyright: © 2020–2026 Paweł Kuna
 - License: MIT License
 
-ShotMap bundles unmodified Tabler Icons Outline SVGs and renders them as native template images, so their strokes adopt the active light or dark appearance. The website uses original Tabler paths inline for check marks and in `website/assets/tabler-icons.svg` for download and GitHub actions. The complete license text is provided in [ThirdPartyLicenses/TablerIcons-MIT.txt](ThirdPartyLicenses/TablerIcons-MIT.txt).
+ShotMap bundles unmodified Tabler Icons Outline SVGs and renders them as native template images, so their strokes adopt the active light or dark appearance. The website uses original Tabler paths inline for check marks and in `website/assets/tabler-icons.svg` for download and GitHub actions. The complete license text is provided in [ThirdPartyLicenses/TablerIcons-MIT.txt](../ThirdPartyLicenses/TablerIcons-MIT.txt).
 
 ### Build-only packaging tools
 
@@ -54,7 +54,7 @@ These tools generate and verify the DMG during a local release build only. They 
 
 ### MediaPlayback
 
-应用内置共享的 macOS 播放与定位模块 MediaPlayback，[MIT 许可证](Vendor/MediaPlayback/LICENSE)随应用提供。
+应用内置共享的 macOS 播放与定位模块 MediaPlayback，[MIT 许可证](../Vendor/MediaPlayback/LICENSE)随应用提供。
 
 ### NextFramePlayerKit
 
@@ -62,7 +62,7 @@ These tools generate and verify the DMG during a local release build only. They 
 
 ### libwebp
 
-ShotMap 内置 libwebp 1.6.0，用于 WebP 编码。[BSD 风格许可证](Sources/CWebP/COPYING)和[专利授权](Sources/CWebP/PATENTS)随应用一并提供。项目地址：https://github.com/webmproject/libwebp。
+ShotMap 内置 libwebp 1.6.0，用于 WebP 编码。[BSD 风格许可证](../Sources/CWebP/COPYING)和[专利授权](../Sources/CWebP/PATENTS)随应用一并提供。项目地址：https://github.com/webmproject/libwebp。
 
 ### FFmpeg（仅 Windows 构建）
 
@@ -79,7 +79,7 @@ Windows 版在 `ffmpeg/bin` 内置 FFmpeg 9.1，即 `ffmpeg.exe`、`ffprobe.exe`
 - 版权：© 2014–2021 Adobe。“Noto”是 Google 的商标。
 - 许可证：SIL Open Font License，Version 1.1
 
-该字体文件为未经修改的上游副本，仅用于使导出的标题水印保持一致。它只为应用进程注册，不会安装到用户的系统字体库。完整许可证原文见 [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)。
+该字体文件为未经修改的上游副本，仅用于使导出的标题水印保持一致。它只为应用进程注册，不会安装到用户的系统字体库。完整许可证原文见 [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt)。
 
 ### Tabler Icons Outline
 
@@ -89,7 +89,7 @@ Windows 版在 `ffmpeg/bin` 内置 FFmpeg 9.1，即 `ffmpeg.exe`、`ffprobe.exe`
 - 版权所有：© 2020–2026 Paweł Kuna
 - 许可证：MIT License
 
-ShotMap 原样内置 Tabler Icons Outline SVG，并以原生模板图像进行渲染，使描边能随浅色或深色外观自动适配。官网将原始 Tabler 图标路径用于功能清单的勾选符号，并保存在 `website/assets/tabler-icons.svg` 供下载和 GitHub 操作使用。完整许可证原文见 [ThirdPartyLicenses/TablerIcons-MIT.txt](ThirdPartyLicenses/TablerIcons-MIT.txt)。
+ShotMap 原样内置 Tabler Icons Outline SVG，并以原生模板图像进行渲染，使描边能随浅色或深色外观自动适配。官网将原始 Tabler 图标路径用于功能清单的勾选符号，并保存在 `website/assets/tabler-icons.svg` 供下载和 GitHub 操作使用。完整许可证原文见 [ThirdPartyLicenses/TablerIcons-MIT.txt](../ThirdPartyLicenses/TablerIcons-MIT.txt)。
 
 ### 仅构建时使用的打包工具
 
@@ -103,7 +103,7 @@ ShotMap 原样内置 Tabler Icons Outline SVG，并以原生模板图像进行�
 
 ### MediaPlayback
 
-macOS の再生と位置指定を共通化する MediaPlayback を使用しています。[MIT ライセンス](Vendor/MediaPlayback/LICENSE)はアプリに同梱されています。
+macOS の再生と位置指定を共通化する MediaPlayback を使用しています。[MIT ライセンス](../Vendor/MediaPlayback/LICENSE)はアプリに同梱されています。
 
 ### NextFramePlayerKit
 
@@ -111,7 +111,7 @@ macOS の再生と位置指定を共通化する MediaPlayback を使用して�
 
 ### libwebp
 
-ShotMap は WebP のエンコードに libwebp 1.6.0 を使用します。[BSD 形式のライセンス](Sources/CWebP/COPYING)と[特許許諾](Sources/CWebP/PATENTS)はアプリに同梱されています。配布元：https://github.com/webmproject/libwebp。
+ShotMap は WebP のエンコードに libwebp 1.6.0 を使用します。[BSD 形式のライセンス](../Sources/CWebP/COPYING)と[特許許諾](../Sources/CWebP/PATENTS)はアプリに同梱されています。配布元：https://github.com/webmproject/libwebp。
 
 ### FFmpeg（Windows ビルドのみ）
 
@@ -128,7 +128,7 @@ Windows 版は `ffmpeg/bin` に FFmpeg 9.1（`ffmpeg.exe`、`ffprobe.exe` と各
 - 著作権：© 2014–2021 Adobe。“Noto”は Google の商標です。
 - ライセンス：SIL Open Font License, Version 1.1
 
-このフォントファイルは改変していないアップストリームのコピーです。書き出したタイトルウォーターマークを一貫して描画するためだけに同梱しています。アプリケーションプロセスにのみ登録され、ユーザーのシステムフォントライブラリにはインストールされません。完全なライセンス原文は [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt) にあります。
+このフォントファイルは改変していないアップストリームのコピーです。書き出したタイトルウォーターマークを一貫して描画するためだけに同梱しています。アプリケーションプロセスにのみ登録され、ユーザーのシステムフォントライブラリにはインストールされません。完全なライセンス原文は [ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt](../ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt) にあります。
 
 ### Tabler Icons Outline
 
@@ -138,7 +138,7 @@ Windows 版は `ffmpeg/bin` に FFmpeg 9.1（`ffmpeg.exe`、`ffprobe.exe` と各
 - 著作権：© 2020–2026 Paweł Kuna
 - ライセンス：MIT License
 
-ShotMap には未改変の Tabler Icons Outline SVG が同梱されており、ネイティブのテンプレート画像として描画されます。これにより、アウトラインはライト／ダーク外観に自動的に適応します。ウェブサイトでは、機能一覧のチェックマークにオリジナルのパスをインラインで使用し、ダウンロードと GitHub の操作用アイコンは `website/assets/tabler-icons.svg` に収録しています。完全なライセンス原文は [ThirdPartyLicenses/TablerIcons-MIT.txt](ThirdPartyLicenses/TablerIcons-MIT.txt) にあります。
+ShotMap には未改変の Tabler Icons Outline SVG が同梱されており、ネイティブのテンプレート画像として描画されます。これにより、アウトラインはライト／ダーク外観に自動的に適応します。ウェブサイトでは、機能一覧のチェックマークにオリジナルのパスをインラインで使用し、ダウンロードと GitHub の操作用アイコンは `website/assets/tabler-icons.svg` に収録しています。完全なライセンス原文は [ThirdPartyLicenses/TablerIcons-MIT.txt](../ThirdPartyLicenses/TablerIcons-MIT.txt) にあります。
 
 ### ビルド時のみ使用するパッケージングツール
 

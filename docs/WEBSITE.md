@@ -49,7 +49,7 @@ in every translation.
 
 ## Icons
 
-Website pictograms follow the app's Tabler Icons Outline v3.57.0 set. Use the original local or inline SVG paths with the same outline treatment; do not substitute Unicode symbols or mix in another icon library. The ClipArray logo and favicon are project artwork, not UI pictograms. Keep decorative SVGs hidden from assistive technology and preserve the MIT attribution in [`NOTICE.md`](../NOTICE.md).
+Website pictograms follow the app's Tabler Icons Outline v3.57.0 set. Use the original local or inline SVG paths with the same outline treatment; do not substitute Unicode symbols or mix in another icon library. The ClipArray logo and favicon are project artwork, not UI pictograms. Keep decorative SVGs hidden from assistive technology and preserve the MIT attribution in [`NOTICE.md`](NOTICE.md).
 
 ## Local preview
 
