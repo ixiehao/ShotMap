@@ -3,7 +3,9 @@ set -euo pipefail
 
 project_dir="$(cd "$(dirname "$0")/.." && pwd)"
 readonly project_dir
-readonly product_name="ShotMap"
+product_name="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$project_dir/Packaging/Info.plist")"
+readonly product_name
+readonly artifact_product="${product_name// /}"
 readonly executable_name="ShotMap"
 readonly bundle_name="ShotMap_ShotMapApp.bundle"
 version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$project_dir/Packaging/Info.plist")"
@@ -47,7 +49,7 @@ for target in "${architectures[@]}"; do
     x86_64) platform=Mac-Intel ;;
     universal) platform=Mac-Universal ;;
   esac
-  destination="$output_dir/$product_name-$version-$platform"
+  destination="$output_dir/$artifact_product-$version-$platform"
   if [[ -e "$destination" || -L "$destination" ]]; then
     printf 'Refusing to overwrite existing artifacts: %s\nUse a new --output-dir.\n' "$destination" >&2
     exit 1
@@ -67,7 +69,7 @@ readonly artifact_name="${destination##*/}"
 readonly lock_dir="$project_dir/.build/package-dmg.lock"
 lock_acquired=false
 stage=""
-readonly volume_name="ShotMap $version $architecture Installer"
+readonly volume_name="$product_name $version $architecture Installer"
 readonly scratch_path="$project_dir/.build/package-$architecture"
 export MACOSX_DEPLOYMENT_TARGET=13.0
 build_args=(--disable-sandbox --manifest-cache local -c release --scratch-path "$scratch_path")
@@ -174,13 +176,21 @@ test -f "$iconset_build_dir/AppIcon.icns"
 ditto "$iconset_build_dir/AppIcon.icns" "$app_path/Contents/Resources/AppIcon.icns"
 ditto "LICENSE" "$app_path/Contents/Resources/Licenses/MIT-LICENSE.txt"
 ditto "Vendor/MediaPlayback/LICENSE" "$app_path/Contents/Resources/Licenses/MediaPlayback-LICENSE.txt"
-ditto "NOTICE.md" "$app_path/Contents/Resources/Licenses/NOTICE.md"
+ditto "docs/NOTICE.md" "$app_path/Contents/Resources/Licenses/NOTICE.md"
 ditto "ThirdPartyLicenses/NotoSansCJK-OFL-1.1.txt" "$app_path/Contents/Resources/Licenses/NotoSansCJK-OFL-1.1.txt"
 ditto "ThirdPartyLicenses/TablerIcons-MIT.txt" "$app_path/Contents/Resources/Licenses/TablerIcons-MIT.txt"
 ditto "Sources/CWebP/COPYING" "$app_path/Contents/Resources/Licenses/libwebp-COPYING.txt"
 ditto "Sources/CWebP/PATENTS" "$app_path/Contents/Resources/Licenses/libwebp-PATENTS.txt"
 
-codesign --force --sign - --timestamp=none "$app_path"
+if [[ "${NFP_ENABLE_LIBMPV:-0}" == 1 ]]; then
+  [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" && -n "${NFP_COMPATIBILITY_ARCHIVE:-}" ]] || { echo "Compatibility staging requires a local Kit and archive" >&2; exit 2; }
+  python3 "$SHOTMAP_NEXTFRAMEPLAYER_PATH/Scripts/stage-compatibility-runtime.py" "$NFP_COMPATIBILITY_ARCHIVE" "$app_path"
+fi
+if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
+  codesign --force --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$app_path"
+else
+  codesign --force --sign - --timestamp=none "$app_path"
+fi
 codesign --verify --deep --strict --verbose=2 "$app_path"
 
 # dmgbuild writes .DS_Store synchronously, without a Finder GUI session or
@@ -208,12 +218,16 @@ if [[ ! -x "$packaging_env/bin/python3" ]]; then
 fi
 "$packaging_env/bin/python3" -m pip install --disable-pip-version-check -q -r scripts/dmg-requirements.txt
 swift scripts/create_dmg_background.swift "$background_path" "$architecture"
-"$packaging_env/bin/dmgbuild" \
+"$packaging_env/bin/python3" -m dmgbuild \
   -s scripts/dmg-settings.py \
   -D app="$app_path" \
   -D background="$background_path" \
   "$volume_name" "$dmg_path"
 hdiutil verify "$dmg_path"
+if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
+  codesign --force --sign "$DEVELOPER_ID_APPLICATION" --timestamp "$dmg_path"
+  codesign --verify --strict --verbose=2 "$dmg_path"
+fi
 
 # A fresh mount path exercises background resolution independently of the
 # build-time /Volumes path. Keep Finder closed until validation is complete.

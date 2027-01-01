@@ -17,7 +17,9 @@ from package_artifacts import stage_nextframeplayer, write_build_info, player_de
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/package_dmg.sh"
 with (ROOT / "Packaging/Info.plist").open("rb") as file:
-    VERSION = plistlib.load(file)["CFBundleShortVersionString"]
+    INFO = plistlib.load(file)
+    VERSION = INFO["CFBundleShortVersionString"]
+    PRODUCT = INFO["CFBundleDisplayName"].replace(" ", "")
 
 
 class PackagingTests(unittest.TestCase):
@@ -44,7 +46,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_all_preflight_rejects_existing_intel_before_building_arm(self):
         with tempfile.TemporaryDirectory(prefix="ShotMap packaging test ") as root:
-            existing = Path(root) / f"ShotMap-{VERSION}-Mac-Intel"
+            existing = Path(root) / f"{PRODUCT}-{VERSION}-Mac-Intel"
             existing.mkdir()
             sentinel = existing / "keep.txt"
             sentinel.write_text("keep")
@@ -55,7 +57,7 @@ class PackagingTests(unittest.TestCase):
 
     def test_dangling_destination_and_output_symlinks_are_not_followed(self):
         with tempfile.TemporaryDirectory() as root:
-            existing = Path(root) / f"ShotMap-{VERSION}-Mac-AppleSilicon"
+            existing = Path(root) / f"{PRODUCT}-{VERSION}-Mac-AppleSilicon"
             existing.symlink_to(Path(root) / "missing")
             self.assertNotEqual(self.run_packager(root, "--arch", "arm64", "--preflight-only").returncode, 0)
             self.assertTrue(existing.is_symlink())

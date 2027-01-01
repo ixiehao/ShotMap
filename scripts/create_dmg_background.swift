@@ -111,7 +111,7 @@ accent.draw(
 )
 
 drawText(
-    "ShotMap",
+    "ClipArray",
     in: NSRect(x: 100, y: 506, width: 760, height: 42),
     font: .systemFont(ofSize: 30, weight: .semibold),
     color: color(0.10, 0.14, 0.22)

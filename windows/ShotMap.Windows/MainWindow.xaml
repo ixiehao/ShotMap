@@ -1,7 +1,7 @@
 <Window x:Class="ShotMap.Windows.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ShotMap" Icon="Brand.png" Width="1240" Height="780" MinWidth="736" MinHeight="520"
+        Title="ClipArray" Icon="Brand.png" Width="1240" Height="780" MinWidth="736" MinHeight="520"
         WindowStartupLocation="CenterScreen" Background="{DynamicResource WindowFill}"
         FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="11" Foreground="{DynamicResource Ink}"
         AllowDrop="True" DragOver="OnDragOver" DragLeave="OnDragLeave" Drop="OnDrop" Closing="OnClosing"
@@ -49,7 +49,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel Orientation="Horizontal" Margin="12,0" VerticalAlignment="Center">
                 <Image Width="22" Height="22" Source="{StaticResource ShotMapMark}" />
-                <TextBlock x:Name="BrandTitle" Text="ShotMap" FontSize="15" FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center" />
+                <TextBlock x:Name="BrandTitle" Text="ClipArray" FontSize="15" FontWeight="SemiBold" Margin="7,0,0,0" VerticalAlignment="Center" />
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,0,12,0" HorizontalAlignment="Right" VerticalAlignment="Center">
                 <ToggleButton x:Name="QueueToggle" Style="{StaticResource PanelToggle}" IsChecked="True" Click="TogglePanel"

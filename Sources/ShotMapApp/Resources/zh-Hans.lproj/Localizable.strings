@@ -4,7 +4,7 @@
 "app.productName" = "视频一键拼图";
 "studio.title" = "批处理工作台";
 "app.language" = "语言";
-"app.icon.accessibility" = "ShotMap 图标";
+"app.icon.accessibility" = "ClipArray 图标";
 "section.grid" = "分镜网格";
 "section.frame" = "画面";
 "section.aspect" = "比例";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "没有找到足够清晰、明亮的画面。";
 "error.analysisTimedOut" = "选帧长时间没有进展，可以重试这个视频。";
 "error.noExportData" = "无法生成导出图片。";
-"about.menu" = "关于 ShotMap";
+"about.menu" = "关于 ClipArray";
 "about.developer" = "开发者";
 "about.description" = "自动或手动选帧，将视频整理成一张分镜图。";
 "about.website" = "官网";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "第三方声明";
 "about.licenseUnavailable" = "无法读取此许可文件。";
 "help.menu" = "使用帮助";
-"help.title" = "ShotMap 使用帮助";
+"help.title" = "ClipArray 使用帮助";
 "help.intro" = "三步生成一张分镜图。";
 "help.step.add.title" = "添加视频";
 "help.step.add.detail" = "点击 +，或拖入一个或多个视频。";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "这台 Mac 无法读取这些视频格式。请转码后将新文件加入队列。";
 "transcoding.step.one" = "在 Finder 中显示原文件，并用你信任的视频转换工具打开。";
 "transcoding.step.two" = "导出为 MP4 或 MOV，视频编码选择 H.264 或 H.265。";
-"transcoding.step.three" = "将转码后的新文件拖入 ShotMap，再开始生成。";
+"transcoding.step.three" = "将转码后的新文件拖入 ClipArray，再开始生成。";
 "transcoding.tip" = "重试无法解决格式不受支持的问题。转码时请另存为新文件，保留原视频。已生成的分镜图会保留。";
 
 "error.insufficientUsableFrames" = "仅找到 %d 张合格画面，需要 %d 张。请减小网格或更换视频。";

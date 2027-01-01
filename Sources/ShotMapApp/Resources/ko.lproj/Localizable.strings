@@ -4,7 +4,7 @@
 "app.productName" = "원클릭 동영상 스토리보드";
 "studio.title" = "일괄 작업";
 "app.language" = "언어";
-"app.icon.accessibility" = "ShotMap 아이콘";
+"app.icon.accessibility" = "ClipArray 아이콘";
 "section.grid" = "스토리보드 격자";
 "section.frame" = "프레임";
 "section.aspect" = "화면 비율";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "충분히 선명하고 밝은 프레임을 찾지 못했습니다.";
 "error.analysisTimedOut" = "프레임 분석이 응답하지 않았습니다. 이 영상을 다시 처리할 수 있습니다.";
 "error.noExportData" = "내보낼 이미지를 만들 수 없습니다.";
-"about.menu" = "ShotMap에 관하여";
+"about.menu" = "ClipArray에 관하여";
 "about.developer" = "개발자";
 "about.description" = "영상에서 프레임을 자동 또는 수동으로 선택해 한 장의 스토리보드를 만듭니다.";
 "about.website" = "공식 웹사이트";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "타사 고지";
 "about.licenseUnavailable" = "이 라이선스 파일을 읽을 수 없습니다.";
 "help.menu" = "도움말";
-"help.title" = "ShotMap 도움말";
+"help.title" = "ClipArray 도움말";
 "help.intro" = "세 단계로 스토리보드를 만드세요.";
 "help.step.add.title" = "동영상 추가";
 "help.step.add.detail" = "+를 클릭하거나 동영상을 드래그하세요. 여러 개를 한 번에 추가할 수 있습니다.";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "이 Mac에서는 해당 동영상 형식을 읽을 수 없습니다. 변환한 새 파일을 대기열에 추가하세요.";
 "transcoding.step.one" = "Finder에서 원본 파일을 찾고 신뢰할 수 있는 동영상 변환 도구로 여세요.";
 "transcoding.step.two" = "H.264 또는 H.265 코덱을 사용해 MP4나 MOV로 내보내세요.";
-"transcoding.step.three" = "변환된 파일을 ShotMap으로 드래그해 스토리보드를 다시 만드세요.";
+"transcoding.step.three" = "변환된 파일을 ClipArray으로 드래그해 스토리보드를 다시 만드세요.";
 "transcoding.tip" = "지원하지 않는 형식은 다시 시도해도 해결되지 않습니다. 원본을 보존하려면 변환한 동영상을 새 파일로 저장하세요. 완성된 스토리보드는 유지됩니다.";
 
 "error.insufficientUsableFrames" = "사용 가능한 프레임은 %d개이며 %d개가 필요합니다. 더 작은 격자나 다른 동영상을 선택하세요.";

@@ -1,5 +1,8 @@
 import AppKit
 import SwiftUI
+#if NFP_LIBMPV_COMPATIBILITY
+import NextFramePlayerKit
+#endif
 
 struct AboutVersion {
     let version: String
@@ -42,7 +45,7 @@ enum AboutLicense: String, CaseIterable, Identifiable {
 
     func title(in language: AppLanguage) -> String {
         switch self {
-        case .shotMap: "ShotMap · MIT"
+        case .shotMap: "ClipArray · MIT"
         case .mediaPlayback: "MediaPlayback · MIT"
         case .libwebp: "libwebp · BSD"
         case .libwebpPatents: language.text("about.libwebpPatents")
@@ -96,7 +99,7 @@ private struct AboutPanelContent: View {
     private let version = AboutVersion(info: Bundle.main.infoDictionary ?? [:])
     private var language: AppLanguage { AppLanguage.resolve(languageCode) }
     private var appearance: AppAppearance { AppAppearance(rawValue: appearanceCode) ?? .system }
-    private let product = "ShotMap"
+    private let product = "ClipArray"
 
     var body: some View {
         VStack(spacing: 15) {
@@ -205,6 +208,9 @@ private struct AboutLicensesView: View {
             .id(selection)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
 
+            #if NFP_LIBMPV_COMPATIBILITY
+            CompatibilityLicenseNotice(language: PlayerText.systemLanguage(preferences: [language.rawValue]))
+            #endif
             Button(language.text("button.close")) { dismiss() }
                 .keyboardShortcut(.cancelAction)
                 .frame(maxWidth: .infinity, alignment: .trailing)

@@ -4,7 +4,7 @@
 "app.productName" = "ワンクリックで動画を一覧に";
 "studio.title" = "バッチスタジオ";
 "app.language" = "言語";
-"app.icon.accessibility" = "ShotMap のアイコン";
+"app.icon.accessibility" = "ClipArray のアイコン";
 "section.grid" = "絵コンテのグリッド";
 "section.frame" = "画面";
 "section.aspect" = "縦横比";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "十分に鮮明で明るいコマが見つかりませんでした。";
 "error.analysisTimedOut" = "フレーム解析が応答しませんでした。この動画を再試行できます。";
 "error.noExportData" = "書き出し画像を作成できません。";
-"about.menu" = "ShotMap について";
+"about.menu" = "ClipArray について";
 "about.developer" = "開発者";
 "about.description" = "動画からコマを自動または手動で選び、1 枚の絵コンテにまとめます。";
 "about.website" = "公式サイト";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "サードパーティに関する通知";
 "about.licenseUnavailable" = "このライセンスファイルを読み込めません。";
 "help.menu" = "使い方";
-"help.title" = "ShotMap の使い方";
+"help.title" = "ClipArray の使い方";
 "help.intro" = "3 ステップで絵コンテを作成できます。";
 "help.step.add.title" = "動画を追加";
 "help.step.add.detail" = "+ をクリックするか、動画をドロップします。複数の動画を追加できます。";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "この Mac ではこれらの動画形式を読み込めません。変換後の新しいファイルをキューに追加してください。";
 "transcoding.step.one" = "Finder で元ファイルを表示し、信頼できる動画変換ツールで開きます。";
 "transcoding.step.two" = "H.264 または H.265 の MP4 / MOV として書き出します。";
-"transcoding.step.three" = "変換後のファイルを ShotMap にドロップして、もう一度作成します。";
+"transcoding.step.three" = "変換後のファイルを ClipArray にドロップして、もう一度作成します。";
 "transcoding.tip" = "非対応の形式は再試行しても解決しません。変換時は新しいファイルとして保存し、元動画を残してください。作成済みの絵コンテは残ります。";
 
 "error.insufficientUsableFrames" = "使用できるコマは %d 枚で、%d 枚必要です。グリッドを小さくするか、別の動画をお試しください。";

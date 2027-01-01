@@ -10,8 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-def output(*args):
-    return subprocess.check_output(args, text=True, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0")).strip()
+def output(*args, cwd=None):
+    return subprocess.check_output(args, cwd=cwd, text=True, env=dict(os.environ, GIT_OPTIONAL_LOCKS="0")).strip()
 
 
 def player_dependency():
@@ -71,15 +71,30 @@ def stage_nextframeplayer(binary_dir, resources_dir):
 
 
 def write_build_info(destination, architecture, version):
+    source_dir = os.environ.get("SOURCE_DIR") or None
+    try:
+        source_commit = output("git", "rev-parse", "HEAD", cwd=source_dir)
+        source_dirty = bool(output("git", "status", "--porcelain", cwd=source_dir))
+    except subprocess.CalledProcessError:
+        source_commit = os.environ.get("SOURCE_COMMIT")
+        source_dirty = None
+        if not source_commit:
+            raise ValueError("Frozen source build requires SOURCE_DIR or SOURCE_COMMIT")
+    identity = os.environ.get("DEVELOPER_ID_APPLICATION") or None
     info = {
         "version": version, "architecture": architecture, "minimum_macos": "13.0",
-        "source_commit": output("git", "rev-parse", "HEAD"),
-        "source_dirty": bool(output("git", "status", "--porcelain")),
+        "source_commit": source_commit,
+        "source_dirty": source_dirty,
         "built_at": datetime.now(timezone.utc).isoformat(),
         "host_architecture": platform.machine(), "host_macos": platform.mac_ver()[0],
         "xcode": output("xcodebuild", "-version"), "swift": output("swift", "--version"),
-        "signing": "ad-hoc", "notarized": False,
+        "signing": "Developer ID Application" if identity else "ad-hoc",
+        "notarized": False,
     }
+    if identity:
+        info["signing_identity"] = identity
+    if os.environ.get("FROZEN_SOURCE_ARCHIVE_SHA256"):
+        info["frozen_source_archive_sha256"] = os.environ["FROZEN_SOURCE_ARCHIVE_SHA256"]
     dependency = player_dependency()
     if dependency is not None:
         info["nextframeplayer"] = dependency

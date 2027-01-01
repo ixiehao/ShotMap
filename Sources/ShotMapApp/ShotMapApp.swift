@@ -390,7 +390,7 @@ struct ShotMapApp: App {
     }
 
     var body: some Scene {
-        Window("ShotMap", id: "main") {
+        Window("ClipArray", id: "main") {
             ContentView(model: storyboardModel)
                 .environmentObject(updateChecker)
                 // The hidden title bar is part of the composition: the toolbar

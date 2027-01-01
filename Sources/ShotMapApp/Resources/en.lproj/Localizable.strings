@@ -4,7 +4,7 @@
 "app.productName" = "One-click video storyboards";
 "studio.title" = "Batch Studio";
 "app.language" = "Language";
-"app.icon.accessibility" = "ShotMap icon";
+"app.icon.accessibility" = "ClipArray icon";
 "section.grid" = "Storyboard Grid";
 "section.frame" = "Frame";
 "section.aspect" = "Aspect";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "No sufficiently clear and bright frames were found.";
 "error.analysisTimedOut" = "Frame analysis stopped responding. You can retry this video.";
 "error.noExportData" = "Unable to create the exported image.";
-"about.menu" = "About ShotMap";
+"about.menu" = "About ClipArray";
 "about.developer" = "Developer";
 "about.description" = "Turn videos into contact sheets with automatic or manual frame selection.";
 "about.website" = "Website";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "Third-party notices";
 "about.licenseUnavailable" = "This license file is unavailable.";
 "help.menu" = "Help";
-"help.title" = "ShotMap Help";
+"help.title" = "ClipArray Help";
 "help.intro" = "Create a storyboard in three steps.";
 "help.step.add.title" = "Add videos";
 "help.step.add.detail" = "Click + or drop in one or more videos.";
@@ -143,7 +143,7 @@
 "update.menu.available" = "Download update %@";
 "update.check.failed.title" = "Update check failed";
 "update.check.failed.detail" = "Could not check GitHub for updates. Check your connection and try again.";
-"update.check.current.title" = "ShotMap is up to date";
+"update.check.current.title" = "ClipArray is up to date";
 "update.check.current.detail" = "You have the latest available version.";
 "update.menu.check" = "Check for Updates…";
 "button.downloadUpdate" = "Download";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "This Mac cannot read these video formats. Convert the videos, then add the new files to the queue.";
 "transcoding.step.one" = "Show the original files in Finder and open them with a video converter you trust.";
 "transcoding.step.two" = "Export as MP4 or MOV with H.264 or H.265 video.";
-"transcoding.step.three" = "Drop the converted files into ShotMap and create the storyboard again.";
+"transcoding.step.three" = "Drop the converted files into ClipArray and create the storyboard again.";
 "transcoding.tip" = "Retrying cannot fix an unsupported format. Save converted videos as new files to keep the originals. Completed storyboards are kept.";
 
 "error.insufficientUsableFrames" = "Only %d usable frames found; %d required. Try a smaller grid or another video.";

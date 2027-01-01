@@ -4,7 +4,7 @@
 "app.productName" = "Mosaicos de vídeo en un clic";
 "studio.title" = "Procesamiento por lotes";
 "app.language" = "Idioma";
-"app.icon.accessibility" = "Icono de ShotMap";
+"app.icon.accessibility" = "Icono de ClipArray";
 "section.grid" = "Cuadrícula del mosaico";
 "section.frame" = "Imagen";
 "section.aspect" = "Proporción";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "No se encontraron fotogramas con suficiente nitidez y luz.";
 "error.analysisTimedOut" = "El análisis de fotogramas dejó de responder. Puedes volver a intentar procesar este vídeo.";
 "error.noExportData" = "No se pudo crear la imagen para exportar.";
-"about.menu" = "Acerca de ShotMap";
+"about.menu" = "Acerca de ClipArray";
 "about.developer" = "Desarrollador";
 "about.description" = "Crea hojas de contacto de tus vídeos con selección automática o manual de fotogramas.";
 "about.website" = "Sitio web";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "Avisos de terceros";
 "about.licenseUnavailable" = "Este archivo de licencia no está disponible.";
 "help.menu" = "Ayuda";
-"help.title" = "Ayuda de ShotMap";
+"help.title" = "Ayuda de ClipArray";
 "help.intro" = "Crea un mosaico en tres pasos.";
 "help.step.add.title" = "Añade vídeos";
 "help.step.add.detail" = "Haz clic en + o arrastra uno o varios vídeos.";
@@ -143,7 +143,7 @@
 "update.menu.available" = "Descargar actualización %@";
 "update.check.failed.title" = "No se pudieron buscar actualizaciones";
 "update.check.failed.detail" = "No se pudo consultar GitHub. Comprueba la conexión y vuelve a intentarlo.";
-"update.check.current.title" = "ShotMap está actualizado";
+"update.check.current.title" = "ClipArray está actualizado";
 "update.check.current.detail" = "Ya tienes la última versión disponible.";
 "update.menu.check" = "Buscar actualizaciones…";
 "button.downloadUpdate" = "Descargar";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "Este Mac no puede leer estos formatos de vídeo. Convierte los vídeos y añade los nuevos archivos a la cola.";
 "transcoding.step.one" = "Muestra los archivos originales en Finder y ábrelos con un conversor de vídeo de confianza.";
 "transcoding.step.two" = "Exporta a MP4 o MOV con vídeo H.264 o H.265.";
-"transcoding.step.three" = "Arrastra los archivos convertidos a ShotMap y vuelve a crear los mosaicos.";
+"transcoding.step.three" = "Arrastra los archivos convertidos a ClipArray y vuelve a crear los mosaicos.";
 "transcoding.tip" = "Reintentar no resuelve un formato incompatible. Guarda los vídeos convertidos como archivos nuevos para conservar los originales. Los mosaicos terminados se mantienen.";
 
 "error.insufficientUsableFrames" = "Solo se encontraron %d fotogramas válidos; se necesitan %d. Prueba con una cuadrícula más pequeña u otro vídeo.";

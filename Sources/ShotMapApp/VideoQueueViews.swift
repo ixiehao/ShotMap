@@ -1,4 +1,7 @@
 import SwiftUI
+#if NFP_LIBMPV_COMPATIBILITY
+import NextFramePlayerKit
+#endif
 
 struct VideoBatchCard: View {
     let jobs: [VideoJob]
@@ -179,6 +182,14 @@ private struct QueueVideoRow: View {
                 .strokeBorder(rowBorder, lineWidth: 0.5)
         }
         .shadow(color: .black.opacity(isLightAppearance ? 0.035 : 0.08), radius: 2, y: 1)
+        #if NFP_LIBMPV_COMPATIBILITY
+        .contextMenu {
+            Button(PlayerText.string("Compatibility Playback", language: PlayerText.systemLanguage(preferences: [language.rawValue]))){
+                do{_ = try ShotMapG0Bridge.openInspection(source:job.url,language:PlayerText.systemLanguage(preferences: [language.rawValue]))}
+                catch{CompatibilityWindow.showError(error, language: PlayerText.systemLanguage(preferences: [language.rawValue]))}
+            }.accessibilityIdentifier("shotmap-queue-g0-compatibility")
+        }
+        #endif
         .accessibilityElement(children: .combine)
         .help(job.url.lastPathComponent + " — " + job.state.label(in: language))
     }

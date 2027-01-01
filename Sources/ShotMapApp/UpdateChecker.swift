@@ -101,7 +101,7 @@ final class UpdateChecker: ObservableObject {
     private func performCheck() async {
         var request = URLRequest(url: Self.releaseURL, cachePolicy: .reloadIgnoringLocalCacheData)
         request.timeoutInterval = 10
-        request.setValue("ShotMap update checker", forHTTPHeaderField: "User-Agent")
+        request.setValue("ClipArray update checker", forHTTPHeaderField: "User-Agent")
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
 
@@ -124,7 +124,7 @@ final class UpdateChecker: ObservableObject {
                 // Its public latest-release URL redirects to the stable tag.
                 var fallback = URLRequest(url: Self.latestPageURL, cachePolicy: .reloadIgnoringLocalCacheData)
                 fallback.timeoutInterval = 10
-                fallback.setValue("ShotMap update checker", forHTTPHeaderField: "User-Agent")
+                fallback.setValue("ClipArray update checker", forHTTPHeaderField: "User-Agent")
                 fallback.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
                 let (_, response) = try await load(fallback)
                 guard let response = response as? HTTPURLResponse,

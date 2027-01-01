@@ -243,7 +243,7 @@ struct ContentView: View {
                 HStack(spacing: 7) {
                     ShotMapMark(language: language, size: 22)
                     if !compact {
-                        Text("ShotMap")
+                        Text("ClipArray")
                             .font(.system(size: 15, weight: .semibold))
                             .foregroundStyle(.primary)
                     }

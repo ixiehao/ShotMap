@@ -4,7 +4,7 @@
 "app.productName" = "Раскадровка одним нажатием";
 "studio.title" = "Пакетная обработка";
 "app.language" = "Язык";
-"app.icon.accessibility" = "Значок ShotMap";
+"app.icon.accessibility" = "Значок ClipArray";
 "section.grid" = "Сетка раскадровки";
 "section.frame" = "Кадр";
 "section.aspect" = "Пропорции";
@@ -111,7 +111,7 @@
 "error.noUsableFrames" = "Не найдено достаточно чётких и светлых кадров.";
 "error.analysisTimedOut" = "Анализ кадров перестал отвечать. Обработку этого видео можно повторить.";
 "error.noExportData" = "Не удалось создать изображение для экспорта.";
-"about.menu" = "О ShotMap";
+"about.menu" = "О ClipArray";
 "about.developer" = "Разработчик";
 "about.description" = "Создавайте контактные листы из видео, выбирая кадры вручную или автоматически.";
 "about.website" = "Сайт";
@@ -126,7 +126,7 @@
 "about.thirdPartyNotices" = "Уведомления третьих сторон";
 "about.licenseUnavailable" = "Файл лицензии недоступен.";
 "help.menu" = "Справка";
-"help.title" = "Справка ShotMap";
+"help.title" = "Справка ClipArray";
 "help.intro" = "Создайте раскадровку за три шага.";
 "help.step.add.title" = "Добавьте видео";
 "help.step.add.detail" = "Нажмите + или перетащите одно или несколько видео.";
@@ -207,7 +207,7 @@
 "transcoding.intro" = "Этот Mac не поддерживает эти форматы видео. Преобразуйте файлы, затем добавьте их в очередь.";
 "transcoding.step.one" = "Найдите исходные файлы в Finder и откройте их в надёжном видеоконвертере.";
 "transcoding.step.two" = "Экспортируйте в MP4 или MOV с кодеком H.264 или H.265.";
-"transcoding.step.three" = "Перетащите преобразованные файлы в ShotMap и создайте раскадровки снова.";
+"transcoding.step.three" = "Перетащите преобразованные файлы в ClipArray и создайте раскадровки снова.";
 "transcoding.tip" = "Повторная попытка не исправит неподдерживаемый формат. Сохраняйте преобразованные видео как новые файлы, чтобы не потерять оригиналы. Готовые раскадровки останутся.";
 
 "error.insufficientUsableFrames" = "Найдено пригодных кадров: %d, требуется: %d. Выберите сетку поменьше или другое видео.";

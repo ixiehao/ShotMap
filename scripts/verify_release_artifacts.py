@@ -73,14 +73,14 @@ def verify_build_info(package, source, version, arch, kit_commit):
 
 
 def verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_python):
-    app = mount / "ShotMap.app"
+    app = mount / (expected_plist["CFBundleDisplayName"] + ".app")
     contents = app / "Contents"
     subprocess.run([str(layout_python), str(ROOT / "scripts/verify_dmg_layout.py"), str(mount), app.name], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
     signature = subprocess.check_output(["codesign", "-dv", "--verbose=4", str(app)], stderr=subprocess.STDOUT, text=True)
     require("Signature=adhoc" in signature.splitlines(), f"{arch}: expected ad-hoc signature")
     subprocess.run([sys.executable, str(ROOT / "scripts/verify_native_binary.py"), "--arch", arch,
-                    "--symbols", str(package / "ShotMap.app.dSYM"), str(contents / "MacOS/ShotMap")], check=True)
+                    "--symbols", str(package / (app.name + ".dSYM")), str(contents / "MacOS" / expected_plist["CFBundleExecutable"])], check=True)
     require(plistlib.loads((contents / "Info.plist").read_bytes()) == expected_plist,
             f"{arch}: mounted Info.plist differs from source")
     for relative, expected in licenses.items():
@@ -124,7 +124,7 @@ def main():
         # Check both packages' local provenance before mounting either image.
         packages = []
         for arch, platform in PLATFORMS.items():
-            name = f"ShotMap-{version}-{platform}"
+            name = f"{expected_plist['CFBundleDisplayName'].replace(' ', '')}-{version}-{platform}"
             package = args.artifacts.resolve() / name
             dmg = package / (name + ".dmg")
             verify_build_info(package, source, version, arch, kit_commit)
