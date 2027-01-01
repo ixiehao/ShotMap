@@ -10,9 +10,6 @@ let playerTargets: [Target.Dependency] = playerPath.map {
     [.product(name: "NextFramePlayerKit", package: URL(fileURLWithPath: $0).standardizedFileURL.lastPathComponent)]
 } ?? []
 
-let compatibilitySettings: [SwiftSetting] = playerPath != nil && ProcessInfo.processInfo.environment["NFP_ENABLE_LIBMPV"] == "1"
-    ? [.define("NFP_LIBMPV_COMPATIBILITY")] : []
-
 let package = Package(
     name: "ShotMap",
     defaultLocalization: "en",
@@ -34,14 +31,12 @@ let package = Package(
             name: "ShotMapApp",
             dependencies: ["CWebP", "MediaPlayback"] + playerTargets,
             path: "Sources/ShotMapApp",
-            resources: [.process("Resources")],
-            swiftSettings: compatibilitySettings
+            resources: [.process("Resources")]
         ),
         .testTarget(
             name: "ShotMapCoreTests",
             dependencies: ["ShotMapApp"],
-            path: "Tests/ShotMapCoreTests",
-            swiftSettings: compatibilitySettings
+            path: "Tests/ShotMapCoreTests"
         )
     ]
 )

@@ -13,7 +13,7 @@ export default {
   macosDownload: "macOS版をダウンロード",
   windowsPreview: "Windows プレビュー版",
   windowsPreviewDetail: "Windows 11 x64 · 未署名のポータブル ZIP。すべて展開して ShotMap.exe を起動。.NET 10、FFmpeg、ffprobe は同梱済みで、別途インストールは不要です。",
-  compatibility: "macOS 13以降 · Apple Silicon / Intel対応 · 無料・オープンソース", productCaption: "ClipArray の日本語ワークスペース",
+  compatibility: "macOS 13以降 · Apple Silicon / Intel対応 · Apple公証済み · 無料・オープンソース", productCaption: "ClipArray の日本語ワークスペース",
   appLanguagesTitle: "macOS 版は7言語に対応。",
   appLanguagesDetail: "アプリ内ですぐに切り替えられます。再起動は不要です。",
   demoCredit: "デモ画像には <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a>（2012）を使用しています。Blender Foundation / Blender Institute 制作、<a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a> ライセンス。",

@@ -67,7 +67,7 @@ Cette démonstration montre le passage d’une planche terminée au choix manuel
 
 Ouvrez la [dernière version](https://github.com/ixiehao/ClipArray/releases/latest) et choisissez **Apple Silicon** pour un Mac avec puce Apple (comme la série M) ou **Intel** pour un Mac Intel. Ouvrez le `.dmg` et glissez **ClipArray.app** (ou **ShotMap.app** pour les anciennes versions) dans **Applications**. Les deux versions comprennent les sept langues.
 
-La page de version fournit une somme de contrôle SHA-256 pour vérifier le téléchargement. ClipArray n’est pas encore notarié par Apple. Si macOS demande de confirmer le développeur, faites un clic avec la touche Control enfoncée sur l’application dans Applications, choisissez **Ouvrir**, puis confirmez avec **Ouvrir**. Il n’est pas nécessaire de réduire les protections de sécurité du système.
+Les DMG macOS sont signés avec Developer ID et notariés par Apple. La page de version fournit des sommes de contrôle SHA-256 pour vérifier le téléchargement.
 
 ### Choisir la langue
 

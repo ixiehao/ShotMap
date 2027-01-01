@@ -1,8 +1,5 @@
 import AppKit
 import SwiftUI
-#if NFP_LIBMPV_COMPATIBILITY
-import NextFramePlayerKit
-#endif
 
 struct AboutVersion {
     let version: String
@@ -208,9 +205,6 @@ private struct AboutLicensesView: View {
             .id(selection)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
 
-            #if NFP_LIBMPV_COMPATIBILITY
-            CompatibilityLicenseNotice(language: PlayerText.systemLanguage(preferences: [language.rawValue]))
-            #endif
             Button(language.text("button.close")) { dismiss() }
                 .keyboardShortcut(.cancelAction)
                 .frame(maxWidth: .infinity, alignment: .trailing)

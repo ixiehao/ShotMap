@@ -16,7 +16,7 @@ ClipArray의 이전 이름은 ShotMap입니다. 이전 설치 파일이나 스�
 
 [macOS용 다운로드](https://github.com/ixiehao/ClipArray/releases/latest) [Windows 프리뷰](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 이상 · Apple Silicon 및 Intel · 무료 오픈 소스
+macOS 13 이상 · Apple Silicon 및 Intel · Apple 공증 완료 · 무료 오픈 소스
 
 Windows 11 x64 · 서명되지 않은 포터블 ZIP. 압축을 모두 풀고 ClipArray.exe를 실행하세요. .NET 10, FFmpeg, ffprobe는 포함되어 있어 별도 설치가 필요 없습니다.
 

@@ -67,7 +67,7 @@ MP4、MOV、MPEGなど、macOSが対応する動画形式を扱えます。
 
 [最新リリース](https://github.com/ixiehao/ClipArray/releases/latest)で、Apple製チップ（Mシリーズなど）搭載のMacは **Apple Silicon**、Intel Macは **Intel** を選んでください。`.dmg` を開き、**ClipArray.app**（旧バージョンは **ShotMap.app**）を「アプリケーション」へドラッグします。どちらにも7言語すべてが含まれています。
 
-リリースページには、ダウンロードしたファイルを確認するためのSHA-256チェックサムもあります。ClipArrayはまだAppleの公証を受けていません。macOSに開発元の確認を求められた場合は、「アプリケーション」でControlキーを押しながらアプリをクリックし、「開く」を選んで、もう一度「開く」を確認してください。macOS全体のセキュリティ設定を下げる必要はありません。
+macOS 向けの DMG は Developer ID で署名され、Apple の公証を受けています。リリースページで SHA-256 チェックサムを確認できます。
 
 ### 表示言語を選ぶ
 

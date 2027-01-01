@@ -67,7 +67,7 @@
 
 打开[最新版本页面](https://github.com/ixiehao/ClipArray/releases/latest)，Apple 芯片 Mac（如 M 系列）选择 **Apple Silicon**，Intel Mac 选择 **Intel**。打开 `.dmg`，将 **ClipArray.app**（旧版为 **ShotMap.app**） 拖进“应用程序”文件夹。两种安装包均包含全部七种语言。
 
-版本页面附有 SHA-256 校验文件，供需要验证下载的用户使用。ClipArray 暂未经过 Apple 公证。若 macOS 提示无法验证开发者，请在“应用程序”中按住 Control 点按应用，选择“打开”，再确认一次“打开”。无需降低 macOS 的系统级安全设置。
+macOS 的 DMG 安装包经过 Developer ID 签名，并已通过 Apple 公证。版本页面附有 SHA-256 校验文件，供需要验证下载的用户使用。
 
 ### 选择界面语言
 

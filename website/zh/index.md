@@ -16,7 +16,7 @@ ClipArray 原名 ShotMap。旧版安装包和演示截图可能仍显示原名�
 
 [下载 macOS 版](https://github.com/ixiehao/ClipArray/releases/latest) [Windows 预览版](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源
+macOS 13 及以上 · Apple Silicon 与 Intel · 已通过 Apple 公证 · 免费开源
 
 Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。
 

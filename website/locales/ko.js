@@ -13,7 +13,7 @@ export default {
   macosDownload: "macOS용 다운로드",
   windowsPreview: "Windows 프리뷰",
   windowsPreviewDetail: "Windows 11 x64 · 서명되지 않은 포터블 ZIP. 압축을 모두 풀고 ClipArray.exe를 실행하세요. .NET 10, FFmpeg, ffprobe는 포함되어 있어 별도 설치가 필요 없습니다.",
-  compatibility: "macOS 13 이상 · Apple Silicon 및 Intel · 무료 오픈 소스", productCaption: "ClipArray 한국어 작업 화면",
+  compatibility: "macOS 13 이상 · Apple Silicon 및 Intel · Apple 공증 완료 · 무료 오픈 소스", productCaption: "ClipArray 한국어 작업 화면",
   appLanguagesTitle: "macOS 앱은 7개 언어를 지원합니다.",
   appLanguagesDetail: "앱 안에서 바로 언어를 바꿀 수 있습니다. 재시작할 필요가 없습니다.",
   demoCredit: "데모 이미지는 Blender Foundation / Blender Institute의 <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a>(2012)을 사용했습니다. <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a> 라이선스에 따라 사용합니다.",

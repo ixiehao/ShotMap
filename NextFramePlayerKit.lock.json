@@ -1,8 +1,8 @@
 {
-  "kitVersion": "0.3.1",
-  "kitCommit": "1951fbce7e7502d63e89b4f0ef4404fec0188a58",
-  "hostCommit": "3e91d722822730abbb772bb4bd30be4fdfe2884c",
-  "verifiedAt": "2026-12-31",
-  "regression": "ARM 与 Intel 候选均成功编译；Intel Rosetta 真实业务入口定向验收通过；LGPL 许可和源码声明已补齐；实体 Intel 13/14 尚未验收。",
-  "kitTag": "Kit-v0.3.1"
+  "kitVersion": "0.2.2",
+  "kitCommit": "07faf3ae5a20dd6d3c6cf2af4698e2e7e53428ed",
+  "hostCommit": "14261b56298b4c5733ebf2f204785d427e110d4f",
+  "verifiedAt": "2027-01-01",
+  "regression": "ARM 331 项功能检查经定向复验通过；Intel Rosetta 330 项通过、1 项既有 Vision OCR 环境跳过；双架构真实 DMG 手动编辑和 16 种格式矩阵回归通过。",
+  "kitTag": "Kit-v0.2.2"
 }
