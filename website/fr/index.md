@@ -124,6 +124,8 @@ Créez votre première planche sur Mac. Gratuit, open source et disponible en se
 
 Pour poser des tags dans les vidéos d’origine et retrouver une scène plus tard, utilisez [ClipLocate](https://ixiehao.github.io/ClipLocate/) pour gérer votre vidéothèque personnelle.
 
+Merci à Paweł Kuna et aux contributeurs de Tabler Icons pour les icônes d’interface sous licence MIT. [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [Si ClipArray vous est utile, ajoutez-lui une étoile sur GitHub : cela aide d’autres personnes à le découvrir.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Versions](https://github.com/ixiehao/ClipArray/releases) [Vos retours](https://github.com/ixiehao/ClipArray/issues/new/choose)

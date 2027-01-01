@@ -18,6 +18,7 @@ export default {
   appLanguagesTitle: "Sept langues dans l’application macOS.",
   appLanguagesDetail: "Changez de langue dans l’application, sans la redémarrer.",
   demoCredit: "Les images de démonstration proviennent de <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a> (2012), de Blender Foundation / Blender Institute, sous licence <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a>.",
+  "tablerCredit": "Merci à Paweł Kuna et aux contributeurs de Tabler Icons pour les icônes d’interface sous licence MIT. <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   workflowTitle: "Des images choisies à la vidéo d’origine.",
   stepOneTitle: "Ajoutez vos vidéos", stepOneText: "Déposez plusieurs clips pour créer une planche par vidéo.",
   stepTwoTitle: "Choisissez les temps forts", stepTwoText: "Partez de la sélection automatique, puis remplacez ou gardez les images voulues sur la chronologie.",

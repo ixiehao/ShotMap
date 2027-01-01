@@ -124,6 +124,8 @@ Crea tu primer mosaico en Mac. Gratis, de código abierto y disponible en siete 
 
 Si quieres etiquetar escenas en los vídeos originales y buscarlas más adelante, organiza tu videoteca personal con [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
+Gracias a Paweł Kuna y a los colaboradores de Tabler Icons por los iconos de interfaz con licencia MIT. [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [Si ClipArray te resulta útil, dale una estrella en GitHub: ayuda a que más gente lo descubra.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Versiones](https://github.com/ixiehao/ClipArray/releases) [Comentarios](https://github.com/ixiehao/ClipArray/issues/new/choose)

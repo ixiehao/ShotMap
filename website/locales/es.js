@@ -18,6 +18,7 @@ export default {
   appLanguagesTitle: "Siete idiomas en la app para macOS.",
   appLanguagesDetail: "Cambia de idioma en la app sin reiniciarla.",
   demoCredit: "Las imágenes de demostración usan <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a> (2012), de Blender Foundation / Blender Institute, con licencia <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a>.",
+  "tablerCredit": "Gracias a Paweł Kuna y a los colaboradores de Tabler Icons por los iconos de interfaz con licencia MIT. <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   workflowTitle: "Del fotograma elegido al vídeo original.",
   stepOneTitle: "Añade tus vídeos", stepOneText: "Arrastra varios clips para crear un mosaico por vídeo.",
   stepTwoTitle: "Elige los mejores momentos", stepTwoText: "Empieza con la selección automática y usa la línea de tiempo para conservar o cambiar cada fotograma.",

@@ -134,6 +134,8 @@ Make your first storyboard on your Mac. Free, open source, and available in seve
 
 Want to tag scenes in the original videos and search them later? Try [ClipLocate](https://ixiehao.github.io/ClipLocate/) for your private video library.
 
+Thanks to Paweł Kuna and the Tabler Icons contributors for the MIT-licensed interface icons. [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [If ClipArray is useful to you, give it a star on GitHub — it helps more people find it.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Releases](https://github.com/ixiehao/ClipArray/releases) [Feedback](https://github.com/ixiehao/ClipArray/issues/new/choose)
