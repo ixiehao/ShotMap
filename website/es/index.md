@@ -16,7 +16,7 @@ Empieza con la selección automática, elige los fotogramas que quieres conserva
 
 [Descargar para macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Versión preliminar para Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 o posterior · Apple Silicon e Intel · Gratis y de código abierto
+macOS 13 o posterior · Apple Silicon e Intel · Notarizado por Apple · Gratis y de código abierto
 
 Windows 11 x64 · ZIP portátil sin firmar. Extráelo y abre ShotMap.exe. Incluye .NET 10, FFmpeg y ffprobe, sin instalarlos por separado.
 

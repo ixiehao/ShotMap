@@ -35,6 +35,20 @@ class ArtifactTests(unittest.TestCase):
         self.info["nextframeplayer"]["source_dirty"] = None
         self.check_info()
 
+    def test_notarized_provenance_requires_matching_submission_and_identity(self):
+        identity = "Developer ID Application: Example (ABCDEFGHIJ)"
+        self.info.update(signing="Developer ID Application", signing_identity=identity,
+                         notarized=True, notarization_submission_id="submission")
+        (self.package / "build-info.json").write_text(json.dumps(self.info))
+        receipt = self.package / (self.package.name + ".dmg.notarization.json")
+        receipt.write_text(json.dumps({"status": "Accepted", "id": "submission"}))
+        artifacts.verify_build_info(self.package, self.source, "1.2.3", "arm64", self.kit, identity)
+        receipt.write_text(json.dumps({"status": "Accepted", "id": "different"}))
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            artifacts.verify_build_info(self.package, self.source, "1.2.3", "arm64", self.kit, identity)
+        with self.assertRaises(ValueError):
+            self.check_info()
+
     def test_mismatched_or_dirty_provenance(self):
         for field, value in (("source_commit", "c" * 40), ("source_dirty", True), ("source_dirty", 0),
                              ("architecture", "x86_64"), ("version", "1.2.2")):

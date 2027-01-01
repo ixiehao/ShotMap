@@ -21,7 +21,7 @@ export default {
   windowsPreview: "Предварительная версия для Windows",
   windowsPreviewDetail: "Windows 11 x64 · Портативный ZIP без подписи. Распакуйте архив и запустите ShotMap.exe. .NET 10, FFmpeg и ffprobe уже в комплекте, отдельная установка не нужна.",
 
-  compatibility: "macOS 13+ · Apple Silicon и Intel · Бесплатно, с открытым кодом",
+  compatibility: "macOS 13+ · Apple Silicon и Intel · Нотариализация Apple · Бесплатно, с открытым кодом",
   productCaption: "Рабочее окно ClipArray",
   productAlt: "ClipArray на русском: очередь видео, просмотр раскадровки и настройки",
   appLanguagesTitle: "Семь языков в приложении для macOS.",

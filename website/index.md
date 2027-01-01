@@ -16,7 +16,7 @@ Start with automatically selected frames, then choose the highlights you want to
 
 [Download for macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Windows preview](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13+ · Apple Silicon & Intel · Free and open source
+macOS 13+ · Apple Silicon & Intel · Apple-notarized · Free and open source
 
 Windows 11 x64 · Unsigned portable ZIP. Extract it and open ShotMap.exe. .NET 10, FFmpeg and ffprobe are included. No separate install.
 

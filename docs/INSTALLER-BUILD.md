@@ -21,7 +21,7 @@ Each target uses `.build/package-<architecture>` and puts the complete build in
 The app name and bundle identifier stay identical so either installer replaces
 the same application. The installer background states the required processor.
 All seven languages, fonts, icons and license texts are present in both builds.
-The distribution remains ad-hoc signed, without notarization.
+The script produces ad-hoc-signed test packages by default. The public macOS release uses Developer ID signing and Apple notarization. Set `DEVELOPER_ID_APPLICATION` to the configured signing identity and use `scripts/notarize-release.sh` with the configured `NOTARYTOOL_PROFILE` to staple notarization tickets and refresh the published checksums.
 
 To build a Kit-enabled package, follow the [shared player integration instructions](DEVELOPMENT.md#shared-player-integration). Official releases from 0.2.28 enable the frozen Kit revision recorded in the host lock. The installer includes the Kit bundle and its Tabler license, the NextFramePlayer project MIT license and the Kit's MediaPlayback license. Source archives without the project license require the authorized license path documented there. `build-info.json` records the dependency source commit and dirty state for that configuration.
 

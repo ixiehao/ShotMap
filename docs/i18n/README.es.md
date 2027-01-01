@@ -67,7 +67,7 @@ Esta demostración muestra el paso de un mosaico terminado a la selección manua
 
 Abre la [última versión](https://github.com/ixiehao/ClipArray/releases/latest) y elige **Apple Silicon** para un Mac con chip de Apple (como la serie M) o **Intel** para un Mac Intel. Abre el `.dmg` y arrastra **ClipArray.app** (o **ShotMap.app** en versiones anteriores) a **Aplicaciones**. Ambos instaladores incluyen los siete idiomas.
 
-La página de la versión incluye una suma de comprobación SHA-256 para verificar la descarga. ClipArray aún no está notarizado por Apple. Si macOS pide confirmar el desarrollador, haz clic con la tecla Control pulsada en la app dentro de Aplicaciones, elige **Abrir** y vuelve a confirmar con **Abrir**. No necesitas reducir la seguridad del sistema.
+Los DMG de macOS están firmados con Developer ID y han superado la notarización de Apple. La página de la versión incluye sumas SHA-256 para verificar la descarga.
 
 ### Elegir el idioma
 
