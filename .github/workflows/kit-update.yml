@@ -8,7 +8,7 @@ permissions:
   issues: write
 jobs:
   kit-update:
-    uses: ixiehao/NextFramePlayer/.github/workflows/check-host-kit.yml@main
+    uses: ixiehao/ClipGlance/.github/workflows/check-host-kit.yml@main
     permissions:
       contents: read
       issues: write
