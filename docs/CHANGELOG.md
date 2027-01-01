@@ -3,6 +3,26 @@
 All notable user-facing changes are recorded here. Stable releases remain
 available on the [GitHub Releases page](https://github.com/ixiehao/ShotMap/releases).
 
+## v0.2.30 — 2027-01-01
+
+### English
+
+- The macOS manual frame editor uses the lightweight native NextFramePlayerKit 0.2.2 for playback, precise seeking, scrubbing, and frame stepping. Automatic storyboard selection and export continue to use the native media pipeline.
+
+### 中文
+
+- macOS 手动选帧编辑器采用轻量原生 NextFramePlayerKit 0.2.2，支持播放、精确定位、拖动与逐帧浏览；自动分镜选帧与导出继续使用原生媒体流程。
+
+### 日本語
+
+- macOS の手動フレームエディタは軽量なネイティブ NextFramePlayerKit 0.2.2 を使用し、再生、正確なシーク、スクラブ、コマ送りに対応します。自動コンタクトシートの選定と書き出しはネイティブの処理を引き続き利用します。
+
+### 한국어
+
+- macOS 수동 프레임 편집기는 경량 네이티브 NextFramePlayerKit 0.2.2를 사용하여 재생, 정확한 탐색, 스크러빙 및 프레임 이동을 지원합니다. 자동 스토리보드 선택 및 내보내기는 기존 네이티브 미디어 처리 방식을 사용합니다.
+
+macOS 13 or later. Separate Apple Silicon and Intel DMGs, signed with Developer ID and Apple-notarized.
+
 ## v0.2.28 — 2026-12-26
 
 ### English

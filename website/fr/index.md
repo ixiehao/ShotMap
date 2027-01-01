@@ -16,7 +16,7 @@ L’application propose des images. Choisissez les moments à garder, puis crée
 
 [Télécharger pour macOS](https://github.com/ixiehao/ClipArray/releases/latest) [Aperçu Windows](https://github.com/ixiehao/ClipArray/releases/tag/windows-v0.1.0-preview.2)
 
-macOS 13 ou ultérieur · Apple Silicon et Intel · Gratuit et open source
+macOS 13 ou ultérieur · Apple Silicon et Intel · Notarié par Apple · Gratuit et open source
 
 Windows 11 x64 · ZIP portable non signé. Décompressez-le et ouvrez ShotMap.exe. .NET 10, FFmpeg et ffprobe sont inclus, sans installation séparée.
 

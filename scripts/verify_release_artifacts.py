@@ -57,13 +57,22 @@ def verify_checksum(dmg):
     print(f"SHA-256 verified: {dmg.name} {digest.hexdigest()}", flush=True)
 
 
-def verify_build_info(package, source, version, arch, kit_commit):
+def verify_build_info(package, source, version, arch, kit_commit, developer_id=None):
     info = json.loads((package / "build-info.json").read_text())
     expected = {"version": version, "architecture": arch, "minimum_macos": "13.0",
-                "source_commit": source, "source_dirty": False, "signing": "ad-hoc", "notarized": False}
+                "source_commit": source, "source_dirty": False,
+                "signing": "Developer ID Application" if developer_id else "ad-hoc",
+                "notarized": bool(developer_id)}
+    if developer_id:
+        expected["signing_identity"] = developer_id
     for key, value in expected.items():
         actual = info.get(key)
         require(type(actual) is type(value) and actual == value, f"{arch}: unexpected build-info {key}: {actual!r}")
+    if developer_id:
+        name = package.name + ".dmg.notarization.json"
+        receipt = json.loads((package / name).read_text())
+        require(receipt.get("status") == "Accepted" and receipt.get("id") == info.get("notarization_submission_id"),
+                f"{arch}: accepted notarization receipt is missing or differs from build-info")
     kit = info.get("nextframeplayer", {})
     require(kit.get("source_commit") == kit_commit, f"{arch}: Kit commit does not match the lock")
     # Git archives record null because no working tree exists. A Git checkout must be clean.
@@ -72,13 +81,29 @@ def verify_build_info(package, source, version, arch, kit_commit):
     print(f"Build provenance verified: {arch}, {source}, Kit {kit_commit}", flush=True)
 
 
-def verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_python):
+def verify_signature(path, developer_id=None, hardened_runtime=False):
+    signature = subprocess.check_output(["codesign", "-dv", "--verbose=4", str(path)], stderr=subprocess.STDOUT, text=True)
+    lines = signature.splitlines()
+    if developer_id:
+        team = re.fullmatch(r"Developer ID Application: .+ \(([A-Z0-9]{10})\)", developer_id)
+        require(team is not None, "Use the exact Developer ID Application identity including its Team ID")
+        require(f"TeamIdentifier={team[1]}" in lines, f"{path.name}: signing team differs")
+        require(f"Authority={developer_id}" in lines, f"{path.name}: signing authority differs")
+        if hardened_runtime:
+            require(re.search(r"flags=0x[0-9a-fA-F]+\([^)]*\bruntime\b[^)]*\)", signature),
+                    f"{path.name}: Hardened Runtime is missing")
+    else:
+        require("Signature=adhoc" in lines, f"{path.name}: expected ad-hoc signature")
+
+
+def verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_python, developer_id=None):
     app = mount / (expected_plist["CFBundleDisplayName"] + ".app")
     contents = app / "Contents"
     subprocess.run([str(layout_python), str(ROOT / "scripts/verify_dmg_layout.py"), str(mount), app.name], check=True)
     subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
-    signature = subprocess.check_output(["codesign", "-dv", "--verbose=4", str(app)], stderr=subprocess.STDOUT, text=True)
-    require("Signature=adhoc" in signature.splitlines(), f"{arch}: expected ad-hoc signature")
+    verify_signature(app, developer_id, hardened_runtime=True)
+    if developer_id:
+        subprocess.run(["spctl", "--assess", "--type", "execute", "-vv", str(app)], check=True)
     subprocess.run([sys.executable, str(ROOT / "scripts/verify_native_binary.py"), "--arch", arch,
                     "--symbols", str(package / (app.name + ".dSYM")), str(contents / "MacOS" / expected_plist["CFBundleExecutable"])], check=True)
     require(plistlib.loads((contents / "Info.plist").read_bytes()) == expected_plist,
@@ -88,15 +113,20 @@ def verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_py
     print(f"Mounted metadata, signature, architecture, symbols and three Kit licenses verified: {arch}", flush=True)
 
 
-def verify_image(dmg, package, expected_plist, arch, licenses, layout_python):
+def verify_image(dmg, package, expected_plist, arch, licenses, layout_python, developer_id=None):
     subprocess.run(["hdiutil", "verify", str(dmg)], check=True)
+    if developer_id:
+        subprocess.run(["codesign", "--verify", "--strict", str(dmg)], check=True)
+        verify_signature(dmg, developer_id)
+        subprocess.run(["xcrun", "stapler", "validate", str(dmg)], check=True)
+        subprocess.run(["spctl", "--assess", "--type", "open", "--context", "context:primary-signature", "-vv", str(dmg)], check=True)
     mount = Path(tempfile.mkdtemp(prefix="ShotMap-release-check-"))
     attached = False
     try:
         subprocess.run(["hdiutil", "attach", "-readonly", "-noverify", "-nobrowse", "-noautoopen",
                         "-mountpoint", str(mount), str(dmg)], check=True, stdout=subprocess.DEVNULL)
         attached = True
-        verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_python)
+        verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_python, developer_id)
     finally:
         if attached or os.path.ismount(mount):
             subprocess.run(["hdiutil", "detach", str(mount), "-quiet"], check=True)
@@ -109,6 +139,7 @@ def main():
     parser.add_argument("--kit-repository", required=True, type=Path, help="Local NextFramePlayer Git repository containing the locked tag")
     parser.add_argument("--artifacts", required=True, type=Path, help="Directory containing both native package directories")
     parser.add_argument("--layout-python", type=Path, default=ROOT / ".build/dmg-tools/bin/python3", help="Python with the packaging layout dependencies installed")
+    parser.add_argument("--developer-id", help="Exact Developer ID Application identity for a notarized release; omit for ad-hoc test packages")
     args = parser.parse_args()
     try:
         source = revision(ROOT, args.source)
@@ -127,11 +158,11 @@ def main():
             name = f"{expected_plist['CFBundleDisplayName'].replace(' ', '')}-{version}-{platform}"
             package = args.artifacts.resolve() / name
             dmg = package / (name + ".dmg")
-            verify_build_info(package, source, version, arch, kit_commit)
+            verify_build_info(package, source, version, arch, kit_commit, args.developer_id)
             verify_checksum(dmg)
             packages.append((arch, package, dmg))
         for arch, package, dmg in packages:
-            verify_image(dmg, package, expected_plist, arch, licenses, layout_python)
+            verify_image(dmg, package, expected_plist, arch, licenses, layout_python, args.developer_id)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Release artifact verification failed: {error}\n")
     print("Both native release artifacts passed offline verification.")

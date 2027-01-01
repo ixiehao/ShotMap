@@ -13,7 +13,7 @@ export default {
   macosDownload: "Descargar para macOS",
   windowsPreview: "Versión preliminar para Windows",
   windowsPreviewDetail: "Windows 11 x64 · ZIP portátil sin firmar. Extráelo y abre ShotMap.exe. Incluye .NET 10, FFmpeg y ffprobe, sin instalarlos por separado.",
-  compatibility: "macOS 13 o posterior · Apple Silicon e Intel · Gratis y de código abierto",
+  compatibility: "macOS 13 o posterior · Apple Silicon e Intel · Notarizado por Apple · Gratis y de código abierto",
   productCaption: "Espacio de trabajo de ClipArray",
   appLanguagesTitle: "Siete idiomas en la app para macOS.",
   appLanguagesDetail: "Cambia de idioma en la app sin reiniciarla.",

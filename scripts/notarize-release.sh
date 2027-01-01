@@ -41,5 +41,28 @@ for dmg in "$@"; do
   codesign --verify --strict --verbose=2 "$dmg"
   spctl --assess --type open --context context:primary-signature -vv "$dmg"
   (cd "$dir" && shasum -a 256 "$base" > "$base.sha256")
+  if [[ -f "$dir/build-info.json" ]]; then
+    python3 - "$dir/build-info.json" "$log" "$DEVELOPER_ID_APPLICATION" <<'PYTHON'
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+path, receipt_path = map(Path, sys.argv[1:3])
+info = json.loads(path.read_text())
+receipt = json.loads(receipt_path.read_text())
+if info.get("signing") != "Developer ID Application" or info.get("signing_identity") != sys.argv[3]:
+    raise SystemExit("Build provenance does not match the notarized signing identity")
+if receipt.get("status") != "Accepted" or not receipt.get("id"):
+    raise SystemExit("Accepted notarization receipt required")
+info.update(notarized=True, notarization_submission_id=receipt["id"])
+with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as output:
+    json.dump(info, output, indent=2)
+    output.write("\n")
+    temporary_path = output.name
+os.replace(temporary_path, path)
+PYTHON
+  fi
   printf 'Stapled and checksum refreshed: %s\n' "$dmg"
 done

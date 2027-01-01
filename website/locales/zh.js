@@ -20,7 +20,7 @@ export default {
   "macosDownload": "下载 macOS 版",
   "windowsPreview": "Windows 预览版",
   "windowsPreviewDetail": "Windows 11 x64 · 未签名便携 ZIP。完整解压后打开 ShotMap.exe。已内置 .NET 10、FFmpeg 和 ffprobe，无需另装。",
-  "compatibility": "macOS 13 及以上 · Apple Silicon 与 Intel · 免费开源",
+  "compatibility": "macOS 13 及以上 · Apple Silicon 与 Intel · 已通过 Apple 公证 · 免费开源",
   "productCaption": "ClipArray 中文工作区",
   "appLanguagesTitle": "macOS 版内置七种语言。",
   "appLanguagesDetail": "在应用内即可切换，无需重启。",

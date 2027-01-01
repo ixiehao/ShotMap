@@ -67,7 +67,7 @@ This short demo shows the real app moving from a completed storyboard to the Man
 
 Open the [latest release](https://github.com/ixiehao/ClipArray/releases/latest) and choose the **Apple Silicon** installer for a Mac with an Apple chip (such as M-series) or the **Intel** installer for an Intel Mac. Open the `.dmg` and drag **ClipArray.app** (or **ShotMap.app** in earlier releases) to **Applications**. Both installers include all seven languages.
 
-The release page includes a SHA-256 checksum for people who want to verify their download. ClipArray is not Apple-notarized yet. If macOS asks you to confirm the developer, Control-click the app in Applications, choose **Open**, then choose **Open** again. You do not need to lower system-wide security settings.
+The macOS DMGs are signed with Developer ID and have passed Apple notarization. The release page includes SHA-256 checksums for verifying your download.
 
 ### Choose your language
 

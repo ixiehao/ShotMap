@@ -182,10 +182,6 @@ ditto "ThirdPartyLicenses/TablerIcons-MIT.txt" "$app_path/Contents/Resources/Lic
 ditto "Sources/CWebP/COPYING" "$app_path/Contents/Resources/Licenses/libwebp-COPYING.txt"
 ditto "Sources/CWebP/PATENTS" "$app_path/Contents/Resources/Licenses/libwebp-PATENTS.txt"
 
-if [[ "${NFP_ENABLE_LIBMPV:-0}" == 1 ]]; then
-  [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" && -n "${NFP_COMPATIBILITY_ARCHIVE:-}" ]] || { echo "Compatibility staging requires a local Kit and archive" >&2; exit 2; }
-  python3 "$SHOTMAP_NEXTFRAMEPLAYER_PATH/Scripts/stage-compatibility-runtime.py" "$NFP_COMPATIBILITY_ARCHIVE" "$app_path"
-fi
 if [[ -n "${DEVELOPER_ID_APPLICATION:-}" ]]; then
   codesign --force --sign "$DEVELOPER_ID_APPLICATION" --options runtime --timestamp "$app_path"
 else

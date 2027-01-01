@@ -2,9 +2,6 @@ import AppKit
 @preconcurrency import AVFoundation
 import MediaPlayback
 import SwiftUI
-#if NFP_LIBMPV_COMPATIBILITY
-import NextFramePlayerKit
-#endif
 
 /// A hosted editor window does not automatically receive the parent SwiftUI
 /// environment after it has been created. Keep the dynamic preferences in an
@@ -70,9 +67,6 @@ struct ManualFrameEditor: View {
     @State private var selectedFrameRefinementToken: UUID?
     @State private var operationError = ""
     @StateObject private var playback = ManualVideoPlayback()
-    #if NFP_LIBMPV_COMPATIBILITY
-    @State private var g0Window: CompatibilityWindow?
-    #endif
     @State private var previewScrubSource: PreviewScrubSource?
     @State private var nextManualFrameID = 1_000_000
     @State private var previewFrameStep = 1.0 / 30.0
@@ -137,13 +131,7 @@ struct ManualFrameEditor: View {
             loadCandidates()
             prepareVideoPreview()
         }
-        .onDisappear {
-            #if NFP_LIBMPV_COMPATIBILITY
-            g0Window?.close()
-            g0Window = nil
-            #endif
-            cancelBackgroundWork()
-        }
+        .onDisappear(perform: cancelBackgroundWork)
         .onChange(of: model.gridSide) { _ in
             updateCandidateCapacityForCurrentGrid()
         }
@@ -471,10 +459,6 @@ struct ManualFrameEditor: View {
             .help(t(playback.isPlaying ? "editor.pausePreview" : "editor.playPreview"))
             .accessibilityLabel(t(playback.isPlaying ? "editor.pausePreview" : "editor.playPreview"))
             .accessibilityIdentifier("manual-frame-playback")
-            #if NFP_LIBMPV_COMPATIBILITY
-            Button(PlayerText.string("Compatibility Playback", language: PlayerText.systemLanguage(preferences: [language.rawValue])), action: openG0Compatibility)
-                .accessibilityIdentifier("shotmap-g0-compatibility")
-            #endif
             selectionCount
             smartSelectionButton
             newCandidatesButton
@@ -797,30 +781,6 @@ struct ManualFrameEditor: View {
         if abs(target - timeline.time) < 0.000_01 { return }
         seekVideoPreview(to: target)
     }
-
-    #if NFP_LIBMPV_COMPATIBILITY
-    private func openG0Compatibility() {
-        let preference = PlayerText.systemLanguage(preferences: [language.rawValue])
-        do {
-            let runtime = try CompatibilityRuntime.configured()
-            let anchor = playback.isPlaying ? playback.pause() : timeline.time
-            let window=try ShotMapG0Bridge.open(source:sourceURL,start:anchor,runtime:runtime,language:preference){ selection in
-                guard selection.source==sourceURL,let captured=ShotMapG0Bridge.preview(selection,id:nextManualFrameID) else{return}
-                previewCaptureTask?.cancel()
-                nextManualFrameID += 1
-                previewScrubSource=nil
-                let time=timeline.seek(to:captured.time,duration:safeDuration)
-                playback.seek(to:time)
-                previewFrame=captured
-                isLoadingPreviewFrame=false
-            }
-            // Only replace the existing G0 window after the new trusted runtime
-            // has been verified and the new window has opened successfully.
-            g0Window?.close()
-            g0Window=window
-        } catch { CompatibilityWindow.showError(error, language: preference) }
-    }
-    #endif
 
     private func seekVideoPreview(to time: Double) {
         let clampedTime = timeline.seek(to: time, duration: safeDuration)
