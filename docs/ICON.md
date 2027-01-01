@@ -40,7 +40,7 @@ backgrounds, favicon links on nested locale pages, native About, Dock and Finder
 The logo is original project work under the [MIT License](../LICENSE).
 Interface pictograms remain unmodified
 [Tabler Icons Outline](https://github.com/tabler/tabler-icons) v3.57.0 SVGs,
-with the attribution in [NOTICE.md](../NOTICE.md). Do not replace those UI
+with the attribution in [NOTICE.md](NOTICE.md). Do not replace those UI
 controls with brand artwork, emoji or a second icon family.
 
 Use `player-stop` to stop a running batch and `trash` to clear the queue.
