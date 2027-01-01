@@ -27,6 +27,7 @@ export default {
   appLanguagesTitle: "Семь языков в приложении для macOS.",
   appLanguagesDetail: "Меняйте язык прямо в приложении, без перезапуска.",
   demoCredit: "В примерах использован фильм <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a> (2012), Blender Foundation / Blender Institute. Лицензия: <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a>.",
+  "tablerCredit": "Благодарим Paweł Kuna и участников Tabler Icons за иконки интерфейса по лицензии MIT. <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   workflowTitle: "От ключевого кадра к исходному видео.",
   stepOneTitle: "Добавьте видео",
   stepOneText: "Перетащите несколько файлов, чтобы получить по одной раскадровке на ролик.",

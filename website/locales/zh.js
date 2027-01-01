@@ -25,6 +25,7 @@ export default {
   "appLanguagesTitle": "macOS 版内置七种语言。",
   "appLanguagesDetail": "在应用内即可切换，无需重启。",
   "demoCredit": "演示图片使用 <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">《Tears of Steel》</a>（2012），由 Blender Foundation / Blender Institute 制作，采用 <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a> 许可。",
+  "tablerCredit": "感谢 Paweł Kuna 与 Tabler Icons 贡献者提供 MIT 许可的界面图标。 <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   "workflowTitle": "从选定精华帧到找回原视频。",
   "stepOneTitle": "添加视频",
   "stepOneText": "一次拖入多段素材，每段视频生成一张截图拼图。",

@@ -94,6 +94,13 @@ def verify_page(path: Path, locale: str) -> None:
     verify_share_metadata(path, page, locale)
     if not re.search(r'<p[^>]*data-i18n="formerName"[^>]*>[^<]*ClipArray[^<]*ShotMap', text):
         fail(f"missing former product name in {path.relative_to(ROOT)}")
+    credit = re.search(r'<p[^>]*data-i18n-html="tablerCredit"[^>]*>(.*?)</p>', text, re.S)
+    license_link = ("" if locale == "en" else "../") + "assets/tabler-icons-LICENSE.txt"
+    if credit is None or not all(snippet in credit.group(1) for snippet in (
+        "Paweł Kuna", 'href="https://github.com/tabler/tabler-icons"',
+        f'href="{license_link}" rel="license"',
+    )):
+        fail(f"missing Tabler Icons credit or local license link in {path.relative_to(ROOT)}")
     anchors = [attrs for tag, attrs in elements if tag == "a" and attrs.get("href")]
     verify_release_links(path, [attrs["href"] for attrs in anchors])
     if [attrs["href"] for attrs in anchors if attrs.get("data-download") == "release-list"] != [RELEASE_LIST]:
@@ -176,6 +183,10 @@ def verify_share_metadata(path: Path, page: PublicPage, locale: str) -> None:
 
 
 def main() -> None:
+    website_license = ROOT / "website/assets/tabler-icons-LICENSE.txt"
+    bundled_license = ROOT / "ThirdPartyLicenses/TablerIcons-MIT.txt"
+    if not website_license.is_file() or website_license.read_bytes() != bundled_license.read_bytes():
+        fail("website Tabler Icons license must match the bundled MIT license")
     for locale, readme in zip(LANGUAGES, READMES, strict=True):
         text = require_text(ROOT / readme, "ClipArray", REPOSITORY, WEBSITE)
         if not re.search(r"^> .*ClipArray.*ShotMap", text, re.M):

@@ -25,6 +25,7 @@ export default {
   "appLanguagesTitle": "Seven languages in the macOS app.",
   "appLanguagesDetail": "Switch languages in the app without restarting.",
   "demoCredit": "Demo images use <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a> (2012) by Blender Foundation / Blender Institute, licensed under <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a>.",
+  "tablerCredit": "Thanks to Paweł Kuna and the Tabler Icons contributors for the MIT-licensed interface icons. <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   "workflowTitle": "From selected frames to a video you can find again.",
   "stepOneTitle": "Add your videos",
   "stepOneText": "Drop in a batch of clips to make one contact sheet per video.",

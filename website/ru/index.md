@@ -124,6 +124,8 @@ ClipArray работает на macOS 13 или новее. На страниц�
 
 Чтобы ставить теги в исходных видео и искать по сценам или тегам в личной видеотеке, попробуйте [ClipLocate](https://ixiehao.github.io/ClipLocate/).
 
+Благодарим Paweł Kuna и участников Tabler Icons за иконки интерфейса по лицензии MIT. [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [Если ClipArray вам полезен, поставьте звезду на GitHub — так о нём узнает больше людей.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [Релизы](https://github.com/ixiehao/ClipArray/releases) [Обратная связь](https://github.com/ixiehao/ClipArray/issues/new/choose)

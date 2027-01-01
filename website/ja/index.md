@@ -134,6 +134,8 @@ macOS 13以降に対応しています。リリースページで、Apple Silico
 
 元動画にタグを付け、あとからタグや場面で探したい場合は、個人用動画ライブラリを管理できる [ClipLocate](https://ixiehao.github.io/ClipLocate/ja/) をお試しください。
 
+MIT ライセンスのインターフェースアイコンを提供する Paweł Kuna と Tabler Icons の貢献者に感謝します。 [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [ClipArray が役に立ったら、GitHub でスターを付けていただけると嬉しいです。](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [リリース](https://github.com/ixiehao/ClipArray/releases) [フィードバック](https://github.com/ixiehao/ClipArray/issues/new/choose)

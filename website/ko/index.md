@@ -124,6 +124,8 @@ macOS 13 이상을 지원합니다. 릴리스 페이지에서 Apple Silicon(M �
 
 원본 영상에 태그를 달고 태그나 장면으로 검색하고 싶다면 [ClipLocate](https://ixiehao.github.io/ClipLocate/)로 개인 영상 라이브러리를 관리하세요.
 
+MIT 라이선스의 인터페이스 아이콘을 제공한 Paweł Kuna 및 Tabler Icons 기여자에게 감사드립니다. [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [ClipArray이 유용하다면 GitHub에서 스타를 눌러 주세요.](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [릴리스](https://github.com/ixiehao/ClipArray/releases) [의견 보내기](https://github.com/ixiehao/ClipArray/issues/new/choose)

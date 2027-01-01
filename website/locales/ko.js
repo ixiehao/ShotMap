@@ -17,6 +17,7 @@ export default {
   appLanguagesTitle: "macOS 앱은 7개 언어를 지원합니다.",
   appLanguagesDetail: "앱 안에서 바로 언어를 바꿀 수 있습니다. 재시작할 필요가 없습니다.",
   demoCredit: "데모 이미지는 Blender Foundation / Blender Institute의 <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a>(2012)을 사용했습니다. <a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a> 라이선스에 따라 사용합니다.",
+  "tablerCredit": "MIT 라이선스의 인터페이스 아이콘을 제공한 Paweł Kuna 및 Tabler Icons 기여자에게 감사드립니다. <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   workflowTitle: "고른 프레임에서 원본 영상까지.",
   stepOneTitle: "동영상 추가", stepOneText: "여러 클립을 한꺼번에 끌어다 놓으면 영상마다 한 장의 이미지가 만들어집니다.",
   stepTwoTitle: "하이라이트를 고르세요", stepTwoText: "자동 선택으로 시작한 뒤 타임라인에서 원하는 장면을 남기거나 바꾸세요.",

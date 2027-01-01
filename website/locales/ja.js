@@ -17,6 +17,7 @@ export default {
   appLanguagesTitle: "macOS 版は7言語に対応。",
   appLanguagesDetail: "アプリ内ですぐに切り替えられます。再起動は不要です。",
   demoCredit: "デモ画像には <a href=\"https://mango.blender.org/\" rel=\"noreferrer\">Tears of Steel</a>（2012）を使用しています。Blender Foundation / Blender Institute 制作、<a href=\"https://creativecommons.org/licenses/by/3.0/\" rel=\"license noreferrer\">CC BY 3.0</a> ライセンス。",
+  "tablerCredit": "MIT ライセンスのインターフェースアイコンを提供する Paweł Kuna と Tabler Icons の貢献者に感謝します。 <a href=\"https://github.com/tabler/tabler-icons\">Tabler Icons</a> · <a href=\"assets/tabler-icons-LICENSE.txt\" rel=\"license\">MIT</a>.",
   workflowTitle: "選んだコマから元動画へ。",
   stepOneTitle: "動画を追加", stepOneText: "素材をまとめてドラッグし、動画ごとに一枚のコマ一覧を作ります。",
   stepTwoTitle: "見どころのコマを選ぶ", stepTwoText: "自動選択から始め、タイムラインで残したいコマを選んだり差し替えたりします。",

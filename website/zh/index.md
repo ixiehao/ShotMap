@@ -134,6 +134,8 @@ ClipArray 中文工作区
 
 想给原视频里的片段加标签，之后按标签或画面查找？用 [ClipLocate](https://ixiehao.github.io/ClipLocate/zh/) 管理私人素材库。
 
+感谢 Paweł Kuna 与 Tabler Icons 贡献者提供 MIT 许可的界面图标。 [Tabler Icons](https://github.com/tabler/tabler-icons) · [MIT](https://ixiehao.github.io/ClipArray/assets/tabler-icons-LICENSE.txt).
+
 [如果 ClipArray 对你有用，欢迎在 GitHub 上点一颗 star，让更多人发现它。](https://github.com/ixiehao/ClipArray)
 
  © 2026 ixiehaoClipArray · MIT [GitHub](https://github.com/ixiehao/ClipArray) [版本发布](https://github.com/ixiehao/ClipArray/releases) [反馈](https://github.com/ixiehao/ClipArray/issues/new/choose)

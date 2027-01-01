@@ -22,5 +22,16 @@ class PublicLanguageLinks(unittest.TestCase):
         self.assertEqual(failed.exception.code, 1)
         self.assertIn('incomplete hreflang', error.getvalue())
 
+    def test_missing_tabler_credit_fails(self):
+        path = verify.ROOT/'website/index.html'
+        text, count = re.subn(r'<p[^>]*data-i18n-html="tablerCredit"[^>]*>.*?</p>', '', path.read_text())
+        self.assertEqual(count, 1)
+        error = io.StringIO()
+        with patch.object(verify, 'require_text', return_value=text), contextlib.redirect_stderr(error):
+            with self.assertRaises(SystemExit) as failed:
+                verify.verify_page(path, 'en')
+        self.assertEqual(failed.exception.code, 1)
+        self.assertIn('missing Tabler Icons credit', error.getvalue())
+
 if __name__ == '__main__':
     unittest.main()
