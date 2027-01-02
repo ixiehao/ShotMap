@@ -4,10 +4,13 @@ import Foundation
 
 // Optional local integration. An ordinary ShotMap checkout has no dependency
 // on the player project or any remote package.
-let playerPath = ProcessInfo.processInfo.environment["SHOTMAP_NEXTFRAMEPLAYER_PATH"].flatMap { $0.isEmpty ? nil : $0 }
+let clipGlancePath = ProcessInfo.processInfo.environment["SHOTMAP_CLIPGLANCE_PATH"].flatMap { $0.isEmpty ? nil : $0 }
+let legacyPlayerPath = ProcessInfo.processInfo.environment["SHOTMAP_NEXTFRAMEPLAYER_PATH"].flatMap { $0.isEmpty ? nil : $0 }
+let playerPath = clipGlancePath ?? legacyPlayerPath
+let playerProduct = clipGlancePath == nil ? "NextFramePlayerKit" : "ClipGlanceKit"
 let playerDependencies: [Package.Dependency] = playerPath.map { [.package(path: $0)] } ?? []
 let playerTargets: [Target.Dependency] = playerPath.map {
-    [.product(name: "NextFramePlayerKit", package: URL(fileURLWithPath: $0).standardizedFileURL.lastPathComponent)]
+    [.product(name: playerProduct, package: URL(fileURLWithPath: $0).standardizedFileURL.lastPathComponent)]
 } ?? []
 
 let package = Package(

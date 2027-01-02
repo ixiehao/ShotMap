@@ -165,6 +165,6 @@ private final class ManualPlaybackObservations: @unchecked Sendable {
     deinit { invalidate() }
 }
 
-#if !canImport(NextFramePlayerKit)
+#if !canImport(ClipGlanceKit) && !canImport(NextFramePlayerKit)
 typealias ManualVideoPlayback = LegacyManualVideoPlayback
 #endif

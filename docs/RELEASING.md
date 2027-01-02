@@ -7,12 +7,14 @@ Releases.
    `Packaging/Info.plist`, then update `docs/CHANGELOG.md`.
 2. Run the same verification gate used by CI with the default build, then repeat
    the full test suite and both strict native builds with the frozen
-   NextFramePlayerKit revision from `NextFramePlayerKit.lock.json`. Official
+   Kit revision from `ClipGlanceKit.lock.json`. Official
    macOS installers from 0.2.28 must include that Kit. Use a clean Git checkout
    at the exact locked commit or a Git archive of that commit; verify the
-   published Kit tag resolves to it. Set `SHOTMAP_NEXTFRAMEPLAYER_PATH` to the
-   verified source directory and, for a source archive,
-   `SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT` to the full locked commit. Use
+   published Kit tag resolves to it. Set `SHOTMAP_CLIPGLANCE_PATH` for
+   a frozen `ClipGlanceKit` checkout or `SHOTMAP_NEXTFRAMEPLAYER_PATH` for the
+   historical `NextFramePlayerKit` checkout. For source archives, set the
+   matching `*_SOURCE_COMMIT` variable to the full locked commit. The current
+   renamed lock still records the existing frozen 0.x product. Use
    independent SwiftPM scratch paths for the two configurations.
 
    Default verification commands:

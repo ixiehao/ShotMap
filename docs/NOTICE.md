@@ -7,7 +7,7 @@
 The app includes MediaPlayback, a shared macOS module for timeline navigation
 and playback. Its [MIT license](../Vendor/MediaPlayback/LICENSE) is bundled with the app.
 
-### NextFramePlayerKit
+### ClipGlanceKit (NextFramePlayerKit 0.x)
 
 Builds that opt in to the local Kit include NextFramePlayer (MIT, © 2026 NextFramePlayer contributors) and its MediaPlayback snapshot. Their complete license texts are included as `NextFramePlayer-MIT-LICENSE.txt` and `NextFramePlayer-MediaPlayback-LICENSE.txt` in `Contents/Resources/Licenses`; the Kit resource bundle also includes its Tabler license.
 
@@ -56,7 +56,7 @@ These tools generate and verify the DMG during a local release build only. They 
 
 应用内置共享的 macOS 播放与定位模块 MediaPlayback，[MIT 许可证](../Vendor/MediaPlayback/LICENSE)随应用提供。
 
-### NextFramePlayerKit
+### ClipGlanceKit (NextFramePlayerKit 0.x)
 
 启用本地 Kit 的构建包含 NextFramePlayer（MIT，© 2026 NextFramePlayer contributors）及其 MediaPlayback 源码快照。完整许可证分别随应用存放在 `Contents/Resources/Licenses/NextFramePlayer-MIT-LICENSE.txt` 和 `NextFramePlayer-MediaPlayback-LICENSE.txt`，Kit 资源 bundle 内也包含其 Tabler 许可证。
 
@@ -105,7 +105,7 @@ ShotMap 原样内置 Tabler Icons Outline SVG，并以原生模板图像进行�
 
 macOS の再生と位置指定を共通化する MediaPlayback を使用しています。[MIT ライセンス](../Vendor/MediaPlayback/LICENSE)はアプリに同梱されています。
 
-### NextFramePlayerKit
+### ClipGlanceKit (NextFramePlayerKit 0.x)
 
 ローカル Kit を有効にしたビルドには、NextFramePlayer（MIT、© 2026 NextFramePlayer contributors）とその MediaPlayback ソーススナップショットが含まれます。完全なライセンスは `Contents/Resources/Licenses` 内の `NextFramePlayer-MIT-LICENSE.txt` と `NextFramePlayer-MediaPlayback-LICENSE.txt` にあり、Kit のリソースバンドルには Tabler のライセンスも含まれます。
 

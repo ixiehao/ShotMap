@@ -1,4 +1,4 @@
-name: Check NextFramePlayerKit updates
+name: Check ClipGlanceKit updates
 on:
   schedule:
     - cron: '17 2 * * *'

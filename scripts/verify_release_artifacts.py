@@ -12,15 +12,21 @@ import sys
 import tempfile
 from pathlib import Path
 
+from package_artifacts import kit_bundle_name, kit_prefix
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = {"arm64": "Mac-AppleSilicon", "x86_64": "Mac-Intel"}
-KIT_LICENSES = {
-    "LICENSE": "Licenses/NextFramePlayer-MIT-LICENSE.txt",
-    "Vendor/MediaPlayback/LICENSE": "Licenses/NextFramePlayer-MediaPlayback-LICENSE.txt",
-    "Sources/NextFramePlayerKit/Resources/Tabler/LICENSE.txt":
-        "NextFramePlayer_NextFramePlayerKit.bundle/Contents/Resources/Tabler/LICENSE.txt",
-}
+LOCK_NAMES = ("ClipGlanceKit.lock.json", "NextFramePlayerKit.lock.json")
+
+
+def kit_licenses(module):
+    prefix = kit_prefix(module)
+    return {"LICENSE": f"Licenses/{prefix}-MIT-LICENSE.txt",
+            "Vendor/MediaPlayback/LICENSE": f"Licenses/{prefix}-MediaPlayback-LICENSE.txt",
+            f"Sources/{module}/Resources/Tabler/LICENSE.txt":
+                f"{kit_bundle_name(module)}/Contents/Resources/Tabler/LICENSE.txt"}
+
 
 
 def git(repository, *arguments):
@@ -35,6 +41,19 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
+
+
+def select_lock(names):
+    candidates = [name for name in LOCK_NAMES if name in names]
+    require(len(candidates) == 1, "Expected exactly one canonical or historical Kit lock")
+    return candidates[0]
+
+
+def module_at_revision(repository, commit):
+    names = git(repository, "ls-tree", "--name-only", f"{commit}:Sources").decode().splitlines()
+    modules = [module for module in ("ClipGlanceKit", "NextFramePlayerKit") if module in names]
+    require(len(modules) == 1, "Locked source must contain exactly one Kit module")
+    return modules[0]
 
 def frozen_kit(lock, repository):
     commit, tag = lock["kitCommit"], lock["kitTag"]
@@ -57,7 +76,7 @@ def verify_checksum(dmg):
     print(f"SHA-256 verified: {dmg.name} {digest.hexdigest()}", flush=True)
 
 
-def verify_build_info(package, source, version, arch, kit_commit, developer_id=None):
+def verify_build_info(package, source, version, arch, kit_commit, developer_id=None, module="NextFramePlayerKit"):
     info = json.loads((package / "build-info.json").read_text())
     expected = {"version": version, "architecture": arch, "minimum_macos": "13.0",
                 "source_commit": source, "source_dirty": False,
@@ -73,7 +92,9 @@ def verify_build_info(package, source, version, arch, kit_commit, developer_id=N
         receipt = json.loads((package / name).read_text())
         require(receipt.get("status") == "Accepted" and receipt.get("id") == info.get("notarization_submission_id"),
                 f"{arch}: accepted notarization receipt is missing or differs from build-info")
-    kit = info.get("nextframeplayer", {})
+    key = "clipglancekit" if module == "ClipGlanceKit" else "nextframeplayer"
+    require(not ({"clipglancekit", "nextframeplayer"} - {key}) & info.keys(), f"{arch}: unexpected other Kit provenance")
+    kit = info.get(key, {})
     require(kit.get("source_commit") == kit_commit, f"{arch}: Kit commit does not match the lock")
     # Git archives record null because no working tree exists. A Git checkout must be clean.
     require("source_dirty" in kit and (kit["source_dirty"] is False or kit["source_dirty"] is None),
@@ -110,6 +131,10 @@ def verify_mounted_app(mount, package, expected_plist, arch, licenses, layout_py
             f"{arch}: mounted Info.plist differs from source")
     for relative, expected in licenses.items():
         require((contents / "Resources" / relative).read_bytes() == expected, f"{arch}: license mismatch: {relative}")
+    actual_bundles = {name for name in (kit_bundle_name("ClipGlanceKit"), kit_bundle_name("NextFramePlayerKit"))
+                      if (contents / "Resources" / name).is_dir()}
+    expected_bundles = {Path(relative).parts[0] for relative in licenses if relative.endswith("/Tabler/LICENSE.txt")}
+    require(actual_bundles == expected_bundles, f"{arch}: unexpected Kit resource bundle")
     print(f"Mounted metadata, signature, architecture, symbols and three Kit licenses verified: {arch}", flush=True)
 
 
@@ -145,9 +170,11 @@ def main():
         source = revision(ROOT, args.source)
         expected_plist = plistlib.loads(git(ROOT, "show", f"{source}:Packaging/Info.plist"))
         version = expected_plist["CFBundleShortVersionString"]
-        lock = json.loads(git(ROOT, "show", f"{source}:NextFramePlayerKit.lock.json"))
+        lock_name = select_lock(git(ROOT, "ls-tree", "--name-only", source).decode().splitlines())
+        lock = json.loads(git(ROOT, "show", f"{source}:{lock_name}"))
         kit_commit = frozen_kit(lock, args.kit_repository)
-        licenses = {dest: git(args.kit_repository, "show", f"{kit_commit}:{path}") for path, dest in KIT_LICENSES.items()}
+        module = module_at_revision(args.kit_repository, kit_commit)
+        licenses = {dest: git(args.kit_repository, "show", f"{kit_commit}:{path}") for path, dest in kit_licenses(module).items()}
         require(all(licenses.values()), "A locked Kit license is empty")
         # Preserve the virtualenv interpreter symlink so Python loads its installed dependencies.
         layout_python = args.layout_python.absolute()
@@ -158,7 +185,7 @@ def main():
             name = f"{expected_plist['CFBundleDisplayName'].replace(' ', '')}-{version}-{platform}"
             package = args.artifacts.resolve() / name
             dmg = package / (name + ".dmg")
-            verify_build_info(package, source, version, arch, kit_commit, args.developer_id)
+            verify_build_info(package, source, version, arch, kit_commit, args.developer_id, module)
             verify_checksum(dmg)
             packages.append((arch, package, dmg))
         for arch, package, dmg in packages:

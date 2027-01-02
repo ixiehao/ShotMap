@@ -12,7 +12,7 @@ import unittest
 from unittest.mock import patch
 
 from verify_native_binary import verify
-from package_artifacts import stage_nextframeplayer, write_build_info, player_dependency
+from package_artifacts import stage_player_kit, write_build_info, player_dependency
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/package_dmg.sh"
@@ -247,7 +247,7 @@ class SharedPlayerPackagingTests(unittest.TestCase):
         os.environ["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"
 
     def test_kit_stages_bundle_and_all_license_texts(self):
-        stage_nextframeplayer(self.binary_dir, self.resources)
+        stage_player_kit(self.binary_dir, self.resources)
         self.assertEqual((self.resources / self.bundle.name / "Contents/Resources/Tabler/LICENSE.txt").read_bytes(),
                          self.tabler.read_bytes())
         self.assertEqual((self.resources / "Licenses/NextFramePlayer-MIT-LICENSE.txt").read_bytes(),
@@ -255,26 +255,48 @@ class SharedPlayerPackagingTests(unittest.TestCase):
         self.assertEqual((self.resources / "Licenses/NextFramePlayer-MediaPlayback-LICENSE.txt").read_bytes(),
                          self.vendor.read_bytes())
 
+    def test_renamed_kit_uses_only_its_selected_bundle_and_canonical_names(self):
+        os.environ["SHOTMAP_CLIPGLANCE_PATH"] = str(self.player)
+        os.environ["SHOTMAP_CLIPGLANCE_SOURCE_COMMIT"] = "8" * 40
+        new_bundle = self.binary_dir / "ClipGlance_ClipGlanceKit.bundle"
+        with self.assertRaisesRegex(ValueError, "ClipGlance_ClipGlanceKit.bundle"):
+            stage_player_kit(self.binary_dir, self.resources)
+        self.assertFalse(self.resources.exists())
+        tabler = new_bundle / "Contents/Resources/Tabler/LICENSE.txt"
+        tabler.parent.mkdir(parents=True)
+        tabler.write_text("New Tabler license")
+        stage_player_kit(self.binary_dir, self.resources)
+        self.assertEqual((self.resources / new_bundle.name / "Contents/Resources/Tabler/LICENSE.txt").read_bytes(), tabler.read_bytes())
+        self.assertFalse((self.resources / self.bundle.name).exists())
+        self.assertEqual((self.resources / "Licenses/ClipGlance-MIT-LICENSE.txt").read_bytes(), self.license.read_bytes())
+        self.assertEqual((self.resources / "Licenses/ClipGlance-MediaPlayback-LICENSE.txt").read_bytes(), self.vendor.read_bytes())
+        destination = self.directory / "build-info.json"
+        with patch("package_artifacts.output", return_value="host"):
+            write_build_info(destination, "arm64", VERSION)
+        info = json.loads(destination.read_text())
+        self.assertEqual(info["clipglancekit"]["source_commit"], "8" * 40)
+        self.assertNotIn("nextframeplayer", info)
+
     def test_frozen_archive_requires_and_copies_supplied_project_license(self):
         self.license.unlink()
         with self.assertRaisesRegex(ValueError, "SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH"):
-            stage_nextframeplayer(self.binary_dir, self.resources)
+            stage_player_kit(self.binary_dir, self.resources)
         self.assertFalse(self.resources.exists())
         supplied = self.directory / "authorized-MIT.txt"
         supplied.write_text("Corresponding project license")
         os.environ["SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH"] = str(supplied)
-        stage_nextframeplayer(self.binary_dir, self.resources)
+        stage_player_kit(self.binary_dir, self.resources)
         self.assertEqual((self.resources / "Licenses/NextFramePlayer-MIT-LICENSE.txt").read_bytes(), supplied.read_bytes())
 
     def test_missing_kit_resource_license_rejects_partial_bundle(self):
         self.tabler.unlink()
         with self.assertRaisesRegex(ValueError, "Tabler/LICENSE.txt"):
-            stage_nextframeplayer(self.binary_dir, self.resources)
+            stage_player_kit(self.binary_dir, self.resources)
         self.assertFalse(self.resources.exists())
 
     def test_default_does_not_stage_kit_or_record_dependency(self):
         os.environ.pop("SHOTMAP_NEXTFRAMEPLAYER_PATH")
-        stage_nextframeplayer(self.binary_dir, self.resources)
+        stage_player_kit(self.binary_dir, self.resources)
         self.assertFalse(self.resources.exists())
         destination = self.directory / "build-info.json"
         with patch("package_artifacts.output", return_value="host"):

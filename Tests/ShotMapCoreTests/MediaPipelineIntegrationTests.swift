@@ -345,7 +345,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         defer { playback.stopAndRelease() }
         playback.prepare(url: source)
         let originalPlayer = playback.player
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
         let session = try XCTUnwrap(playback.session)
 #endif
         playback.play(from: 0, duration: duration)
@@ -354,7 +354,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
             try await Task.sleep(nanoseconds: 10_000_000)
         }
         XCTAssertGreaterThan(playback.currentTime, 0.1, "The real AVPlayer clock must drive the manual timeline")
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
         XCTAssertTrue(playback.session === session && session.isReady)
 #endif
         XCTAssertTrue(playback.player === originalPlayer)
@@ -374,7 +374,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         }
         XCTAssertEqual(playback.player.currentTime().seconds, target, accuracy: 0.01)
         XCTAssertEqual(playback.player.rate, 0, "The superseded request to play must not restart the preview")
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
         XCTAssertTrue(playback.session === session && session.isReady)
 #endif
         XCTAssertTrue(playback.player === originalPlayer)
@@ -387,7 +387,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         XCTAssertEqual(playback.endCount, 1)
         XCTAssertFalse(playback.isPlaying)
         XCTAssertEqual(playback.currentTime, duration, accuracy: 0.1)
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
         XCTAssertTrue(playback.session === session && session.isReady)
 #endif
         XCTAssertTrue(playback.player === originalPlayer)
@@ -399,7 +399,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         XCTAssertGreaterThan(originalPlayer.rate, 0)
         XCTAssertLessThan(originalPlayer.currentTime().seconds, duration - 0.3)
         XCTAssertEqual(playback.endCount, 1)
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
         XCTAssertTrue(playback.session === session && session.isReady)
 #endif
         playback.stopAndRelease()
@@ -407,7 +407,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         XCTAssertNil(playback.player.currentItem)
     }
 
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
     @MainActor
     func testSharedPlayerQueuesLatestIntentAndRetainsExactShotMapCapture() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotMap-shared-intent-\(UUID())")
@@ -583,7 +583,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         defer { playback.stopAndRelease() }
         var resumedLegacy = false
         let observation = playback.$isPlaying.sink { playing in
-            if playing && !playback.usesNextFramePlayerKit { resumedLegacy = true }
+            if playing && !playback.usesClipGlanceKit { resumedLegacy = true }
         }
         defer { observation.cancel() }
 
@@ -630,7 +630,7 @@ final class MediaPipelineIntegrationTests: XCTestCase {
         var playback: ManualVideoPlayback? = ManualVideoPlayback()
         playback?.prepare(url: invalid)
         let failedKitPlayer = try XCTUnwrap(playback?.player)
-        try await waitForSharedPlayback { playback?.usesNextFramePlayerKit == false }
+        try await waitForSharedPlayback { playback?.usesClipGlanceKit == false }
         XCTAssertTrue(playback?.hasObservers == true)
         XCTAssertNil(failedKitPlayer.currentItem)
         XCTAssertNotNil(playback?.player.currentItem)

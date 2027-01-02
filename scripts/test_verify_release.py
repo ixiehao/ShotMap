@@ -65,6 +65,19 @@ class ArtifactTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check_info()
 
+    def test_renamed_provenance_and_lock_selection(self):
+        self.info["clipglancekit"] = self.info.pop("nextframeplayer")
+        (self.package / "build-info.json").write_text(json.dumps(self.info))
+        artifacts.verify_build_info(self.package, self.source, "1.2.3", "arm64", self.kit, module="ClipGlanceKit")
+        self.info["nextframeplayer"] = self.info["clipglancekit"]
+        (self.package / "build-info.json").write_text(json.dumps(self.info))
+        with self.assertRaisesRegex(ValueError, "unexpected other Kit provenance"):
+            artifacts.verify_build_info(self.package, self.source, "1.2.3", "arm64", self.kit, module="ClipGlanceKit")
+        self.assertEqual(artifacts.select_lock(["ClipGlanceKit.lock.json"]), "ClipGlanceKit.lock.json")
+        self.assertEqual(artifacts.select_lock(["NextFramePlayerKit.lock.json"]), "NextFramePlayerKit.lock.json")
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            artifacts.select_lock(["ClipGlanceKit.lock.json", "NextFramePlayerKit.lock.json"])
+
     def test_checksum_requires_expected_name_and_actual_bytes(self):
         dmg = self.package / "ShotMap-1.2.3-Mac-AppleSilicon.dmg"
         dmg.write_bytes(b"fixture")
@@ -114,6 +127,18 @@ class GateTests(unittest.TestCase):
                 self.assertIn("-warnings-as-errors", build)
                 self.assertIn(arch, verify)
                 self.assertTrue(verify[1].endswith("verify_native_binary.py"))
+
+    def test_renamed_gate_requires_only_the_selected_bundle(self):
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            scratch = work / "cache"
+            (work / "ClipGlance_ClipGlanceKit.bundle").mkdir()
+            env = {"SHOTMAP_CLIPGLANCE_PATH": "/fixture/new-kit"}
+            with patch.object(gate, "run"), patch.object(gate.subprocess, "check_output", return_value=str(work)):
+                gate.verify_configuration("kit", work, scratch, env)
+                (work / "NextFramePlayer_NextFramePlayerKit.bundle").mkdir()
+                with self.assertRaisesRegex(ValueError, "Unexpected Kit resource bundle"):
+                    gate.verify_configuration("kit", work, scratch, env)
 
     def test_test_failure_prevents_builds(self):
         with patch.object(gate, "run", side_effect=subprocess.CalledProcessError(1, "swift test")) as run:
