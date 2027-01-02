@@ -10,7 +10,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from verify_release_artifacts import ROOT, frozen_kit, git
+from verify_release_artifacts import ROOT, LOCK_NAMES, frozen_kit, git, module_at_revision, select_lock
+from package_artifacts import kit_bundle_name, selected_player
 
 
 def run(command, env, log):
@@ -33,16 +34,18 @@ def verify_configuration(name, work, scratch, env):
         binary_dir = Path(subprocess.check_output([*build, "--show-bin-path"], cwd=ROOT, env=env, text=True).strip())
         run([sys.executable, str(ROOT / "scripts/verify_native_binary.py"), "--arch", arch, str(binary_dir / "ShotMap")],
             env, work / f"{name}-{arch}-binary.log")
-        kit_bundle = binary_dir / "NextFramePlayer_NextFramePlayerKit.bundle"
-        if name == "kit" and not kit_bundle.is_dir():
-            raise ValueError(f"Kit resource bundle missing in {arch} build")
-        if name == "legacy" and kit_bundle.exists():
-            raise ValueError(f"Unexpected Kit resource bundle in Legacy {arch} build")
+        actual = {kit_bundle_name(module) for module in ("ClipGlanceKit", "NextFramePlayerKit")
+                  if (binary_dir / kit_bundle_name(module)).is_dir()}
+        path, module, _ = selected_player(env)
+        expected = {kit_bundle_name(module)} if path else set()
+        if actual != expected:
+            raise ValueError(f"Unexpected Kit resource bundle in {name} {arch} build: {actual}")
 
 
 def verify_gate(repository, lock, kit_commit, work, scratch):
     # Export tracked files from the exact revision, independent of the Kit repository's working tree.
-    kit = work / "NextFramePlayer"
+    module = module_at_revision(repository, kit_commit)
+    kit = work / ("ClipGlance" if module == "ClipGlanceKit" else "NextFramePlayer")
     kit.mkdir()
     archive = work / "kit.tar"
     subprocess.run(["git", "-C", str(repository.resolve()), "archive", "--format=tar",
@@ -54,8 +57,9 @@ def verify_gate(repository, lock, kit_commit, work, scratch):
     module_cache = str(scratch / "module-cache")
     env = dict(os.environ, MACOSX_DEPLOYMENT_TARGET="13.0", PYTHONDONTWRITEBYTECODE="1",
                CLANG_MODULE_CACHE_PATH=module_cache, SWIFTPM_MODULECACHE_OVERRIDE=module_cache)
-    for key in ("SHOTMAP_NEXTFRAMEPLAYER_PATH", "SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT", "SHOTMAP_NEXTFRAMEPLAYER_LICENSE_PATH"):
-        env.pop(key, None)
+    for prefix in ("SHOTMAP_CLIPGLANCE", "SHOTMAP_NEXTFRAMEPLAYER"):
+        for suffix in ("PATH", "SOURCE_COMMIT", "LICENSE_PATH"):
+            env.pop(f"{prefix}_{suffix}", None)
     run([sys.executable, str(ROOT / "scripts/verify_public_project.py")], env, work / "public-project.log")
     run([sys.executable, str(ROOT / "scripts/test_native_packaging.py")], env, work / "packaging-tests.log")
     run([sys.executable, str(ROOT / "scripts/test_verify_release.py")], env, work / "release-tool-tests.log")
@@ -64,7 +68,8 @@ def verify_gate(repository, lock, kit_commit, work, scratch):
         env["SHOTMAP_STRESS_OUTPUT_DIR"] = str(work / "stress-legacy")
         Path(env["SHOTMAP_STRESS_OUTPUT_DIR"]).mkdir()
     verify_configuration("legacy", work, scratch, env)
-    kit_env = dict(env, SHOTMAP_NEXTFRAMEPLAYER_PATH=str(kit), SHOTMAP_NEXTFRAMEPLAYER_SOURCE_COMMIT=kit_commit)
+    prefix = "SHOTMAP_CLIPGLANCE" if module == "ClipGlanceKit" else "SHOTMAP_NEXTFRAMEPLAYER"
+    kit_env = dict(env, **{f"{prefix}_PATH": str(kit), f"{prefix}_SOURCE_COMMIT": kit_commit})
     if env.get("SHOTMAP_STRESS_MEDIA_DIR"):
         kit_env["SHOTMAP_STRESS_OUTPUT_DIR"] = str(work / "stress-kit")
         Path(kit_env["SHOTMAP_STRESS_OUTPUT_DIR"]).mkdir()
@@ -78,7 +83,7 @@ def main():
     parser.add_argument("--scratch-root", type=Path, help="Reuse the SwiftPM scratch root from a previous gate; all checks run and logs are new")
     args = parser.parse_args()
     try:
-        lock = json.loads((ROOT / "NextFramePlayerKit.lock.json").read_text())
+        lock = json.loads((ROOT / select_lock([name for name in LOCK_NAMES if (ROOT / name).exists()])).read_text())
         kit_commit = frozen_kit(lock, args.kit_repository)
         args.work_parent.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix="release-gate-", dir=args.work_parent.resolve()))

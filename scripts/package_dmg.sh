@@ -145,9 +145,7 @@ xcrun dsymutil "$app_path/Contents/MacOS/$executable_name" -o "$symbols_path"
 xcrun strip -S -x "$app_path/Contents/MacOS/$executable_name"
 verify_binary "$app_path/Contents/MacOS/$executable_name"
 ditto "$binary_dir/$bundle_name" "$app_path/Contents/Resources/$bundle_name"
-if [[ -n "${SHOTMAP_NEXTFRAMEPLAYER_PATH:-}" ]]; then
-  python3 "$project_dir/scripts/package_artifacts.py" stage-nextframeplayer "$binary_dir" "$app_path/Contents/Resources"
-fi
+python3 "$project_dir/scripts/package_artifacts.py" stage-clipglancekit "$binary_dir" "$app_path/Contents/Resources"
 ditto "Packaging/Info.plist" "$app_path/Contents/Info.plist"
 
 # A classic ICNS preserves the source image's transparent canvas. Icon

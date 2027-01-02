@@ -1,9 +1,14 @@
-#if canImport(NextFramePlayerKit)
+#if canImport(ClipGlanceKit) || canImport(NextFramePlayerKit)
 @preconcurrency import AVFoundation
 import Combine
 import Foundation
 import MediaPlayback
+
+#if canImport(ClipGlanceKit)
+import ClipGlanceKit
+#else
 import NextFramePlayerKit
+#endif
 
 /// ShotMap's existing editor transport contract, backed by the shared native
 /// session when the local Kit integration is available. The editor still owns
@@ -50,7 +55,7 @@ final class ManualVideoPlayback: ObservableObject {
     }
 
     var hasObservers: Bool { session != nil || legacy.hasObservers }
-    var usesNextFramePlayerKit: Bool { session != nil }
+    var usesClipGlanceKit: Bool { session != nil }
     var positionForSeek: Double {
         guard let session else { return legacy.positionForSeek }
         guard pendingIntent == nil, session.isReady, !session.isSeeking, session.activeScrub == nil else { return currentTime }
