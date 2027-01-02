@@ -94,14 +94,14 @@ over the video preview and the timeline filmstrip. Hold Option for finer
 movements. Both surfaces use the same playhead and video preview. The editor
 shows nearby decoded images during the gesture and captures one exact still when
 the gesture settles.
-An opt-in local NextFramePlayer build uses `PlaybackSession` behind the existing
+An opt-in local ClipGlanceKit build uses `PlaybackSession` behind the existing
 `ManualVideoPlayback` contract. Loading queues the latest seek or play intent;
 failed native loading returns to the original player with the most recent intent.
 Until a queued intent is applied, its requested position remains authoritative
 even if the Kit has just become ready. The shared session drives
 native playback and coalesced scrubbing, while ShotMap's own timeline and exact
 `ManualFrameExtractor` remain the source of candidate timestamps and images.
-Kit 0.2.2 establishes a fresh preview when scrubbing starts, including the same
+The native Kit establishes a fresh preview when scrubbing starts, including the same
 target as an in-flight seek. The editor commits an exact paused seek on release.
 Natural completion sets the host playhead to the media duration for replay.
 The Kit's standalone interface, history, and catalog are not part of this path.

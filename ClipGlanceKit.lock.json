@@ -1,9 +1,9 @@
 {
-  "kitVersion": "0.2.2",
-  "kitCommit": "07faf3ae5a20dd6d3c6cf2af4698e2e7e53428ed",
-  "hostCommit": "14261b56298b4c5733ebf2f204785d427e110d4f",
-  "verifiedAt": "2027-01-01",
-  "regression": "ARM 331 项功能检查经定向复验通过；Intel Rosetta 330 项通过、1 项既有 Vision OCR 环境跳过；双架构真实 DMG 手动编辑和 16 种格式矩阵回归通过。",
-  "kitTag": "Kit-v0.2.2",
+  "kitVersion": "1.0.0",
+  "kitCommit": "92baea2e2f44f698a836cbd85bd1483eeab93bb3",
+  "hostCommit": "77debaca4869561b02e7f0647c1c00af7b2f11f1",
+  "verifiedAt": "2027-01-02",
+  "regression": "kit-host-upgrade.sh 构建与回归通过",
+  "kitTag": "Kit-v1.0.0",
   "updateChannel": "native"
 }

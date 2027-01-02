@@ -14,7 +14,7 @@ Releases.
    a frozen `ClipGlanceKit` checkout or `SHOTMAP_NEXTFRAMEPLAYER_PATH` for the
    historical `NextFramePlayerKit` checkout. For source archives, set the
    matching `*_SOURCE_COMMIT` variable to the full locked commit. The current
-   renamed lock still records the existing frozen 0.x product. Use
+   source uses the locked Native ClipGlanceKit 1.0.0 product. Use
    independent SwiftPM scratch paths for the two configurations.
 
    Default verification commands:
